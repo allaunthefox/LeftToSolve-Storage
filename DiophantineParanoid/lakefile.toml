@@ -1,0 +1,18 @@
+name = "DiophantineParanoid"
+version = "0.1.0"
+defaultTargets = ["DiophantineParanoid", "paranoid_replay"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+linter.unusedVariables = true
+weak.linter.missingDocs = true
+
+[[lean_lib]]
+name = "DiophantineParanoid"
+
+[[lean_exe]]
+name = "paranoid_replay"
+root = "ParanoidReplay"
+supportInterpreter = true
