@@ -1,0 +1,16 @@
+name = "LaverMetatheoryCore"
+version = "0.1.0"
+defaultTargets = ["LaverMetatheoryCore", "paranoid_replay"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "LaverMetatheoryCore"
+
+[[lean_exe]]
+name = "paranoid_replay"
+root = "ParanoidReplay"
+supportInterpreter = true

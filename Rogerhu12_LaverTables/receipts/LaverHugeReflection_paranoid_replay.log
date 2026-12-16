@@ -1,0 +1,45 @@
+=== LaverHugeReflection Paranoid Kernel Replay & Axiom Audit ===
+Package total declarations: 1681
+Package safe kernel declarations: 1643
+Package internal compiler IR stubs skipped: 38
+Replay map size (new safe constants over Init): 1643
+Whole-package DAG visited constants: 3579
+Whole-package reachable axioms: [Classical.choice, Quot.sound, propext]
+Headline targets audited: 35
+  [OK] LaverHugeReflection.Section14.HugeMeasure -> axioms: []
+  [OK] LaverHugeReflection.Section14.prop14_2_embedding_to_huge_measure -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.ultrapower_no_omega_descending -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.ultrapower_fixes_below_crit -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.ultrapower_identity_eq_image_tau -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.ultrapower_tau_seq_closure -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.prop14_2_ultrapower_seed_and_closure -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.prop14_3_shifted_crit_reflection -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.prop14_2_scheme_prov_equiv -> axioms: [Quot.sound, propext]
+  [OK] LaverHugeReflection.Section14.prop14_3_fixed_order_separation -> axioms: []
+  [OK] LaverHugeReflection.Section17And18.hilbert_deduction -> axioms: []
+  [OK] LaverHugeReflection.Section17And18.syntactic_loeb_proof -> axioms: [Classical.choice]
+  [OK] LaverHugeReflection.Section17And18.loeb_discharge_neg_LT -> axioms: [Classical.choice]
+  [OK] LaverHugeReflection.Section17And18.dischargePremisesPi02_extract_witness -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section17And18.u2_fixed_rank_satisfies_all_orders -> axioms: []
+  [OK] LaverHugeReflection.Section17And18.prop17_1_hierarchy_separation -> axioms: [Classical.choice, propext]
+  [OK] LaverHugeReflection.Section17And18.jeon_question_7_3_equiconsistency -> axioms: [Classical.choice, propext]
+  [OK] LaverHugeReflection.Section17And18.theorem18_1_comparison_all -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section17And18.loeb_discharge_all_listed -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section17And18.theorem18_8_strict_strength_ordering -> axioms: [Classical.choice, propext]
+  [OK] LaverHugeReflection.Section18Domination.theorem18_2_growth_main -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section18Domination.run_deterministic_unique -> axioms: [Classical.choice, propext]
+  [OK] LaverHugeReflection.Section18Domination.output_lt_encodeTrace -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section18Domination.corollary18_3_register_program_domination -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section18Domination.theorem1_1_laver_unbounded_of_zf_huge_con -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section18Domination.theoremA_main -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.Section18Domination.theoremB_main -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_1_loeb_fails_on_non_re_oracle -> axioms: []
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_2_no_uniform_threshold_across_programs -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_3_U1_proves_q_total_escaping_q_domination -> axioms: [Classical.choice]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_4_identity_not_image_tau_without_normality -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_5_below_crit_moved_without_kappa_completeness -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_6_no_upward_con_implication_goedel2 -> axioms: []
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_7_bare_con_does_not_imply_LT -> axioms: [Classical.choice, propext]
+  [OK] LaverHugeReflection.WitnessesAndControls.neg_ctrl_8_n0_principal_ultrafilter_at_tau -> axioms: [Classical.choice, Quot.sound, propext]
+Kernel replay from Init (trustLevel := 0): 1643/1643 safe package declarations verified!
+STATUS: PASS

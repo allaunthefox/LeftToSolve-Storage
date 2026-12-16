@@ -1,0 +1,61 @@
+✔ [4/14] Built LaverMetatheoryCore.QuotientZF (1.9s)
+✔ [6/14] Built ParanoidReplay (3.4s)
+✔ [8/14] Built LaverMetatheoryCore.StageTruthCut (5.9s)
+✔ [10/14] Built LaverMetatheoryCore (397ms)
+✔ [13/14] Built ParanoidReplay:c.o (1.6s)
+✔ [14/14] Built paranoid_replay:exe (3.3s)
+Build completed successfully (14 jobs).
+PASS: LaverMetatheoryCore zero-Mathlib (`Init`-only) audit & fresh kernel replay succeeded
+  modules_in_closure = 681
+  total_new_env_entries = 565
+  kernel_constants_replayed = 549
+  compiler_internal_codegen_entries = 16
+  verified_theorem_endpoints = 33/33
+  reachable_axioms = [Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.W_iff_forall_mem : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.W_minimal : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.bisim_refl : axioms=[]
+  [THM] LaverMetatheoryCore.LabelSegment.bisim_symm : axioms=[]
+  [THM] LaverMetatheoryCore.LabelSegment.bisim_trans : axioms=[]
+  [THM] LaverMetatheoryCore.LabelSegment.bisim_iff_ext : axioms=[]
+  [THM] LaverMetatheoryCore.LabelSegment.W_invariant_of_bisim : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_extensionality : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_emptyset : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_pairing : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_union : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_separation : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.LabelSegment.zf_foundation : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.embedN_inj : axioms=[Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.mem_embedN_iff : axioms=[Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.exists_Y0 : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.exists_inductive_in_S1 : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.zf_infinity_of_reflection : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.replacement_bounded_in_S1 : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.zf_replacement_of_reflection : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.subset_captured_in_N0 : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.powerset_bounded_in_S1 : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AdjacentSegments.zf_powerset_of_reflection : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.AckermannSegment.natAckSegment_all_W : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.LStage_subst : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.LStage_mono : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.refTree_no_pass : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.refTree_root_unsat : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.pure_truth_imp_LStage : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.elementarity_biconditional_passes_LStage : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.bounded_truth_imp_LStage : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.RankChain.bounded_separation_passes_LStage : axioms=[Classical.choice, Quot.sound, propext]
+  [THM] LaverMetatheoryCore.StageTruthDemo.sampleRefTree_unsat : axioms=[Classical.choice, Quot.sound, propext]
+PASS: verify_laver_metatheory_audit.py completed all exact checks and negative controls
+  suite_1_laver_insertion_scaling_checks = 7996 (negative_controls = 1)
+  suite_2_bisimulation_zf_quotient_checks = 248 (negative_controls = 2)
+  suite_3_stage_truth_refutation_checks = 44 (negative_controls = 2)
+  suite_4_ast_and_lean_hygiene_checks = 4876
+  total_exact_checks = 13164
+  total_negative_controls = 5/5
+  sha256[LaverMetatheoryCore.lean] = 8948f78ef06c457528aecc649629758f536591191dd1f44f32b2f8afaf0ac2bc
+  sha256[LaverMetatheoryCore/QuotientZF.lean] = 152c9fc325853adc482dae8a41ccf12afaea4b7de7dc719edad75e2ac5c9b2d6
+  sha256[LaverMetatheoryCore/StageTruthCut.lean] = e32985cab24896d2ab5948ff8b61ce67756788dac5892aec9c99da9252c7f828
+  sha256[ParanoidReplay.lean] = 971b6c9a6923e5d1b68aea4258aef270804c3a5324de80e9c086413d940b45fd
+  sha256[lakefile.toml] = 9f870a053e7c604b6999bd82ab50841c96d739e4754255ae658ac4697a9564e9
+  sha256[lean-toolchain] = dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24
+  sha256[verify_laver_metatheory_audit.py] = 3d856fdb9db8bfa501b052e99d37a2bb6b0f8cbca65324f7d37d9d866a645539

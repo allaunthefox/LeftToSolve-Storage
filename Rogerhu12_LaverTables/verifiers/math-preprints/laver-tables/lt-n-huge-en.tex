@@ -1,0 +1,3926 @@
+% !TeX program = pdflatex
+% Standalone edition. Run latexmk -pdf -no-shell-escape lt-n-huge-en.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,
+ pdftitle={Classical Laver tables and the Wholeness Axiom},
+ pdfsubject={Uniform arithmetic reflection and bounds on witnesses}]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\LT}{\mathrm{LT}}
+\newcommand{\WA}{\mathrm{WA}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Prf}{\operatorname{Prf}}
+\newcommand{\prov}{\operatorname{Pr}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\satset}{\operatorname{Sat}_{\mathrm{set}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\ddc}{\mathfrak d}
+\newcommand{\Cell}{\operatorname{cell}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\act}{\mathcal M}
+\newcommand{\fa}{\mathrel{\Rightarrow_{\mathrm{fin}}}}
+\newcommand{\bd}{\mathbf 0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\cp}[1]{\ulcorner #1\urcorner}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\bat}{\mathrel{\triangleright}}
+\newcommand{\THuge}{T_{\mathrm H}}
+\newcommand{\TE}{T_E}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\Pow}{\mathcal P}
+\title{Classical Laver tables and the Wholeness Axiom}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+% --- introduction.tex ---
+\begin{abstract}
+Let $p_n$ be the period of the first row of the classical Laver table
+of size $2^n$. We prove in Peano arithmetic that unboundedness of
+the $p_n$ is equivalent to uniform arithmetic $\Sigma^0_1$ reflection
+for $\ZF$ with the Wholeness Axiom $\WA_0$. The same equivalence holds
+with choice and for $\ZFC$ with a separate axiom asserting the existence
+of an $n$-huge cardinal for each positive integer $n$. These theories
+prove the same arithmetic sentences. The reflection principle is also
+equivalent to consistency after adjoining all true arithmetic
+$\Pi^0_1$ sentences.
+
+Assume the periods are unbounded, and let $q(k)$ be the first level
+with $p_n\ge 2^k$. For every deterministic program provably total in
+any of these theories, all sufficiently large inputs $k$ admit a
+complete halting computation of code strictly below $q(k)-1$.
+The proof separates a finite interpretation, whose length bound needs
+no unboundedness assumption, from the construction of a single table
+in which the interpretation works simultaneously for all inputs up to $k$.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+A row of a Laver table can be computed as soon as the rows below it
+are known. Yet a question about the first row leads to elementary
+embeddings of the universe. To state the question, write the elements
+of the table $A_n$ in the order $1,\ldots,2^n$, denoting the last
+element by $0$. Addition of indices is cyclic. The defining laws are
+\[
+ a*1=a+1,\qquad a*(b*c)=(a*b)*(a*c).
+\]
+For instance, the first row of $A_2$ reads $2,0,2,0$. The first
+return to zero occurs in column $2$, and the rest of the row repeats
+this block. In every $A_n$ the first return gives the least positive
+period $p_n$ of the cyclic first row. The period stays the same or
+doubles when we go up one level. We study the assertion
+\begin{equation}\label{main}
+ \LT\quad\equiv\quad \forall k\in\NN\ \exists n\ge1\ (p_n\ge 2^k).
+\end{equation}
+Whenever the minimum exists we write
+$q(k)=\min\{n\ge1:p_n\ge 2^k\}$.
+
+Laver obtained finite left-distributive algebras from elementary
+embeddings of a rank into itself \cite{laver}. Dougherty and Jech
+\cite{dj} related freeness in the inverse limit to an algebra of
+increasing functions on the natural numbers. Their work explains
+both the role of critical points and how to obtain finite conclusions
+from large cardinal hypotheses of finite order. The estimates of
+Dougherty \cite{dougherty1,dougherty2} show how rapidly the number
+of critical points can grow between two points of an orbit. We will
+need a version of this phenomenon that preserves a prescribed finite
+configuration. In the converse direction we draw on the use of
+columns and rejection tests in the work on finite-order arithmetic
+and Zermelo set theory in \cite{atlas}. The additional problem here
+is to represent the graph of an elementary map on a whole rank,
+including arguments that become available only after a code for the
+graph has been chosen.
+
+The set theory we use has a unary function symbol $j$. It expresses
+a nontrivial elementary embedding of the universe into itself.
+The scope of the schemes matters. Following the distinctions in
+\cite{corazza,hamkins,jeon}, we use bounded separation in the language
+with $j$, and restrict both replacement and the elementarity scheme
+to the pure language of membership. Write $W^-=\ZF+\WA_0$ for this
+theory and $W^+=\ZFC+\WA_0$ for its extension by choice. We will
+compare them with $\THuge$, which adds to $\ZFC$ one axiom for
+each $n\ge1$ asserting the existence of an $n$-huge cardinal.
+The critical point may vary with the axiom. Taranovsky
+\cite[Theorem 6.4 and the following note]{taranovsky} gave a
+conservativity comparison on the choice side using a cut in a
+nonstandard model. Jeon \cite[Question 7.3]{jeon} asked about
+equiconsistency with and without choice. We give proof transformations
+verified in arithmetic, including a transfer from choice to the
+choiceless theory. Even in the presence of
+choice it makes a difference whether the quantifier over $n$ belongs
+to the metatheory or to set theory itself.
+
+\begin{mainthm}\label{main:a}
+For $S,T$ among $W^-,W^+,\THuge$, Peano arithmetic proves that
+$S$ and $T$ have the same provability predicate on all codes of
+arithmetic sentences and that $\Con(S)\leftrightarrow\Con(T)$.
+It also proves
+\[
+ \LT\ \longleftrightarrow\ \RFN^{\rm arith}_{\Sigma^0_1}(S)
+ \ \longleftrightarrow\ \RFN^{\rm arith}_{\Pi^0_2}(S)
+ \ \longleftrightarrow\ \Con(S+\Gamma),
+\]
+where $\Gamma$ consists of the arithmetic $\Pi^0_1$ sentences true
+in the background arithmetic, interpreted in set theory.
+\end{mainthm}
+
+Here uniform reflection says that a proof of a numeral instance
+guarantees its truth, with a single quantifier over formula codes.
+The distinction between the two consistency assertions is essential.
+If $\PA+\Con(S)$ is consistent, it does not prove $\LT$.
+The full comparison in Theorem~\ref{comparison:all} includes four
+further presentations of the theory.
+
+\begin{mainthm}\label{main:b}
+Work in $\PA+\LT$. Let $S$ be one of the theories in Theorem~\ref{main:a}. Suppose $S$ proves
+$\forall x\,\exists\vec y\,\theta(\vec a,x,\vec y)$ in its arithmetic
+interpretation, where $\theta$ is bounded and the parameters are
+given by numerals. For every sufficiently large $k$, each $x\le k$
+has witnesses with every component strictly below $q(k)-1$.
+One may add $\neg\LT$, the premises $\Gamma$, or both to $S$.
+In particular, a deterministic program $g$ with a proof of totality
+has, on input $k$ itself, a complete successful computation of code
+$c$ satisfying
+\[
+                    g(k)<c<q(k)-1<q(k)
+\]
+for all sufficiently large $k$.
+\end{mainthm}
+
+The threshold may depend on the entire syntactic input, including
+the proof. All these data can be quantified over inside arithmetic.
+The assertion about eventual domination in the standard natural
+numbers is conditional on the truth of \eqref{main}.
+
+\subsection{How the two directions fit together}
+
+Our intermediate theory $\TE$ describes embeddings between two
+possibly different ranks, with a prescribed finite part of the
+critical orbit still in the domain. From such an embedding we retain
+only membership information visible below a chosen height. In a
+product of two such traces one can lower the target height of the
+left factor. Consequently the left-associated powers reach an
+identity after finitely many steps. They form exactly a classical
+table. The length of the original critical orbit now gives a lower
+bound for a period.
+
+For the reverse implication, fix a proof in $\TE$. We first ask how
+long a finite configuration of rows would have to be to supply
+witnesses for its conclusion. We call such a configuration a
+\emph{trial}. In a trial at level $s$ numbers appear successively,
+always with values below $s$. If there were arbitrarily long trials
+missing the required witnesses, we could keep a name for the offending
+input and decide successively more formulas about it. Every finite
+part of the resulting diagram would still occur in a failing trial.
+The diagram supports an interpretation of set theory in which the
+proof is sound. A bounded arithmetic fact about the named input
+could then be read back in a failing trial, a contradiction.
+
+Two features make this argument possible. First, a label chosen
+today must answer queries with arguments introduced later. We store
+two bits of information about its admissibility, and read its relation
+by comparing two short prefixes of an earlier edge with the new
+arguments. Second, the diagram need not give an externally well-founded
+model. We interpret sets by a definable quotient inside successive
+segments of the diagram. The next segment bounds the range required
+by replacement in the preceding one. We only have to code the graph
+of the embedding on a specified segment.
+
+The length argument in Sections~\ref{sec:trial}--\ref{sec:quotient}
+and the finite table arguments in Sections~\ref{sec:scale} and
+\ref{sec:square} use $\PA$ alone. Section~\ref{sec:size} invokes
+$\LT$ to choose the level and build the trial. Inserting low bits gives an exact change
+of scale in a finite table. We then double a list of entire rows,
+keeping their action on a base column fixed. This gives enough room
+for all inputs up to $k$ before the first level at which the period
+reaches $2^k$. The last part of the paper compares theories, including
+a local forcing argument for choice, and carries the bounds through
+the proof transformations.
+\tableofcontents
+% --- conventions.tex ---
+\section{Theories and arithmetic conventions}\label{sec:statement}
+
+\subsection{Two uses of elementarity}
+
+Our formulation of $\ZF$ has extensionality, empty set, pairing, union,
+power set, infinity, foundation, separation and functional replacement.
+Both schemes allow parameters. We take choice to say that every set
+can be well ordered. In $W^-$ and $W^+$ we add $\exists x\,(jx\ne x)$
+and the universal closures
+\[
+                 \phi(\vec x)\ \longleftrightarrow\ \phi(j\vec x)
+\]
+for every pure formula, that is, every formula of the language of
+membership. In addition we allow separation with parameters for
+bounded formulas of the expanded language. In such a formula a bound
+may be a term containing iterates of $j$ and must omit the variable
+being bound. There is no replacement scheme for formulas involving
+$j$. In particular, producing each of a sequence of finite proofs
+in this theory requires less than collecting the corresponding
+iterations of $j$ inside the theory.
+
+In the pure language let $E(m,\kappa)$ assert that there are limit
+ordinals $\omega<\lambda<\mu$ and an elementary embedding
+$e:V_\lambda\longrightarrow V_\mu$ whose least moved ordinal is
+$\kappa$, with a sequence
+\begin{equation}\label{orbit}
+ u_0=\kappa,\qquad u_{i+1}=e(u_i)\quad(i<m),\qquad
+ u_i<\lambda\quad(0\le i\le m).
+\end{equation}
+This time elementarity is a single assertion about a set function.
+It uses satisfaction for set structures and ranges over all formula
+codes with assignments of the appropriate lengths. Put
+\[
+ E(m)=\exists\kappa\,E(m,\kappa),\qquad
+ \TE=\ZF+\{E(\num m):m\in\NN\},\qquad \TE^+=\TE+\AC .
+\]
+There is a separate axiom at each order. In a pure formula, a numeral
+is specified by a formula defining the indicated finite ordinal.
+Start with the empty set and at each step bind the previous value $w$
+by a fresh variable and define its successor $v$ by
+$\forall z\,(z\in v\leftrightarrow z\in w\lor z=w)$.
+This convention makes the order recoverable from an axiom instance.
+
+\subsection{Working with proofs in arithmetic}
+
+We describe our conventions in some detail because later a proof,
+its conclusion, and the number of witnesses asked for may all have
+nonstandard codes. Write $\pair{x,y}=2^x(2y+1)$ for the code of a
+list with head $x$ and tail of code $y$. The empty list has code zero. In set-theoretic arguments the same
+brackets denote the Kuratowski ordered pair or, with an index range,
+an indexed family.
+Both fields of a nonempty list are strictly smaller than its code.
+Trees have a constructor number and a list of immediate constituents.
+Variables are numbered. We fix an order on the free variables and
+allow assignments padded through the largest index. An unused entry
+can be filled with zero in arithmetic or with any element in a
+nonempty domain. Renaming, substitution avoiding capture, dualization
+and relativization are recursions on finite trees.
+
+We write $\widehat a$ for the translation of an arithmetic formula
+into set theory. For longer arguments we also write $\iota(a)=\widehat a$.
+Its quantifiers range over $\omega$. Terms are
+evaluated by binding their values from the innermost operations
+outwards, using finite recursion graphs for successor, addition,
+multiplication and exponentiation. Pure $\ZF$ proves existence and
+uniqueness of these values. Pure separation on $\omega$ proves each
+translated induction axiom. These proofs can be generated from the
+given terms and formulas. Thus $\PA$ verifies the translation of
+arithmetic proofs line by line.
+
+Use a classical Hilbert calculus with propositional axioms
+\[
+\begin{gathered}
+ A\to(B\to A),\qquad (\neg B\to\neg A)\to(A\to B),\\
+ (A\to(B\to C))\to((A\to B)\to(A\to C)).
+\end{gathered}
+\]
+Use universal instantiation by a term free for the variable and
+$\forall v(A\to B)\to(A\to\forall v B)$ when $v$ is not free in $A$.
+Include reflexivity, substitution for equality and the closed
+nonlogical axioms. The rules are modus ponens and generalization.
+A proof line carries either its axiom template and generating data
+or the indices of earlier lines used by its rule. Write $\Prf_T(d,b)$
+for the check of this information with last line $b$, and
+$\prov_T(b)$ for $\exists d\,\Prf_T(d,b)$. We use
+$\neg\forall v\,(v=v)$ as the contradiction in $\Con(T)$.
+For the recursive theories used here the checks are primitive
+recursive. If necessary their computations can be supplied as
+additional finite records.
+
+We frequently collect finitely many witnesses in $\PA$ without
+requiring a decision procedure for the relation they satisfy.
+Induct on the length of the initial segment already collected.
+At the successor step append one witness. The same argument works
+if the next choice depends on the preceding list and the relation
+guarantees a continuation for every legal prefix. Thus we may take
+maxima of finitely many bounds, choose least representatives and
+concatenate internally finite lists of proofs.
+
+\subsection{Partial truth}
+
+For a bounded formula, compute terms first and record the evaluations
+of each subformula at every value below the relevant bound.
+Induction on the syntax tree, with induction on interval length at a
+bounded quantifier, proves existence and uniqueness of the answer in
+$\PA$. Denote this predicate by $\Tr_{\rm bd}$. For $\Sigma^0_1$
+and $\Pi^0_2$ use, respectively, an existential block and a universal
+block followed by an existential block in front of a bounded matrix.
+Empty blocks are allowed. Quantifying over lists of the indicated
+lengths gives $\Tr_\Delta$ for either class $\Delta$. We use the
+single arithmetic sentence
+\begin{equation}\label{reflection:def}
+\begin{split}
+ \RFN^{\rm arith}_\Delta(T)\ \equiv\ \forall b,\vec a,d\ \bigl(&
+ \operatorname{Form}_\Delta(b,|\vec a|)\ \land\
+ \Prf_T(d,\cp{\iota(b(\num{\vec a}))})\\
+ &\longrightarrow\Tr_\Delta(b,\vec a)\bigr).
+\end{split}
+\end{equation}
+Here the first predicate checks the syntax and the assignment length.
+Corner quotes with variable inputs stand for code construction.
+The quantifiers in \eqref{reflection:def} are internal. The proof
+that the partial truth predicate agrees with any one of its instances
+is generated recursively from the instance. This is quite different
+from using a truth predicate for arbitrary arithmetic formulas.
+
+Let $\sigma(k)$ denote the existential assertion about $n$ in
+\eqref{main}. Include the table as part of the witness, writing its
+entries in base $2^n+1$. The defining laws can be checked by bounded
+loops, and each positive candidate period smaller than $2^k$ can be
+excluded by a mismatch in one cycle. These are bounded tests in the
+language with exponentiation. In particular $\sigma$ has the required
+$\Sigma^0_1$ presentation.
+% --- tables.tex ---
+\section{Cyclic powers and the action of a row}\label{sec:tables}
+
+For an element $g$ of a left-distributive system let $g^{[1]}=g$ and
+$g^{[i+1]}=g^{[i]}*g$. We will use the same finite calculation both
+to construct tables and to recognize them inside an algebra of traces.
+For background on the monogenic case see \cite{drapal}.
+
+\begin{lemma}\label{table}
+Suppose $I*x=x$ and $x*I=I$. If the first occurrence of $I$ among
+the powers of $g$ is $g^{[t]}$, then $t=2^s$ and these $t$ powers,
+in order, form $A_s$. Conversely there is exactly one $A_s$ for
+every $s\ge0$. In each row the first positive column giving zero is
+its period, which divides the table size. Reduction modulo a smaller
+table size is a homomorphism. In one lift a period stays fixed or
+doubles.
+\end{lemma}
+
+\begin{proof}
+Write $x_i=g^{[i]}$. There can be no repetition before $x_t$, since
+right multiplication by $g$ would then give an earlier occurrence of
+$I$. After $x_t$ the sequence starts again. Left distributivity gives
+\begin{equation}\label{tbl:row}
+                    a*(b+1)=(a*b)*(a+1)
+\end{equation}
+in index notation. Indeed $x_i*x_1=x_{i+1}$, and if $x_i*x_j=x_c$
+then $x_i*x_{j+1}=x_c*x_{i+1}$. Descending induction on $i<t$
+now constructs its whole row. The first value has index $i+1$.
+Each later step uses a row with larger index, so the indices increase
+strictly until $t$ is reached. The identity row restarts the block.
+Since $x_i*x_t=I$, its length $d_i$ divides $t$ and is at most $t-i$.
+
+The same recursion is forced in a table of prescribed size. The zero
+row starts at $1$ and is the identity by \eqref{tbl:row}. In a
+nonzero row the last entry must be zero, since otherwise the next
+entry would be strictly larger than the first. Thus the recursion
+also proves uniqueness.
+
+We check that $t$ is a power of two by induction on $t$, the case
+$t=1$ being immediate. Left translation is a homomorphism, so the
+$i$th row is the sequence of powers of $x_{i+1}$. For $i<t$ its
+first hit on $I$ occurs earlier than $t$. Hence every $d_i$ is a
+power of two. Let $B$ be the largest power of two dividing $t$.
+If $B<t$, the odd quotient is at least three. Put $a=t-2B>0$.
+For $a<c<t$ we have $d_c\mid B\mid a$, whence
+$x_c*x_{a+1}=x_{c+1}$. The row of $x_a$ therefore runs through
+$x_{a+1},\ldots,x_t$ without skipping an index. This gives
+$d_a=2B$, impossible.
+
+For existence start with the one-element table and suppose a table
+of size $d$ has been constructed. At size $2d$ set the zero row
+equal to the identity and construct the other rows in descending
+order, starting in column zero with value zero and using
+\eqref{tbl:row}. Throughout a row, reduction modulo $d$ agrees with
+the old recursion, by induction on the rows and then on the columns.
+If the old period is $p$, the new entry in column $p$ is zero or $d$.
+In the second case there is no return before $2p$, since a return
+must project to zero. Strict increase forces the entry at $2p$ to
+be zero. Both possible periods divide $2d$, so the cyclic convention
+is respected.
+
+It remains to check distributivity. Cases with a zero variable follow
+from the zero row and column. Descend first on $a$, then on $b$, and
+ascend on $c$, starting at zero. We obtain
+\[
+\begin{aligned}
+ a*(b*(c+1))
+  &=(a*(b*c))*(a*(b+1))\\
+  &=((a*b)*(a*c))*((a*b)*(a+1))\\
+  &=(a*b)*(a*(c+1)).
+\end{aligned}
+\]
+The first line expands $b*(c+1)$ and uses that $b*c$ is zero or
+larger than $b$. The second uses the induction hypothesis at $c$
+and the row recursion. The last uses the already treated row $a*b$
+and the recursion once more.
+\end{proof}
+
+\subsection{Two operations on rows}
+
+At level $s$ let $v_s$ be the two-adic valuation truncated at $s$,
+with $v_s(0)=s$. A row with index $a$ acts on $\{0,\ldots,s\}$ by
+\[
+                       J_a(t)=v_s(a*2^t).
+\]
+At level $h\le s$ the output is zero exactly when that row's period
+divides the input. As the period is a power of two, this proves
+$v_s(a*y)=J_a(v_s(y))$. In particular $J_a(t)\ge t$. If
+$J_a(t)=h<s$, the period at level $h+1$ divides $2^{t+1}$ by
+Lemma~\ref{table}, so $J_a(t+1)>h$. We call the value $s$
+\emph{saturation}. Until saturation the action is strictly increasing.
+
+Write $\Fix(J,u)$ if $J$ fixes every $t<u$. The critical point
+$c_{J_a}$ is $v_s(a)$, with $s$ used for the identity. In fact the
+projection at level $v_s(a)$ is the identity row. If this level is
+below $s$, one level higher the row is nonzero and its period is at
+most half the size of the table. This proves the assertion and shows
+that $\Fix(J,u)$ is equivalent to $c_J\ge u$.
+
+We keep the row index even when working with its action. Define
+\[
+ J_a\bat J_b=J_{a*b},\qquad J_aJ_b=J_{a*(b+1)-1}.
+\]
+Juxtaposition means composition, with the right factor applied first.
+Indeed, on table elements the composite of two left translations is a
+homomorphism taking $1$ to $a*(b+1)$. The indicated left translation
+has the same value there, and $1$ generates the table. Distinct left
+translations have distinct values at $1$. This proves associativity
+at the level of row indices and identifies the zero row as the unit.
+The identities we use are
+\begin{align}
+ (J\bat K)J&=JK,& c_{J\bat K}&=Jc_K,\label{acteq}\\
+ \Fix(K,u)&\ \Longrightarrow\ \Fix(J\bat K,Ju),\label{fixeq}\\
+ (JK)\bat P&=J\bat(K\bat P)=(J\bat K)\bat(J\bat P).\label{rowid}
+\end{align}
+The first equation is distributivity on table elements. The critical
+point equation is the valuation calculation above, and implies
+\eqref{fixeq}. Applying the two descriptions of a composite to the
+index of $P$ gives \eqref{rowid}. Thus applying $J$ to an entire
+configuration replaces a row $K$ acting in it by $J\bat K$.
+
+All finite assertions here are provable in $\PA$. In $\PA+\LT$
+the first level with $1*2^t\ne0$ is $q(t+1)$. Its valuation there is
+$q(t+1)-1$, and every higher projection preserves that valuation.
+Consequently
+\begin{equation}\label{jstar}
+ j_*(t)=q(t+1)-1,\qquad J_1(t)=\min\{s,j_*(t)\}.
+\end{equation}
+By taking a level above the values being compared we see that $j_*$
+is strictly increasing. In particular $j_*(0)=1$ by $A_1,A_2$.
+% --- traces.tex ---
+\section{Reading a period from a critical orbit}\label{sec:upper}
+
+The first use of the embedding scheme takes place entirely in pure
+set theory. We will later need the last image point of the orbit,
+even though it need not be in the domain of the embedding.
+
+\begin{lemma}\label{upper:layers}
+In $\ZF$, let $e$ witness $E(m,\kappa)$ and put
+$u_{m+1}=e(u_m)$. The ordinals $u_0,\ldots,u_{m+1}$ are strictly
+increasing limits above $\omega$. For each of them, say $\delta$,
+and each $a<\delta$, there is no cofinal map $V_a\to\delta$.
+Each $V_\delta$ satisfies $\ZF$. Both inclusion and the restriction
+of $e$ are elementary between successive ranks on this list.
+\end{lemma}
+\begin{proof}
+Inside a rank of limit height the cumulative hierarchy up to any
+lower height is computed correctly. The sequence defining it has
+only a fixed finite overhead in rank. The same observation applies
+to satisfaction for a lower rank. Use functions with finite ordinal
+domain for assignments. Tuples from $V_a$, sets of such tuples and
+a table assigning a set of tuples to each subformula have rank below
+$a+\omega$ for $a>\omega$. Complements, intersections and projections
+give the same table inside and outside the limit rank. This checks
+each code, without requiring a truth predicate for the ambient
+universe. In particular $e(V_a)=V_{e(a)}$, and relativization gives
+elementarity of the restriction to $V_a$.
+
+The map fixes $\omega$ and each of its elements, preserves order and
+successor, and never decreases an ordinal. Thus its critical point
+$u_0$ is a limit above $\omega$. It fixes $V_{u_0}$ pointwise by
+rank induction. Indeed, once a rank is preserved and each of its
+points is fixed, membership in any subset of it is preserved point
+by point. Consequently $V_{u_0}\prec V_{u_1}$. A cofinal map
+$V_a\to u_0$ as in the statement would be in the domain of $e$.
+Its image would have the same domain and the same individual values
+but would have to be cofinal in $u_1$.
+
+The assertion excluding such maps is absolute at higher limit ranks,
+since any counterexample has only finite extra rank. This assertion,
+the limit property and the elementary inclusion transfer successively
+by $e$. For the last inclusion the two source parameters are
+$u_{m-1},u_m$ if $m>0$. The case $m=0$ was proved directly.
+Strict increase follows by applying $e$ to successive inequalities.
+
+The elementary set existence axioms hold by the limit height, and
+separation follows by taking a subset in the surrounding universe,
+using satisfaction for $V_\delta$. For replacement collect the
+unique values in the surrounding universe by that same satisfaction
+relation. Their ranks must be bounded below $\delta$. Otherwise
+extend the function assigning ranks to a suitable $V_a$ by zero
+off its original domain and obtain a forbidden cofinal map. Hence
+the collection belongs to $V_\delta$. The argument works uniformly
+for the codes of all scheme instances.
+\end{proof}
+
+\begin{prop}\label{upper:zf}
+There is a single proof
+\begin{equation}\label{upper:uniform}
+ \ZF\vdash\forall k\in\omega\,
+             (E(k+1)\longrightarrow\widehat{\sigma}(k)).
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix the indicated witness and put $\gamma=u_{k+1}$,
+$\eta=u_{k+2}$, $D=V_\gamma\prec V_\eta$. We use elementary maps
+$F:V_\xi\to V_\theta$ between limit ranks with
+$\omega<\xi\le\theta$. Allow elementary inclusions, with
+$c(F)=\xi$. Otherwise require that the orbit starting at the least
+moved ordinal $c(F)$ reaches or passes $\xi$ in finitely many
+steps. This condition persists on restricting to a lower limit
+rank $V_\delta$ with target $V_{F(\delta)}$. Either the restriction
+is the identity on its domain, or the original orbit can be stopped
+at its first crossing of $\delta$.
+
+\emph{Traces.}
+Take $\xi=\gamma$ and $\theta\le\eta$. The map
+$J=e\upharpoonright D$ qualifies. Retain from each map the relation
+\[
+ T_F=\{(x,y)\in D^2:y\in F(x)\}.
+\]
+The first ordinal $\alpha$ on its diagonal is $c(F)$, with the
+default value $\gamma$ for an empty diagonal. For $R\subseteq D^2$
+write $R_\alpha=R\cap V_\alpha^2$. Define
+\begin{equation}\label{traceprod}
+          (T_F*R)_\alpha=F(R_\alpha)\cap V_\alpha^2
+                   \qquad(\alpha<\gamma).
+\end{equation}
+These sections agree on overlaps, since $F(V_\alpha)$ contains
+$V_\alpha$. Each membership test on the right uses just the trace
+at the argument $R_\alpha\in D$. The product therefore depends only
+on $T_F$, and the inclusion trace $I$ acts as a left identity.
+
+\emph{Lowering the target.}
+Suppose $T_F\ne I$. The last point before the orbit crosses
+$\gamma$ has image at least $\gamma$. We can take arbitrarily large
+limit $\delta<\gamma$ above that point, since the preceding lemma
+implies uncountable regularity. Thus $F(\delta)>\gamma$.
+For any second trace $T_G$, the restriction of $G$ to $V_\delta$
+belongs to $V_\eta$, since $G(\delta)<\eta$. There it witnesses
+the existence of an allowed map with source $V_\delta$ and trace
+$(T_G)_\delta$. The assertion includes the finite crossing condition
+or the inclusion alternative. Both parameters belong to $D$. By
+$D\prec V_\eta$ there is such a map
+$g:V_\delta\to V_\varepsilon$ with $\varepsilon<\gamma$.
+
+Apply $F$ to this small map and then restrict it to $D$.
+\[
+ K=F(g):V_{F(\delta)}\longrightarrow V_{F(\varepsilon)},\qquad
+ H=K\upharpoonright D:D\longrightarrow V_{K(\gamma)} .
+\]
+Here $K(\gamma)<F(\varepsilon)<\theta$. The trace equation for $g$
+transfers to $K$ and gives
+$T_H=F((T_G)_\delta)\cap D^2=T_F*T_G$. For the last equality restrict
+to each $V_\alpha^2$ with $\alpha<\delta$ and use compatibility.
+In fact for $\delta\le\alpha<\gamma$ the restriction of
+$F((T_G)_\alpha)$ to $V_{F(\delta)}^2$ is $F((T_G)_\delta)$.
+This proves closure and the strict decrease of the least possible
+target height for a nonidentity left factor.
+
+The small trace also determines $c(g)=\min(c(G),\delta)$.
+If $T_G=I$, the restriction of $K$ fixes $D$ pointwise. Hence
+$T_F*I=I$. Otherwise take $\delta>c(G)$ to get
+\[
+                      c(H)=\min\{F(c(G)),\gamma\}.
+\]
+
+\emph{Distributivity.}
+Given $\alpha<\gamma$ take $\delta$ large enough that
+$B=R_\alpha\in V_\delta$ and $\alpha<\delta$. The values $g(B)$
+and $G(B)$ agree on $V_\alpha^2$ by equality of the restricted
+traces. Using $K(F(B))=F(g(B))$ we get
+\[
+\begin{aligned}
+ (T_F*(T_G*R))_\alpha
+   &=F(g(B)\cap V_\alpha^2)\cap V_\alpha^2\\
+   &=K(F(B))\cap V_\alpha^2\\
+   &=(T_H*(T_F*R))_\alpha .
+\end{aligned}
+\]
+In the last step one can intersect $F(B)$ with $V_\alpha^2$
+before applying $K$, since $K(V_\alpha)\supseteq V_\alpha$.
+The identity left factor gives the law directly.
+
+\emph{The period.}
+The left-associated powers of $T_J$ must reach $I$. Otherwise their
+least target heights would descend indefinitely. Lemma~\ref{table}
+identifies the powers with $A_n$ for some $n\ge1$, with $T_J$
+at index $1$. Now start at $T_J$ and multiply on the \emph{left}
+by $T_J$ a further $k$ times. The critical points are
+$u_0,\ldots,u_k<\gamma$, so all the corresponding indices are
+nonzero. Their valuations start at zero and increase strictly under
+$J_1$. If $k>0$, the last input is divisible by $2^{k-1}$.
+Since the output is nonzero, the power of two $p_n$ cannot divide
+$2^{k-1}$, proving $p_n\ge2^k$. For $k=0$ only positivity is needed.
+\end{proof}
+
+\begin{lemma}\label{upper:translate}
+$\PA$ verifies a transformation of $\TE$ proofs into $W^-$ proofs
+preserving their pure conclusions.
+\end{lemma}
+\begin{proof}
+In $W^-$ use bounded separation on $X\times j(X)$ to obtain
+$j\upharpoonright X$. The two component variables can be bounded by
+$X$ and $j(X)$. If a set of rank $a$ is moved, some ordinal in
+$a+1$ is moved. Otherwise pure induction on rank with the set
+parameter $j\upharpoonright V_{a+1}$ proves that the given set is
+fixed. Bounded separation now yields a least moved ordinal $\kappa$.
+Use $j\upharpoonright\omega$ and pure induction to see that every
+natural number is fixed. Hence $\kappa>\omega$ is a limit and
+$j(\kappa)>\kappa$. Apply pure elementarity to the single formula
+for set satisfaction. Codes and the indices of assignments are fixed,
+so $j\upharpoonright V_\lambda$ is elementary for all codes at once.
+
+Given the input $m$, write down terms $\kappa_i=j^i(\kappa)$ up to
+$i=m+2$. Instantiate preservation of order and of limit ordinals
+at each step. Use $\lambda=\kappa_{m+1}$ and $\mu=\kappa_{m+2}$.
+Starting with the empty graph append the pairs
+$\pair{i,\kappa_i}$ through $i=m$. Each extension uses a fixed
+derivation verifying the new domain, preservation of the earlier
+values and the new recursion equation. This gives a proof of
+$E(\num m)$. Replacing each scheme line by this proof and adjusting
+earlier line references is primitive recursive. Induction on the
+number of steps and then on proof length verifies it in $\PA$.
+The induction producing the sequence of proofs takes place in
+arithmetic. No set of iterates of arbitrary length has been collected
+in $W^-$.
+\end{proof}
+
+\begin{prop}\label{prop:upper}
+$\PA$ proves both implications
+\[
+\begin{aligned}
+ \RFN^{\rm arith}_{\Sigma^0_1}(W^-)
+       &\longrightarrow \RFN^{\rm arith}_{\Sigma^0_1}(\TE),\\
+ \RFN^{\rm arith}_{\Sigma^0_1}(\TE)&\longrightarrow\LT .
+\end{aligned}
+\]
+\end{prop}
+\begin{proof}
+Use Lemma~\ref{upper:translate} for the first implication. For the
+second, instantiate the fixed proof of \eqref{upper:uniform} at the
+numeral for $k$, verify its successor and append the scheme axiom
+$E(\overline{k+1})$. This constructs a $\TE$ proof of the translation
+of $\sigma(\num k)$. Apply reflection and the evaluation equations
+for this fixed formula.
+\end{proof}
+% --- trials.tex ---
+\section{Finite trials}\label{sec:trial}
+
+We turn to the converse. In the next several sections all reasoning
+takes place in $\PA$. We do not assume that the periods are unbounded.
+A trial consists of a chain of increasing tuples of positions in a
+table, together with a single row acting as a shift along the chain.
+The level $s$ of the table bounds the numerical values that can
+appear in the trial. Its length measures how many times we can move
+to a later tuple while keeping information already obtained.
+
+\begin{theorem}[Finite witnesses]\label{finite:witness}
+$\PA$ proves the following assertion, uniformly in a bounded arithmetic
+matrix $\theta$, a parameter list $\vec a$ and a proof code. If the
+proof is a $\TE$ proof of
+$\iota(\forall x\,\exists\vec y\,\theta(\num{\vec a},x,\vec y))$,
+there is an $\ell\ge1$ such that every trial of length $\ell$ at any
+level $s$ satisfies
+\[
+           \exists\vec y<s\quad\Tr_{\rm bd}(\theta,\vec a,x,\vec y)
+\]
+for every input $x$ it admits. The bound is componentwise and the
+witness list may be empty.
+\end{theorem}
+
+The assertion makes sense even if some lengths admit no trials.
+Only in Section~\ref{sec:size} will we prove existence at the levels
+needed for Theorem~\ref{main:b}.
+
+\subsection{Columns and edges}
+
+Fix a table $A_s$. A column of height $H$ is a strictly increasing
+tuple $S=(S_0,\ldots,S_H)$ from $[0,s)$. Our base column $B$ is
+the first $H+1$ points of the orbit of the critical point of a
+nonidentity row, with $H\ge6$ and $B_H<s$. An edge $S\to T$
+requires $S_H<T_0$ and, for each $1\le r\le H$, a row $Q$ such that
+\begin{equation}\label{edge}
+ \Fix(Q,S_0),\qquad QS_i=T_i\ (0\le i<r),\qquad QT_{r-1}\le T_r .
+\end{equation}
+Different positions may use different rows. The last inequality
+leaves room for one more application of the witness. At position
+one, for example, $Q$ takes the starting point to $T_0$ and takes
+$T_0$ no farther than $T_1$.
+
+There are two ways of producing new edges. If $JT_H<s$, applying
+$J$ gives $JS\to JT$ with witnesses $J\bat Q$ by
+\eqref{acteq}--\eqref{fixeq}. Also, if $T\to V$, with witness $D$
+at position $r$, then $D$ fixes $S$ pointwise. The row $D\bat Q$
+maps the first $r$ entries of $S$ as required and fixes everything
+below $S_0$. For the final inequality use
+\[
+ (D\bat Q)V_{r-1}=DQT_{r-1}\le DT_r<DV_{r-1}\le V_r .
+\]
+The strict inequality follows from $T_r<V_{r-1}$ and the last
+bound. Thus edges compose.
+
+Call $T$ available if $B\to T$. Between available columns all
+witnesses belong to
+\[
+                \act=\{J:\Fix(J,B_H+1)\}.
+\]
+This set contains the identity and is closed under both operations
+on rows. Its members preserve $B$. In what follows all actions
+are by members of $\act$ unless we are constructing a trial or
+starting from $B$. Applying a row to a prefix requires only that the
+last position of that prefix have image strictly below $s$.
+
+\subsection{Cells and the range of numbers}
+
+Call $t=T_0$ the time of $T$. At time $t$ we have a bottom cell
+$\bd$ and positive cells
+\[
+ c=(p_c,A^c),\qquad B_H<p_c<a_c=A^c_0<\cdots<A^c_5<t .
+\]
+Put $\bd<c$ for every positive $c$, and for positive cells put
+$b<c$ if $A^b_5<p_c$. Write $\le$ for this strict order together
+with equality. The order need not compare all pairs. Rows act on
+the coordinates and fix the bottom cell. The bottom cell is always
+eligible. For a positive cell its eligibility at a column is the test
+\begin{equation}\label{elig}
+ E_c(T)\ \equiv\ \exists Q\in\act\
+ \bigl(\Fix(Q,a_c)\land\bigwedge_{i=0}^5 QA^c_i=T_i
+                         \land QT_5\le T_6\bigr).
+\end{equation}
+Acting by $J$ carries this test to the image test with witness
+$J\bat Q$. The two cutoffs $p_c<a_c$ serve different purposes.
+A row fixing everything below $a_c$ can move $a_c$ while leaving
+unchanged the range of cells below $c$.
+
+After two edges any two cells present at the beginning have a common
+strict upper cell that is eligible. Indeed, if $O\to U\to T$, take
+$p=O_0$ and $A=U_{\le5}$. The sixth witness of $U\to T$ verifies
+\eqref{elig}, and all the original cell coordinates lie below $p$.
+
+Write $T^-$ for $T$ with its last entry deleted. Let $e(n)$ be the
+least possible last coordinate of the endpoint of a chain of $n$
+edges of height $H-1$ starting at $B^-$. Allow all rows here. Set
+$e(n)=s$ when there is no such chain. A number $n$ is present at
+time $t$ if $e(n)<t$. Cutting off the last edge shows that the
+numbers present form an initial segment and that $n\le e(n)$ when
+$e(n)<s$. In particular the test is finite, since $n\ge s$ can be
+discarded. Zero is present at every available column. Row actions
+on numbers preserve their values.
+
+\begin{lemma}\label{short:edge}
+If $T$ is available and $e(n)<T_0$, there is a chain
+\[
+ T^-=Z^0\to\cdots\to Z^n,\qquad Z^n_{H-1}<T_H .
+\]
+Its witnesses belong to $\act$, and $e(n+1)<T_H$.
+\end{lemma}
+\begin{proof}
+Apply the position $H$ witness $Q$ of $B\to T$ to a chain realizing
+$e(n)$. The first column becomes $T^-$ and the last coordinate is
+$Qe(n)<QT_0\le QT_{H-1}\le T_H$. The transported witnesses fix
+everything below $T_0$ and in particular belong to $\act$.
+Prepend the truncated edge $B^-\to T^-$ to obtain the last assertion.
+\end{proof}
+
+\begin{defn}\label{trial}
+A trial of length $\ell\ge1$ consists of the data $s,H,B$ above
+with $H\ge\ell$, a chain $T^0\to\cdots\to T^\ell$ of available
+columns, a row $P\in\act$ and two positive cells $\cc,\ddc$ eligible
+at $T^0$, such that
+\[
+ PT^i=T^{i+1}\quad(0\le i<\ell),\qquad
+ \Fix(P,p_{\cc}),\qquad P\cc=\ddc>\cc .
+\]
+It admits $x$ if $e(x)<T^0_0$. We call a chain with the indicated
+action of $P$ synchronized.
+\end{defn}
+
+\subsection{Tests on prefixes}
+
+We need to retain some parameters unchanged as time advances and
+move others by rows. A parameter $X$ at time $t$ has a value
+$X_{v,J}$ at each slot $(v,J)$ with $Jt\le v<s$.
+Write $JX=X_{Jt,J}$ and $X|_v=X_{v,\id}$. We call the latter
+operation extension. Whenever the expressions are defined we require
+\begin{equation}\label{slots}
+ X_{t,\id}=X,\qquad (X_{v,J})_{w,K}=X_{w,KJ},\qquad
+ \Fix(J,t)\ \Longrightarrow\ X_{v,J}=X|_v .
+\end{equation}
+Cells and numbers have these properties. The next section constructs
+a third sort of parameter, called a label. We generally suppress
+extension to the time at which an expression is evaluated.
+
+A test of rank $r$ uses parameters at $T_0$ and just the prefix
+$T_{\le r}$. For this definition any strictly increasing prefix
+above $B_H$ and below $s$ is allowed. A true test must stay true
+under simultaneous action on the prefix and parameters
+(\emph{covariance}), and under increasing the last coordinate alone.
+At rank zero the latter operation extends the parameters. Comparisons
+of cells and numerical tests have rank zero. Eligibility has rank six,
+using the constant true test at the bottom.
+
+Given a finite list $\Delta(\vec p,z)$ of tests, let
+$r=1+\max_{A\in\Delta}\rk A$, using zero for the empty maximum.
+The following test is called a command.
+\begin{equation}\label{cmd}
+ [z;\Delta](\vec p;T)\ \equiv\
+ \forall J\in\act\ \bigl(JT_r<s\ \longrightarrow\
+       \neg\exists z\ \bigwedge_{A\in\Delta} A(J\vec p,z;JT)\bigr).
+\end{equation}
+Here $z$ is a tuple of fresh parameters at $JT_0$. Each premise
+uses its own prefix, and all required eligibility tests must be
+listed. With no new parameters write $[\Delta]$ and put $KA=[A]$.
+This is a rejection of $A$ under all permitted actions, a stronger
+test than failure of $A$ at the given prefix. Composition proves
+covariance of \eqref{cmd}, and raising its last coordinate only
+reduces the range of actions.
+
+Write $\Gamma\fa A$ if there are a number of edges and a minimum
+height such that on every sufficiently high available chain of that
+length, truth of $\Gamma$ at the start ensures truth of $A$ at the
+end, with parameters extended. For $A=\bot$ this means that no
+such chain starts with $\Gamma$. We say in this case that the
+premises close. The two bounds may depend on the syntactic data,
+but are uniform in the table, chain and parameter values.
+
+\begin{lemma}[Compression]\label{rules}
+Tests pass along edges. A command and an instance of all its premises
+close immediately. If $\Gamma,\Delta(z)\fa\bot$ costs $m$ edges
+and $z$ does not occur in $\Gamma$, then
+$\Gamma\fa[z;\Delta]$ costs at most $m+1$ edges.
+\end{lemma}
+\begin{proof}
+For a test of positive rank $r$ on $S\to T$ one may even start
+with its last coordinate enlarged to $w$ with $S_r\le w<T_0$.
+The position $r$ witness $Q$ takes the preceding entries to those
+of $T$ and satisfies $Qw<QT_0\le T_r$. It acts on the old parameters
+just by extension. Apply covariance and then increase the last
+coordinate. At rank zero use extension directly. The identity action
+proves immediate closure.
+
+Suppose the asserted command fails at $T^{m+1}$, say by $J,z$.
+Use the witness $Q$ at its rank $r$ for the composite edge
+$T^0\to T^{m+1}$. Since
+\[
+ JQT^m_H<JQT^{m+1}_0\le JT^{m+1}_r<s ,
+\]
+we can apply $JQ$ to the entire first $m$ edges. The first $r$
+entries of the new initial column coincide with those of
+$JT^{m+1}$. The old parameters agree by \eqref{slots}. All premises
+of the failed command have rank below $r$, so the very same $z$
+works on this new initial column. The transported chain contradicts
+the assumed closure.
+\end{proof}
+
+This proof also works in a family carrying extra data, provided
+that consecutive subchains may be retained and rows applied
+simultaneously to the chain and the data. The extra conditions must
+be independent of $z$. We will specify the retained data when we use
+this observation. Successive inferences add their edge counts.
+Parallel ones take the maximum, since tests persist. Heights are
+increased to cover every rank used. We will often \emph{branch} on
+$A,B$ when $KA,KB\fa\bot$. Indeed if adding either $A$ or $B$
+closes the current premises, compression supplies both $KA$ and
+$KB$. In particular branching on $A,KA$ is allowed, since $KA$
+conflicts with $KKA$.
+% --- labels.tex ---
+\section{Labels and the two signs of a formula}\label{sec:one}
+
+Here is the coding problem that determines the rest of the
+construction. We want a structure $\HH$ with cells, labels in
+cells, a ternary relation $R$ and an elementary self-embedding $h$.
+For a label $x$ write $x<c$ when $\Cell(x)<c$. Given a formula
+$\varphi(\vec p,u,y)$ and cells $d,hd<c$, we want a label $Z$ at
+$c$ such that, for \emph{all} labels $x,y$,
+\begin{equation}\label{one:target}
+ R(Z,x,y)\ \longleftrightarrow\
+ \Cell(x)\le d\ \land\ y<c\ \land\ \varphi(\vec p,hx,y).
+\end{equation}
+The map $h$ occurs here in the specification, outside the formula
+$\varphi$. Taking $d=\bd$, fixing $x$ to be zero and ignoring $hx$
+will give comprehension below $c$. Taking $\varphi$ to express
+equality will give a restriction of the graph of $h$.
+
+In a trial $P$ plays the role of $h$. The difficulty is that an
+argument $x$ supplied much later need not have been available, even
+as the image of another argument, when $Z$ was chosen. We first
+describe all allowable labels independently of $\varphi$. We then
+show that one of them can answer the required questions.
+
+\subsection{Enumerating labels}
+
+At the bottom cell the labels are precisely the numbers present,
+written $\beta(n)$ when their role as labels matters. Each label
+$X$ has two bits $S_1(X),S_2(X)$, regarded as rank zero tests,
+and two readings $R^\pm(X,x,y)$ of rank two. Outside the range
+$x,y<\Cell(X)$ the readings are respectively false and true.
+The bottom bits are false and true as well. Define the lists of tests
+\[
+ H_X=(KS_1(X),S_2(X)),\qquad
+ G_X=(H_X,E_{\Cell(X)}).
+\]
+We call these low and full qualification. Low qualification sees only
+the first two entries of a column. Full qualification also checks
+the cell. These two requirements are kept separate so that checking
+inputs in a lower cell will not repeatedly increase the rank of a
+reading.
+
+At a fixed time and cell we will compare labels by a preorder
+$\preceq$. For bottom labels it is numerical equality. In a positive
+cell, $X\preceq Y$ means that in every slot, including the present
+one, for every permissible prefix and pair of inputs, each reading
+of $X$ implies the reading of $Y$ of the same sign. This definition
+compares the readings, without comparing the two bits. By composition
+of slots the preorder persists under action and extension.
+
+Construct the domains in decreasing order of time. At a given time
+$t$ start with the bottom cell and proceed in increasing order of the
+last coordinate of positive cells. For a positive cell $c$ enumerate
+the following finite data.
+\begin{enumerate}
+\item Choose the two bits and a pair of truth tables indexed by
+$x,y<c$ and $t<t_1<t_2<s$. The latter are the current readings
+on $(t,t_1,t_2)$.
+\item For each slot $(v,J)$ with $v>t$ choose an already constructed
+label in cell $Jc$ at time $v$. A slot with $v=t$ has $Jt=t$, so
+$J$ fixes $[0,t]$ by strict increase up to $t$. Interpret such a
+slot as the candidate itself, without entering a self-reference in
+its data.
+\end{enumerate}
+Keep just the candidates satisfying the following tests.
+\begin{enumerate}
+\item The slots obey \eqref{slots}. The bits and the readings are
+tests of the indicated ranks. Both readings are increasing in each
+input for the preorder in its cell.
+\item For $\Fix(L,a_c)$ and $Lt\le v<s$, at the same time, prefix
+and inputs, require for either sign
+\begin{equation}\label{back}
+ R^\eps(X_{v,L},x,y)\ \longrightarrow\
+ R^\eps(X_{v,\id},x,y).
+\end{equation}
+The lower cells are the same on both sides since $Lp_c=p_c$.
+\item At every available column starting at $t$, whenever $X,x,y$
+are fully qualified, the two rejections $KR^+,KR^-$ cannot both
+hold. If the column has an available successor, the two readings
+$R^+,R^-$ cannot both hold either.
+\end{enumerate}
+Remove duplicates. All preorders needed for the input tests are
+already known at lower cells. Checking a rejection uses the candidate's
+own fields, lower cells, and values at strictly later times. Thus
+the recursion has no circular step. Finite products, enumeration of
+function tables and filtering suffice. Induction in the indicated
+order proves totality in $\PA$, without a bound on the size of these
+domains in terms of the numbers present at $t$.
+
+\begin{lemma}\label{back:order}
+If $L$ fixes the cell of $X$ and $Lt<s$, then
+$LX\preceq X|_{Lt}$.
+\end{lemma}
+\begin{proof}
+This is immediate for numbers. For a positive cell $c$, fixing $a_c$
+implies fixing everything below $a_c$. At any subsequent slot
+$(v,J)$ compare the two labels by applying \eqref{back} to $JX$
+with row $J\bat L$. This row fixes everything below $Ja_c$ and
+$(J\bat L)J=JL$. Since $v\ge JLt\ge Jt$, the two values are precisely
+the ones to be compared.
+\end{proof}
+
+\subsection{Interpreting formulas by tests}
+
+Our auxiliary language has sorts for cells and labels. It contains
+equality and order on cells, $\bd$, $\Cell$ and $R$. For the moment
+it has no equality on arbitrary labels. On bottom labels it has
+numerical equality, order, zero, and the graphs of successor,
+addition, multiplication and exponentiation. There is also one
+predicate $B_\delta$ for each bounded formula code $\delta$ of the
+original language of arithmetic. Numerical predicates are false on
+a tuple containing a nonbottom label. On bottom labels they use
+actual arithmetic, even if intermediate values exceed $s$. Thus
+$B_\delta$ does not evaluate formulas of the expanded language.
+The zero constant denotes $\beta(0)$.
+
+Associate to a formula $\varphi$ two tests $D_\varphi^+,D_\varphi^-$.
+For $R$ use the two readings. All other atoms use the actual answer
+and its negation. Negation exchanges signs. Conjunction and existential
+quantification use the same construction. If the constituent signs
+are $a_i,a'_i$, put
+\begin{equation}\label{signs}
+ D^+=K[z;G_z,(a_i)_i],\qquad
+ D^-=[z;G_z,(Ka'_i)_i].
+\end{equation}
+For conjunction take two constituents and omit $z,G_z$. For an
+existential quantifier take one constituent and bind $z$. Qualification
+of a cell variable is just $E_z$. A number variable is a bottom
+label, with automatic qualification. Other connectives can be expanded
+in these three. Both signs are increasing in each free label at fixed
+cell. For an atom this follows from the input test and the definition
+of the preorder on the recording label. In \eqref{signs} the old
+parameters pass through two reversals of implication.
+
+Call $a,a'$ complementary if both $a,a'\fa\bot$ and
+$Ka,Ka'\fa\bot$. This concerns sufficiently long chains. At a given column it is
+possible that neither sign holds.
+
+\begin{lemma}\label{sign:dual}
+With fully qualified parameters the signs of a formula of depth $e$
+are complementary, with a bound on the number of edges depending
+only on $e$.
+\end{lemma}
+\begin{proof}
+One edge suffices for atoms by the label tests. For ordinary atoms
+the answer is unchanged under permissible actions. Negation makes
+no change to a bound. Suppose the constituents have bound $m$.
+
+If both signs in \eqref{signs} hold, temporarily add the qualified
+input and all $a_i$. The conflict of $a_i$ with $a'_i$ gives
+$Ka'_i$ by compression. The instance contradicts $D^-$. Abstract
+the temporary premises by Lemma~\ref{rules}. The resulting command
+contradicts $D^+$.
+
+If both rejections hold, temporarily add the qualified input and
+all $Ka'_i$. Branch successively on $a_i,a'_i$, using closure of
+$Ka_i,Ka'_i$. A branch with $a'_i$ closes immediately. On the
+all-positive branch the command inside $D^+$ conflicts with its
+instance, so one compression gives $D^+$ and contradicts $KD^+$.
+Abstracting the temporary premises gives $D^-$, contrary to $KD^-$.
+There are at most two branches to decide successively. The rule of
+Lemma~\ref{rules} gives the common bound $4m+5$.
+\end{proof}
+
+\subsection{Arguments whose cells are not yet eligible}
+
+Let $u$ denote a pair of low-qualified labels, and let $E$ list the
+eligibility of their two cells. For fixed fully qualified parameters
+$\vec p$ define guarded signs of $\varphi(\vec p,u)$ by
+\begin{equation}\label{guard}
+             B^+=K[E,D_\varphi^+],\qquad
+             B^-=[E,KD_\varphi^-].
+\end{equation}
+Here $E$ is a list of tests, with no new variable bound. It is
+unrelated to the embedding axiom $E(m,\kappa)$. In the proof of
+Lemma~\ref{sign:dual} use $E$ in place of $G_z$. Every appeal to
+complementarity of the constituent then occurs under the temporary
+assumption $E$. Thus $B^\pm$ are complementary even before the cells
+are known to be eligible. With $E$ present, $B^\eps$ conflicts with
+$D_\varphi^{-\eps}$ by the same argument. Fix a common bound $g$
+for these closures, enlarging it if necessary.
+
+For low-qualified pairs $u\preceq v$, with the order taken
+componentwise, $KB^\eps(v)$ implies $KB^\eps(u)$ immediately.
+For the other direction assume $KB^\eps(u)$ and temporarily add
+$B^\eps(v)$. Complementarity and compression give $KB^{-\eps}(v)$,
+hence $KB^{-\eps}(u)$. This closes with the first premise.
+Compressing once more gives $KB^\eps(v)$ at a cost of at most
+$2g+2$ edges. In particular, if all seven pairs in
+\begin{equation}\label{cost}
+ u=u_0\preceq u_1\succeq u_2\preceq u_3
+             \succeq u_4\preceq u_5\succeq u_6
+\end{equation}
+are low-qualified, $B^\eps(u)$ and $KB^\eps(u_6)$ close within
+$N=6(2g+2)$ edges. The specific six comparisons will arise from
+moving the first argument through two different rows.
+% --- reading.tex ---
+\section{Reading a relation on two short prefixes}\label{sec:reading}
+
+We now construct a label for \eqref{one:target}. The data from an
+early edge will determine all its later readings. The first two
+coordinates of a new query locate a copy of the old source, and the
+third bounds the part of the old target that may be used. We first
+define the readings, then supply the two bits required for admission
+to the label domain. Only after this will we verify the meaning of
+the readings along a synchronized chain.
+
+\subsection{The reading command}
+
+Choose
+\[
+ b=1+\max\{6,\rk KB^+,\rk KB^-\}
+\]
+and take height at least $b+1$ and at least every other rank used
+below. From an edge $O\to PO$ with row $P\in\act$ and parameters
+at $O$ satisfying $d,Pd<c$, retain
+\[
+ \lambda=(O_{\le b},(PO)_{\le b},P,\vec p,d,c),\qquad
+ r(\lambda)=(PO)_b .
+\]
+For $Lr(\lambda)<s$, apply $L$ to the prefixes and parameters and
+replace $P$ by $L\bat P$. This defines $L\lambda$. The identities
+\eqref{acteq} and \eqref{rowid} give composition. We include all
+such images as possible sources of records. They need only the
+indicated prefixes. In particular the remainder of an image column
+may have saturated.
+
+At $r(\lambda)<v<s$ the proposed record $Z(\lambda,v)$ is in cell
+$c$. Its $(w,L)$ value is $Z(L\lambda,w)$. On the prefix
+$t=(v,t_1,t_2)$ give $R^+,R^-$ the values false and true if
+$\Cell(x)\nleq d$ or $y\not<c$. Otherwise $R^\eps(Z,x,y;t)$ holds
+if there is a row $W\in\act$ with
+\begin{equation}\label{read}
+\begin{gathered}
+ \Fix(W,a_c),\qquad WO_0=v,\quad WO_1=t_1,\qquad
+ C=W(PO)_{\le b},\quad C_b<t_2,\\
+ u=((W\bat P)x,y),\\
+ {}[u_1,\ldots,u_6;\ \text{\eqref{cost}},\
+             (H_{u_i})_{1\le i\le6},\,KB^\eps(W\vec p,u_6)](C;t_2).
+\end{gathered}
+\end{equation}
+In the last line, $H$ on a pair means low qualification of both
+entries. The comparison starts at $u_0=u$. This starting pair is
+not itself tested for low qualification. The terminal bound in the
+command is $t_2$ for either sign. Explicitly, for every $J$ with
+$Jt_2<s$ we forbid six pairs at $JC_0$ satisfying the displayed
+comparisons starting at $Ju$, their low qualifications and the last
+rejection on $JC$. Each test uses just its own prefix. This is
+\eqref{cmd} with a common enlarged last coordinate, even when the
+ranks of the two signs differ.
+
+The parameters $W\vec p$ and $y$ are extended to $C_0$.
+Since $(W\bat P)WO_0=WPO_0$, the first argument starts at $v$
+and ends at $C_0$. Moreover $W$ fixes the coordinates of
+$\Cell(x)$ and $P\Cell(x)$, since $\Cell(x)\le d$ and $d,Pd<c$.
+Thus the first argument has cell $P\Cell(x)$.
+
+\begin{lemma}\label{read:test}
+These readings are rank two tests, increasing in both inputs.
+They satisfy \eqref{back}. If $L$ fixes everything below $v$,
+the data $\lambda$ and $L\lambda$ give identical readings at every
+common admissible time and in all subsequent slots.
+\end{lemma}
+\begin{proof}
+Increasing the starting pair can only decrease the collection of
+potential counterexamples to the command, by the first comparison
+$u\preceq u_1$. Raising $t_2$ preserves the witness. For covariance
+under $L$ use $L\bat W$. The new first argument agrees with the
+transported one because
+\[
+         ((L\bat W)\bat(L\bat P))L=L(W\bat P).
+\]
+The command itself is covariant by composition. To pass from a
+reading for $L\lambda$ to one for $\lambda$ when $\Fix(L,a_c)$,
+use $WL$ in place of $W$. The lower range is unchanged and
+$W\bat(L\bat P)=(WL)\bat P$. This proof works at any common
+admissible time, even when it is too early to come by transport
+from the proposed record at $v$.
+
+Now suppose $\Fix(L,v)$. The data below $v$ are fixed, so only the
+row index in $\lambda$ can change. At any time $v'$ of a possible
+reading, a candidate $W$ satisfies
+\[
+                  v'=WO_0<C_0=WPO_0<Wv .
+\]
+This remains true if $Wv=s$. The row $W\bat L$ fixes everything
+below $Wv$, so it acts trivially on labels at $v'$ and $C_0$ by
+\eqref{slots}. Hence
+\[
+\begin{aligned}
+ (W\bat(L\bat P))x
+   &=((W\bat L)\bat(W\bat P))((W\bat L)x)\\
+   &=(W\bat L)((W\bat P)x)=(W\bat P)x .
+\end{aligned}
+\]
+After a further action $J$ the two sources are related by
+$J(L\lambda)=(J\bat L)(J\lambda)$. The same reasoning uses
+$\Fix(J\bat L,Jv)$. If $Jv=s$, that row is the identity.
+Thus equality holds for the readings used in every later slot as
+well as for those at the present time.
+\end{proof}
+
+\subsection{Storing and recovering qualification}
+
+The criterion for being a legal label refers to clashes between
+readings on fully qualified inputs. It would be circular to assume
+our new record already satisfies it. We store evidence about clashes
+at earlier prefixes. In the following commands $[x,y<c;\ldots]$
+binds the two arguments and includes the lower-cell restrictions
+and $H_x,H_y$ among the premises. Suppress the record argument and set
+\[
+ L_0=[x,y<c;R^+,R^-],\qquad
+ D_1=KL_0,\qquad D_2=[x,y<c;KR^+,KR^-].
+\]
+Both $D_i$ have rank four, so their rejections need just six entries.
+Define the two bits of the record by
+\begin{equation}\label{store}
+\begin{split}
+ S_i(Z(\lambda,v))\ \longleftrightarrow\ \exists W\in\act\ \bigl(&
+ \Fix(W,a_c)\land r(\lambda)<WA^c_0\\
+ &{}\land WA^c_5<v\land D_i(Z;WA^c)\bigr).
+\end{split}
+\end{equation}
+The last test uses the readings for the same data at time $WA^c_0$.
+It makes no use of the bits being defined.
+
+If $\Fix(L,a_c)$, truth of $D_i$ for $L\lambda$ implies truth for
+$\lambda$ at the same common admissible prefix. Indeed, even after
+a further action $J$, the row $J\bat L$ fixes everything below
+$Ja_c$. The two ranges of lower inputs coincide. Apply the
+$W\mapsto WL$ argument of Lemma~\ref{read:test} at the time of
+the test. Each reading occurs inside two commands in $D_i$, so
+the two reversals preserve the direction of implication. This
+argument does not require a preimage for the earlier time.
+
+The bits persist under extension, and covariance uses $L\bat W$
+as the new witness. If $\Fix(L,v)$, the last part of
+Lemma~\ref{read:test} applies at the earlier times used in
+\eqref{store} and to every subsequent reading there. The bits
+therefore agree for the two sources, also in further slots.
+
+\begin{lemma}\label{extract}
+Suppose $E_c(T)$ and $r(\lambda)<T_0$. Then for $i=1,2$,
+\[
+ \begin{aligned}
+ D_i(Z;T),\quad T\to V&\quad\Longrightarrow\quad S_i(Z(\lambda,V_0)),\\
+ S_i(Z(\lambda,T_0))&\quad\Longrightarrow\quad \neg KD_i(Z;T).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Let $Q$ witness eligibility. For the first assertion store with
+$W=Q$, since $QA^c_j=T_j$ through $j=5$ and $T_5<V_0$.
+For the second take a witness $W$ of \eqref{store}. Then
+\[
+                    QWA^c_5<QT_0\le QT_5\le T_6<s.
+\]
+Transport the stored test by $Q$ to $QWA^c$. The preceding
+implication for $D_i$ lets us change the source from $Q\lambda$
+back to $\lambda$. Put $I=Q\bat W$. It fixes everything below
+$Qa_c=T_0$, and $IT_j=QWA^c_j$ for $j\le5$. Thus the action of
+$I$ on the record gives just its extension, by the slot comparison
+already proved for its fields. This exhibits a failure of $KD_i$.
+\end{proof}
+
+\begin{prop}\label{record:legal}
+The proposed records occur in the original enumeration of labels.
+In a chain carrying their source data, $E_c,L_0,D_2$ give full
+qualification of the record after at most two more edges.
+\end{prop}
+\begin{proof}
+Suppose first that all three labels are fully qualified and the two
+readings hold. In the lower range the images of the two inputs
+contradict $L_0$ at every allowed action, so $D_1$ holds. If there
+is a successor, Lemma~\ref{extract} gives $S_1$ there, contradicting
+the transported $KS_1$. If both rejections hold, the same use of
+the two inputs gives $KD_2$, contradicting $S_2$ by the second
+part of that lemma. Outside the lower range the constant answers
+already satisfy both conditions.
+
+Now descend on $v$. The strict future slots already have legal label
+indices. Their composition follows from the action on source data.
+The bits and readings agree in fixed slots by the preceding
+calculations. More explicitly, equality of two records at a time is
+checked on the fields there and on the indices at strictly later
+times, where the induction hypothesis and removal of duplicates
+apply. Hence the self slots require no additional choice. This proves
+that all three tests of the enumeration hold.
+
+Finally $D_2$ stores $S_2$ in one edge. Since $L_0$ conflicts with
+$D_1$, one compression gives $KD_1$ in one edge. At that point
+$S_1$ is impossible by Lemma~\ref{extract}. A further compression
+gives $KS_1$. In these applications the source and the inequality
+$r(\lambda)<T_0$ persist under extension and simultaneous action.
+Eligibility passes along the edges, giving $G_Z$.
+\end{proof}
+
+\subsection{Comparison on a synchronized chain}
+
+There are two uses of the same calculation. When introducing a
+record we have a synchronized chain starting at $O$. When using it
+later we have retained only the source edge $O\to PO$, a possibly
+composite edge $PO\to U$, and a synchronized tail starting at $U$.
+There need be no specified intermediate iterates of $P$ between
+$PO$ and $U$.
+
+\begin{prop}\label{qualification}
+Given fully qualified $\vec p,d,c$ at $O$ with $d,Pd<c$, the
+record $Z$ is fully qualified after a uniformly bounded number of
+synchronized edges starting at $O$. For the reading assertion
+keep the same hypotheses at $O$. Between $O$ and $U$ we need only
+$O\to PO\to U$, with a synchronized tail starting at $U$.
+Assume full qualification of this record at $U$ and take fully
+qualified inputs $x,y$ there with $\Cell(x)\le d$ and $y<c$. The reading
+$R^\eps(Z,x,y)$ at $U$ and the sign
+$D_\varphi^{-\eps}(\vec p,Px,y)$ at $PU$ close in a uniformly
+bounded further segment.
+\end{prop}
+\begin{proof}
+Begin with $O\to PO\to U\to T=PU$ and keep the range
+restrictions on $x,y$. Initially require only low qualification of $x,y$ at $U$. At $T$ write $x'=Px$ and abbreviate
+$B^\eps(\vec p,x',y)$ and $R^\eps(Z,x,y)$ by $B^\eps$ and
+$R^\eps$. The label $x'$ is low-qualified by covariance and its
+cell lies below $c$. We prove two closures at $T$.
+\begin{equation}\label{two:clashes}
+ B^\eps,KR^\eps\fa\bot,\qquad
+ R^\eps,KB^\eps\fa\bot .
+\end{equation}
+Here the family of chains starting at $T$ carries the past
+$O\to PO\to U\to T$, the low-qualified inputs at $U$ and the
+pairing $x'=Px$ at $T$. On advancing the start, keep its immediate
+predecessor as the new $U$. Compose the edge from $PO$, and
+extend $x,y$ to this predecessor. By \eqref{slots} the image of
+the extended $x$ is the extension of $x'$. Under an action $J$
+all the earlier columns have images, and the new shift $J\bat P$
+satisfies $(J\bat P)J=JP$. Thus compression preserves the data
+in both closures. When we later abstract $x,y$ at $U$, only the
+earlier edge, the record source and the synchronized tail are
+retained, independently of these fresh inputs.
+
+\emph{From a guarded sign to a reading.}
+Take $T=T^0\to\cdots\to T^N\to F$, with $N$ as in \eqref{cost}.
+Use the position two witness $W$ for $O\to F$. It fixes everything
+below $O_0$, sends $O_0,O_1$ to $F_0,F_1$, and satisfies
+\[
+                     WT^N_H<WF_0\le WF_1\le F_2 .
+\]
+Thus $W$ is a candidate in \eqref{read} at $F$, including the
+bound on $C_b$. The parameters $\vec p$ are merely extended.
+Since $W$ fixes the cells of $x,y,x'$, Lemma~\ref{back:order} gives
+\[
+          Wx'=(W\bat P)Wx\preceq (W\bat P)x,\qquad Wy\preceq y .
+\]
+To specify the slots, $x$ starts at $U_0$ and is extended to
+$F_0=WO_0$ for the query. Put $D=W\bat P$. Then $DF_0=C_0$,
+$WU_0\ge F_0$ and $D(WU_0)=WT_0$. At time $WU_0$ compare
+$Wx\preceq x|_{WU_0}$. Applying $D$ gives, at $WT_0$,
+\[
+              Wx'\preceq D(x|_{WU_0})
+                  =\bigl(D(x|_{F_0})\bigr)|_{WT_0}.
+\]
+The last equality is the composition law \eqref{slots}.
+
+Suppose the command in \eqref{read} fails at $F$. Its witnessing
+action $J$ has $JF_2<s$, so the segment through $JWT^N$ exists.
+At $JWPO$ introduce the six counterexample pairs. Their comparisons,
+low qualifications and last rejection pass to $JWT$. There the
+transported pair $J(Wx',Wy)$ is low-qualified and has the guarded
+sign by covariance. Moreover
+\[
+                J(Wx',Wy)\preceq Ju\preceq u_1
+\]
+where the rightmost pair is extended from the failed command.
+Use the composite comparison as the first of the six in
+\eqref{cost}. The remaining $N$ edges now give a contradiction.
+This avoids any need to assume even low qualification of the starting
+pair in the command. Therefore $F$ has the reading, which conflicts
+with the rejection carried from $T$.
+
+\emph{From a reading to a guarded sign.}
+Here we exhibit a forbidden instance on short prefixes. Let $W$
+witness the reading at $T$, put $A=WO_{\le b}$ and
+$C=W(PO)_{\le b}$, and choose the position $b+1$ witness $Q$ of
+$O\to T$. Set
+\[
+ I=Q\bat W,\qquad J=Q\bat P,\qquad
+ M=I\bat J=Q\bat(W\bat P).
+\]
+We have $QC_b<QT_2\le QT_b\le T_{b+1}<s$. In particular $Q$
+is an allowed action in the reading command. Its parameters and
+starting pair are $I\vec p$ and $(M(Qx),Qy)$, since $IQ=QW$
+and $Q$ merely extends the original parameters.
+
+For $0\le i\le b$, use $QO_i=T_i$ to get
+\[
+ IT_i=QA_i,\qquad JT_i=QPO_i,\qquad M(QA_i)=QC_i .
+\]
+For $i=0,1$ we also have $QT_i=(Q\bat Q)T_i=QA_i$ since
+$WO_i=T_i$. Apply $I$ to the rejection $KB^\eps$ and pass it
+from $QA$ to $QC$. This gives $KB^\eps(I\vec p,Ix',Iy)$.
+Rank zero passes by extension. For a test of positive rank
+$1\le a\le b$ this passage uses the rank $a$
+argument of Lemma~\ref{rules} on the two prefixes. If $D$ witnesses
+position $a$ of $O\to PO$, the row $(QW)\bat D$ sends the first
+$a$ entries of $QA$ to those of $QC$, fixes everything below
+$QA_0$, and takes $(QC)_{a-1}$ at most to $(QC)_a$. These facts
+follow by applying $QW$ to the witness equations, all of whose
+required values are bounded by $QC_b$. We never need $QT_H<s$.
+
+At $QC$ use the seven pairs in the following array, one pair
+per column. In the third column we have $M(Ix)=I(Jx)$.
+\begin{equation}\label{six}
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c}
+ M(Qx)&\preceq&Mx&\succeq&M(Ix)&\preceq&Jx&\succeq&Qx'&\preceq&x'&\succeq&Ix'\\
+ Qy&\preceq&y&\succeq&Iy&=&Iy&=&Iy&=&Iy&=&Iy
+\end{array}
+\end{equation}
+Before the action of $M$, the comparisons of $Qx,x,Ix$ and of
+$Qy,y,Iy$ are at $QA_0=QT_0$. The value $Jx$ starts at
+$QPO_0<QA_0$ and is extended when required. For the first two
+comparisons of the top row use Lemma~\ref{back:order} at $QA_0$
+and act by $M$, which takes this time to $QC_0$. The rows $Q,I$ fix the required cells,
+since $Q$ fixes everything below $O_0$ and $I$ fixes everything
+below $Qa_c=a_c$. The cell of $Jx$ is $P\Cell(x)$, as $Q$ fixes
+both source and target cells. Thus $I(Jx)\preceq Jx$ also follows.
+For the middle comparison observe that $Jx$ can be computed starting
+at $T_0$. We have $QU_0>T_0$ and $JQU_0=QT_0=QA_0$.
+Apply $J$ at $QU_0$ to $Qx\preceq x$. This gives
+$Qx'=JQx\preceq Jx$. The remaining comparisons follow directly
+from Lemma~\ref{back:order}.
+
+We still have to check low qualification in \eqref{six}. The rows
+$Q,I,Q\bat Q$ send the first two positions of $T$ to those of
+$QA$. The last row fixes everything below $T_0$, so we get the
+$Q$ and $I$ images and the unaltered extensions of $x,y,x'$.
+Acting by $M$ gives the first three entries of the first chain
+at $QC$. For $Jx$ we initially have low qualification at $QPO$.
+Let $D$ be the first witness of $PO\to T$. Then $Q\bat D$ fixes
+everything below $QPO_0$, takes the first entry to $QA_0$ and
+satisfies
+\[
+          (Q\bat D)QPO_1=QD(PO)_1<QDT_0\le QT_1=QA_1 .
+\]
+This passes low qualification to $QA$, and from there to $QC$.
+The two chains now end at the transported rejection. This contradicts
+the command and proves the second closure.
+
+\emph{Qualification and the asserted meaning.}
+Compression of \eqref{two:clashes} gives
+$KR^\eps\fa KB^\eps$ and $R^\eps\fa KKB^\eps$. If both rejections
+of the readings hold, the guarded rejections close. If both readings
+hold, branch on $B^+,B^-$. On either branch the guarded sign implies
+rejection of the opposite sign by complementarity and compression,
+contradicting the corresponding double rejection. Hence both kinds
+of clash close for low-qualified inputs at $U$, by first passing one
+edge to $T$. Outside the specified range the constant readings give
+the same conclusions.
+
+At the column immediately following $PO$ abstract the two fresh
+inputs in these closures. This supplies $L_0,D_2$. Eligibility of
+$c$ persists from $O$, so Proposition~\ref{record:legal} supplies
+full qualification. All costs are uniform. For example the first
+closure in \eqref{two:clashes} uses $N+1$ edges and the second uses
+none. Two rejections of readings therefore close from $T$ in
+$N+2+g$ edges, since the two inferences to guarded rejections
+run in parallel. For two readings, one edge gives the two double
+rejections. A branch with either guarded sign then closes in at
+most $g+1$ further edges. Compressing the branches and closing the
+two guarded rejections uses at most another $1+g$ edges. This
+total of $2g+3$ is at most $N+g+2$. Add one edge from $U$ to
+$T$, one for abstracting the inputs, two for storage and two from
+$O$ to $U$. Thus $N+g+8$ edges from $O$ suffice.
+
+Finally, for fully qualified inputs at any retained $U$, the cell guards hold at $T$ also for $Px,y$. The opposite
+formula sign gives $KB^\eps$ by \eqref{guard} and compression.
+This contradicts the reading by the second closure, as required.
+\end{proof}
+% --- selection.tex ---
+\section{A structure from arbitrarily long failing trials}\label{sec:model}
+
+Keep the data of Theorem~\ref{finite:witness} fixed and assume its
+conclusion fails. At each length there is then a trial admitting
+some $x$ for which
+\begin{equation}\label{bad}
+            \neg\exists\vec y<s\quad
+                  \Tr_{\rm bd}(\theta,\vec a,x,\vec y).
+\end{equation}
+Introduce a bottom name $u$ for this input. Its actual numerical
+value may change from one trial to the next. Retaining the name
+will let us apply the given proof to the right input at the end.
+
+\subsection{Decisions with finite support}
+
+A condition consists of a finite list of names with sorts and a
+finite list of requirements. A realization of length $\ell\ge1$
+uses a failing trial of that length, with first two columns $U,T$.
+It assigns the names at $U$, with $u$ denoting $\beta(x)$, and
+has height sufficient for all tests and record constructions in the
+condition. We use three kinds of requirements.
+\begin{enumerate}
+\item Ordinary tests built from the cell, number, qualification and
+reading tests by \eqref{cmd}. Every name must be fully qualified.
+\item A pairing $(X,X')$ requires $PX=X'|_{T_0}$.
+\item A record requirement names the formula and parameters of
+\eqref{one:target}, the cells and the resulting label. It requires
+an earlier available edge $O\to PO$ with $PO\to U$. The parameters
+and cells $\vec p,d,c$ there are fully qualified, satisfy $d,Pd<c$,
+and extend to the specified values at $U$. The result at $U$ is
+$Z(\lambda,U_0)$. Distinct records can use distinct earlier edges.
+\end{enumerate}
+
+Call the condition open if it has a realization at every positive
+length. This is a fixed arithmetic predicate. The label domains are
+enumerated before evaluating formulas, the tests are evaluated by
+syntax recursion, and proposed records are located in those same
+domains. The initial condition names $\cc<\ddc$ with their pairing,
+the bottom cell, zero and $u$. We use the distinguished cells of
+the trial for these first two names. The bottom cell and bottom
+labels can be paired with themselves. This condition is open by
+assumption.
+
+Truncating the end of a realization preserves its requirements.
+We may also move its starting point forward, retaining a positive
+length. Extend the old names, use slot composition for each pairing,
+and compose the intervening edges for each old record. The trial's
+distinguished cells remain eligible and the input remains present.
+A simultaneous action $J$ preserves the trial and requirements as
+well, with shift $J\bat P$, transported earlier data and the same
+$s,x$. Indeed $J$ fixes $B$, and $\Fix(P,p_{\cc})$ transfers to
+$\Fix(J\bat P,Jp_{\cc})$. In both operations \eqref{bad} is unchanged.
+
+We now show that each of the following requests can be met by an
+open extension.
+\begin{enumerate}
+\item For any command $[z;\Delta]$ on named parameters, either add
+the command or introduce fresh names for $z$ and add all of
+$\Delta$. For a nonempty binding require that $\Delta$ include
+full qualification of the new names. For a numerical binding the
+bottom domain is understood, with a constant true qualification
+test of rank zero. If the witness extension fails at length $m$,
+take an old realization as long and high as needed. At column
+$m+1$, counting from zero, the command must hold. Otherwise the
+compression construction transports the first $m$ edges, including
+the old requirements, to a realization with the proposed witnesses.
+The retained length $m\ge1$ provides the pair needed for the old
+pairings. Truncating the beginning through $m+1$ edges leaves an
+arbitrarily long tail on which the command holds.
+\item Pair any name $X$ with a new name. At the next column use
+$PX$ for that name and discard the first edge. Covariance gives
+qualification, and the pairing at the new first edge follows from
+\eqref{slots}.
+\item Given the formula and the parameters for a record, wait until
+$d$ has a paired name $hd$ and the comparisons $d,hd<c$ have
+been obtained. Use the current first edge as the retained edge.
+The pairing ensures $Pd=hd$ as cells. Proposition~\ref{qualification}
+gives a uniform number of edges to discard before introducing the
+fully qualified record.
+\end{enumerate}
+
+Number the names and requests by natural numbers, allowing repeated
+parameters. At round $n$ inspect requests $0,\ldots,n$ in order and
+meet each ready, unprocessed request by the least coded legal open
+extension of the indicated kind. For a record request, readiness requires that
+the paired name and
+both comparison tests have already been added. The unbound requests
+for the rejections of these tests decide the comparisons. Openness need not
+be decidable. Induction in $\PA$ gives a unique finite history
+through each step, by least-number search for a fixed arithmetic
+predicate. Every request whose prerequisites are present is eventually
+met. No infinite sequence is being taken as a set parameter.
+
+Write $\Vdash A$ if the test $A$ has been added at some stage.
+Any internally finite list of selected requirements has common
+realizations of arbitrarily large length and height. Collect the
+stages and use their maximum. The first kind of request gives
+\begin{equation}\label{decision}
+ \Vdash[z;\Delta]\quad\longleftrightarrow\quad
+ \text{no tuple of names makes all members of $\Delta$ selected}.
+\end{equation}
+Indeed the alternatives cannot coexist, by the identity action in
+a common realization. This applies to the commands with qualified
+bindings just described and to all unbound commands. In particular
+exactly one of $A,KA$ is selected. Uniform finite consequences of
+selected tests are selected, since otherwise the rejection of the
+conclusion would pass along a sufficiently long common realization.
+Lemma~\ref{sign:dual} gives exactly one selected sign of every
+formula. Use its positive sign for satisfaction. Negation exchanges
+the signs. Applying \eqref{decision} twice to the positive sign in
+\eqref{signs} gives precisely conjunction and existential quantification.
+
+Every label has a name for its cell, any two cells have a common
+strict upper cell, and every number has a successor name. To see
+this, suppose the appropriate command denying a witness were selected.
+Carry it forward two edges. For the cell use the actual cell with
+eligibility from the label. For an upper cell use the construction
+after \eqref{elig}. For the successor use Lemma~\ref{short:edge}
+at the first column and the fact that the next starting time is
+above its last coordinate. The identity action now contradicts the
+command.
+
+\subsection{Equality and the elementary map}
+
+Identify cell names with selected equality. Common realizations
+give congruence and uniqueness of the cell of a label. For label
+names $x,y$ define $x\simeq y$ to require equal cells, numerical
+equality if that cell is bottom, and interchangeability in each of
+the three places of $R$. For example, the first condition on $R$ is
+\[
+             \forall a,b\,(R(x,a,b)\leftrightarrow R(y,a,b)).
+\]
+These conditions are formulas of the language already interpreted.
+They define an equivalence relation preserving every atom.
+Equal bottom values already give interchangeability, since in a
+common realization they are the very same label and opposite signs
+would close.
+
+Choose least numbered representatives to form $\HH$. Expand label
+equality in formulas by $\simeq$, and use the selected signs for
+the resulting formulas. This gives an arithmetic satisfaction
+predicate $\Sat_{\HH}$. Induction on codes shows that changing
+representatives leaves satisfaction invariant. At an existential
+step replace the witness by its representative. In the same
+induction, substitution is verified by updating the indicated
+assignment after renaming bound variables. Iterating the quantifier
+equations by induction on a block length gives the corresponding
+equations for lists of witnesses. These observations also apply to
+the relativizations and quotient interpretations used below.
+
+\begin{lemma}\label{model:h}
+Pairings induce an elementary self-embedding $h$ of $\HH$.
+It sends $\cc$ to $\ddc>\cc$ and fixes all cells and labels below
+$\cc$ pointwise. Every instance of \eqref{one:target} holds for
+a suitable $Z$ at $c$.
+\end{lemma}
+\begin{proof}
+Take the selected signs of a formula on a tuple and on a paired
+tuple, and all the pairings, into a single sufficiently long
+realization. Act on the original sign by $P$ and pass the other
+sign along the first edge. Their parameters now agree, so the
+signs cannot be opposite. Applying this to equality gives a
+well-defined injection, independent of the paired names, and
+applying it to arbitrary formulas gives elementarity.
+
+Coordinates of cells below $\cc$ are fixed by $\Fix(P,p_{\cc})$.
+For a label $X$ there Lemma~\ref{back:order} gives
+$PX\preceq X|_{T_0}$. Take a formula with arbitrary other parameters
+and pass its sign at the paired name to $T$. Monotonicity permits
+replacing that argument by the extension of $X$, leaving all other
+parameters unchanged. Thus the paired and original names cannot
+have opposite signs in that formula. The formula expressing
+equivalence to the original name proves that the label is fixed.
+
+Once $x,y$ have appeared, take a paired name for $x$. Put this
+pairing, the old record requirement and the two selected signs to
+be compared in a common realization. It supplies the retained edge
+$O\to PO$, the edge to the current $U$, and the full qualification
+of $Z$ there. We may take the synchronized tail as long as needed. At the second
+column the
+extended paired name is $Px$. Proposition~\ref{qualification}
+rules out opposite signs in the indicated range, and outside it
+the reading is constant. This proves \eqref{one:target}.
+\end{proof}
+
+Two consequences will be used repeatedly. For any positive cell $c$
+and any auxiliary formula $\psi$ with parameters, a label at $c$
+represents exactly the desired lower labels.
+\begin{equation}\label{sep:raw}
+       P_0(Z,y):=R(Z,0,y)\quad\longleftrightarrow\quad
+                               y<c\land\psi(y).
+\end{equation}
+Use $d=\bd$ and ignore the image argument. For a graph use equality
+in \eqref{one:target}. To restrict the graph to $x<d$, take $c$
+strictly above both $d,hd$ and require in addition $hx<hd$ in
+the formula on the image argument. Elementarity gives exactly
+the desired restriction.
+
+\subsection{Induction in the bottom cell}
+
+\begin{lemma}\label{arith}
+The bottom numbers satisfy induction with parameters for every
+auxiliary formula. Their arithmetic operations are total, and
+$B_\delta$ agrees with evaluation of $\delta$ in this arithmetic.
+Every internally finite list of selected signs of numerical atoms,
+including the predicates $B_\delta$, has a
+common numerical realization in a trial satisfying \eqref{bad}, with
+all named numbers strictly below that trial's level $s$.
+\end{lemma}
+\begin{proof}
+Let $a_i$ be the positive test for an auxiliary formula $A(i)$.
+If the base and induction step hold but $A(n)$ fails at a named
+number, \eqref{decision} selects the three tests
+\begin{equation}\label{step}
+        a_0,\qquad Ka_n,\qquad
+        [i,j;\operatorname{Succ}(i,j),a_i,Ka_j].
+\end{equation}
+Choose a common realization with first column $T$. In the rest
+of this paragraph $n$ means the actual value there. Put
+$r=\rk(a_i)+1$ and require $H-1\ge r+1$. The case $n=0$
+is an immediate contradiction. Otherwise use the $n$ short
+edges of Lemma~\ref{short:edge} starting at $T^-$. The full
+chain did not have to be chosen longer than $n$.
+
+Along these short edges carry the command and $a_0$ forward while
+lowering the subscript of the rejection by one at each step.
+Specifically, given $Ka_{i+1}$, test $Ka_i$ with its last coordinate
+enlarged from position $r$ to position $r+1$ of the current
+short column. Every action unsaturated there transports the whole
+command in \eqref{step} and $Ka_{i+1}$. Both numbers are present
+since they are at most $n$. Were $a_i$ true after the action, the
+identity instance would violate the transported command. The enlarged
+test therefore holds. The edge argument in Lemma~\ref{rules}
+passes it to the next short column at its ordinary rank. At the
+end $Ka_0$ conflicts with $a_0$. This proves induction.
+
+The common realization assertion follows by collecting stages.
+It gives the quantifier-free laws of discrete order, uniqueness of
+operation values and the recursion equations whenever the indicated
+values exist. Each nonzero number has a predecessor, since otherwise
+the command excluding one fails on the actual initial segment.
+Successor is total as proved above. For addition use induction on
+the second input. At zero the first input works, and a successor of
+the preceding sum satisfies the next addition atom by common
+realization. The same argument gives multiplication by using addition,
+and exponentiation by using multiplication.
+
+Finally induct on the bounded code $\delta$. Term values, atomic
+comparisons and Boolean steps are verified in one common realization.
+Suppose $B_{\exists i<t\,\psi(i)}$ holds and name the term value
+$w$. If there is no name $i<w$ satisfying $B_\psi$, the command
+excluding one is selected. Realize it with the positive predicate
+and all steps of the term evaluation. The actual witness is below
+$w$, hence present, and violates the command at the identity.
+The converse uses a common realization with a named witness.
+Bounded universals follow by duality.
+\end{proof}
+% --- quotient.tex ---
+\section{Interpreting sets in adjacent segments}\label{sec:quotient}
+
+There are two distinct identifications in the construction. Passing
+to $\HH$ identified names that could be substituted in the auxiliary
+language. Now different labels may still encode the same set. We
+remove this ambiguity by matching their members recursively, using
+relations that can be coded before ordered pairs of sets are available.
+
+On the labels of $\HH$ put
+\[
+ x\mathrel{\epsilon}X\quad\longleftrightarrow\quad
+ P_0(X,x)\ \lor\
+ \bigl(\Cell(x)=\Cell(X)=\bd\ \land\ x<_{\rm num} X\bigr).
+\]
+Here $<_{\rm num}$ is numerical order on the bottom cell.
+Write $X^\circ$ for the row of $\epsilon$-members of $X$. In this
+section write $c_i=h^i\cc$ and $B_i=\{x:\Cell(x)<c_i\}$ for the
+successive label segments. The earlier base column plays no role here.
+The $c_i$ increase strictly, so the $B_i$ are nested. Each is
+transitive for $\epsilon$, since a member is in a lower cell or
+both labels are bottom. Comprehension \eqref{sep:raw} with the
+always true formula gives $U_0$ in cell $c_0$ whose row is $B_0$.
+With $U_i=h^iU_0$ we have $U_i\in B_{i+1}$ and $U_i^\circ=B_i$.
+
+\begin{lemma}\label{two:levels}
+For the language of equality, $\epsilon$ and $R$, both inclusion
+and $h$ are elementary from $B_i$ to $B_{i+1}$. If $s\in B_i$,
+each subclass of $s^\circ$ defined by an auxiliary formula with
+arbitrary parameters in $\HH$ is the exact row of some label in
+$B_i$. Each such relation on $s^\circ\times s^\circ$ is represented
+there by $R(Z,x,y)$ for some $Z\in B_i$.
+\end{lemma}
+\begin{proof}
+Relativize in $\Sat_{\HH}$ to cells below $c_i$.
+Elementarity of $h$ immediately gives the assertion for its
+restriction. Since it fixes $B_0$ pointwise, $B_0\prec B_1$.
+For each formula code, universally close the equivalence between
+the two relativizations for all assignments in $B_0$. Apply $h^i$
+to this statement with cutoffs $c_0,c_1$ to get the other inclusions.
+
+First take $s\in B_0$. To prove the existence of a code in $B_0$,
+apply $h$ to the proposed existence statement. It suffices to give a
+code in $B_1$ for the image parameters. The point $s$ is fixed.
+For a unary class use \eqref{sep:raw} at $c_0$ with the extra
+conjunct $x\mathrel{\epsilon}s$. This gives an exact row, since
+every member of $s$ is below $c_0$. For a binary relation take
+$d=\Cell(s)$ and $c=c_0$ in \eqref{one:target}. Then $hd=d$ and
+every $x\in s^\circ$ satisfies $hx=x$ and $\Cell(x)\le d$, including
+when $s$ is bottom. This realizes the given relation on the square.
+Reflect back, then universally quantify over $s$ and all the
+auxiliary parameters before applying $h^i$. The resulting assertion
+allows arbitrary parameters again at each level.
+\end{proof}
+
+\subsection{Well-founded representatives and bisimulation}
+
+Work inside $B_i$ in the indicated relational language. Any finite
+list of points has an exact row and is contained in a transitive
+row. For the former use comprehension at $c_i$ in the next segment
+and for the latter use $U_i$ there, then reflect existence by the
+elementary inclusion. Unions of finitely many rows and the row
+of members of members of a given row are obtained in the same way.
+A relation code consists of two variables $s,Z$ and stands for
+$R(Z,x,y)$ restricted to $s^\circ\times s^\circ$.
+Lemma~\ref{two:levels} supplies all definable relations on such a
+square. There is no use of internal ordered pairs at this stage.
+
+Define $W$ separately in each $B_i$ by the same formula
+\[
+ W(x)\ \longleftrightarrow\
+ \neg\exists s\bigl(x\in s^\circ\land
+        \forall v\in s^\circ\ \exists u\in s^\circ\
+                                 (u\mathrel{\epsilon}v)\bigr).
+\]
+Call a row witnessing failure a bad row. If $x$ lies in a bad row,
+one of its members lies in that same row. Conversely, if a member
+lies in a bad row, adjoining $x$ to it gives a bad row containing
+$x$. Consequently $W(x)$ holds precisely when all members of $x$
+satisfy $W$. Every nonempty definable class of $W$ points has an
+$\epsilon$-minimal point. Otherwise intersect it with a transitive
+row containing one of its points. The intersection is coded, and
+transitivity makes it a bad row.
+
+A coded relation is a bisimulation if for every related pair
+each member on either side has a related member on the other side,
+in the corresponding order. Write $x\sim y$ if some coded
+bisimulation contains $(x,y)$. The diagonal on a transitive row is
+a bisimulation. Inverses and composites preserve the matching
+property and are codable. For composition take a transitive row
+containing both domain labels, so it includes every point in their
+rows, and code the composite on its square. Hence $\sim$ is an
+equivalence relation. Moreover
+\begin{equation}\label{bisim}
+ x\sim y\quad\longleftrightarrow\quad
+ \{[v]:v\in x^\circ\}=\{[w]:w\in y^\circ\}.
+\end{equation}
+The forward implication follows by matching. For the converse take
+a common transitive row containing $x,y$. Restrict $\sim$ to its
+square and add the pair $(x,y)$. Every pair already in the
+restriction has matches there by transitivity. The hypothesis gives
+matches for the added pair. Code this definable bisimulation.
+
+The predicate $W$ is invariant under $\sim$. Otherwise take an
+$\epsilon$-minimal $W$ point having a non-$W$ equivalent. Its
+equivalent has a non-$W$ member. Matching supplies a member of
+the original point with the same defect, contradicting minimality.
+
+Interpret $N_i=W/{\sim}$ in $B_i$. Membership in $[x]$ means
+equivalence to a member of $x^\circ$. Translate equality by $\sim$
+and restrict quantifiers to $W$. Equation \eqref{bisim} gives
+extensionality and independence of representatives. The interpretation
+uses fixed formulas, so both inclusion and $h$ induce elementary maps
+$N_i\to N_{i+1}$. We identify old classes with their images under
+inclusion. Its range is transitive, since all members of an old
+representative are already present in the old segment. Least
+representatives can be used for external arithmetic coding. An
+internal definition always ranges over all appropriate representatives.
+
+\subsection{How the next segment bounds sets}
+
+\begin{lemma}\label{zf}
+Each $N_i$ satisfies all axiom codes of $\ZF$.
+\end{lemma}
+\begin{proof}
+The empty row, two-point rows and the row of members of members
+give empty set, pairing and union. Each satisfies $W$ by the
+member criterion. Separating on a row by the translated formula
+gives separation. For foundation take all $W$ representatives of
+members of a given nonempty set. An $\epsilon$-minimal one represents
+a member disjoint from that set. Indeed, a class in the intersection
+would have a representative in its row, which would belong to the
+same definable class of representatives.
+
+Inside $B_{i+1}$ restrict $U_i^\circ$ to points satisfying $W$
+there and take an exact row for this restriction. Its class $Y_i$
+in $N_{i+1}$ is a transitive set whose members are exactly the
+image of $N_i$. Here the two interpretations of $W$ and $\sim$
+agree on old arguments by elementary inclusion. As the old structure
+contains the empty set and is closed under successor, $Y_i$ is
+inductive. Existence of an inductive set reflects to $N_i$.
+
+Suppose a formula with parameters in $N_i$ defines a unique output
+for each input in $a\in N_i$. In $N_{i+1}$ this remains true.
+Every input is old by transitivity, and its old output still
+satisfies the formula. Uniqueness forces all the outputs to lie
+in $Y_i$. Separation on $Y_i$ now gives the range. Reflect its
+existence to $N_i$. This proves replacement for each formula code.
+
+For power set consider $[x]\in N_i$ and an arbitrary
+$[z]\subseteq[x]$ in $N_{i+1}$. On $x^\circ$ form the subclass
+\[
+ \{u\in x^\circ:\exists v\in z^\circ\
+                  (u\sim v\text{ as computed in }B_{i+1})\}.
+\]
+This is defined in $\HH$ with parameters including $c_{i+1},z$.
+By Lemma~\ref{two:levels} it has an exact row in $B_i$. The row
+satisfies $W$, and its class in the next structure is precisely
+$[z]$, by the subset hypothesis. Thus every such subset lies in
+$Y_i$. Separating all of them on $Y_i$ gives the power set, whose
+existence again reflects.
+\end{proof}
+
+\subsection{An embedding graph at a prescribed order}
+
+The construction of $Y_i$ is preserved by $h$, so $hY_i=Y_{i+1}$.
+Inside $N_{i+1}$ put $\kappa_i=Y_i\cap\Ord$. Then
+\begin{equation}\label{rankmodel}
+                         Y_i=V_{\kappa_i}.
+\end{equation}
+Indeed the ordinals of the transitive set $Y_i$ form an initial
+segment containing $\omega$ and closed under successor, by
+elementarity of the old structure. The rank of each old set is
+old, as is the cumulative rank at each old ordinal, since these
+objects are uniquely defined by pure formulas. This proves the two
+inclusions in \eqref{rankmodel}. Once established, the equality
+persists at all later levels. Also $Y_i\in Y_{i+1}$, so
+$\kappa_i<\kappa_{i+1}$ and $h\kappa_i=\kappa_{i+1}$. Every member
+of $Y_0$ is fixed.
+
+Fix any $m$ of the surrounding arithmetic. In $N_{m+3}$ we need a
+set function with domain $A=Y_{m+1}$ and codomain $A'=Y_{m+2}$.
+The map $h$ on classes is still external to this structure. We now
+make its exact graph a set. Take the record $Z$ of
+\eqref{one:target} for equality, using $d=c_{m+1}$, $c=c_{m+3}$.
+Use $Z$ only as an exterior parameter in comprehension at $c_{m+2}$.
+Collect the $p\in B_{m+2}$ satisfying
+\[
+\begin{split}
+ \exists x\in B_{m+1}\ \exists y\in B_{m+2}\ \bigl(&W(p)\land W(x)
+        \land W(y)\land R(Z,x,y)\\
+        &{}\land [p]=\pair{[x],[y]}\bigr).
+\end{split}
+\]
+Here $W$ is evaluated in $B_{m+2}$ and the last equality translates
+the Kuratowski pair $\{\{[x]\},\{[x],[y]\}\}$ in $N_{m+2}$.
+Pairing is available by Lemma~\ref{zf}. Every required pair has
+a representative there. Equivalent inputs have equivalent images,
+and we have collected all representatives of the pairs selected
+this way. The row belongs to $B_{m+3}$ and is a $W$ point. Its
+class is the desired function $f$.
+
+There is a further issue with asserting elementarity \emph{inside}
+$N_{m+3}$. A formula code there need not be a numeral from the
+surrounding arithmetic. The sets $\omega$ and $A^{<\omega}$ are
+already present in $N_{m+2}$, and their definitions give the same
+sets in the next structure by elementary inclusion. Transitivity
+therefore puts every relevant code $b$ and assignment $v$ in
+$N_{m+2}$. All natural numbers and all indices are fixed by $h$,
+since they belong to $Y_0$. Hence $h(v)=f\circ v$. Transfer the
+single formula for set satisfaction from $N_{m+2}$ once along
+inclusion and once along $h$. In $N_{m+3}$ we obtain
+\[
+        \satset(A,b,v)\ \longleftrightarrow\
+                        \satset(A',b,f\circ v).
+\]
+This proves internal elementarity for the full range of assignments.
+
+The least moved ordinal is $\kappa_0$. In the last structure start
+from the empty graph and successively append
+$\pair{i,\kappa_i}$ for $0\le i\le m$ using pairing and union.
+Induction in the surrounding arithmetic shows that the internal
+value of $\num i$ has exactly the preceding numeral values as
+members, so no internal index of the required sequence is missed.
+We have proved $E(\num m)$ there. Reflect this sentence by inclusion
+to $N_0$. The number of levels used depends on $m$. We have verified
+in $\PA$ every axiom code of $\TE$ in $N_0$, one order at a time.
+Induction on proof lines now gives soundness for any supplied proof.
+Logical axioms use substitution and the truth equations, generalization
+uses all updates of an assignment, and modus ponens preserves truth.
+
+\begin{proof}[Proof of Theorem~\ref{finite:witness}]
+It remains to identify the arithmetic just interpreted. The members
+of $\beta(n)$ are exactly the smaller bottom numbers. Apply strong
+induction from Lemma~\ref{arith} to the relativized formula $W$.
+Every bottom label satisfies $W$. Their classes are distinct since
+strict inequality gives membership and foundation forbids
+self-membership. Zero and successor give the empty set and set
+successor.
+
+There is an exact row of all bottom labels in $B_0$. Apply $h$ to
+the assertion that such a row exists in $B_0$. The resulting
+assertion in $B_1$ is witnessed by comprehension at $c_0$, since
+the bottom cell is fixed. Reflect back. The class of the row is
+inductive, and every inductive set contains all these classes by
+the same induction with parameters. Thus they give exactly
+$\omega^{N_0}$. Membership gives the numerical order. Induction
+on the second argument identifies addition, multiplication and
+exponentiation from their initial values and recursion equations.
+By induction on syntax, the interpreted bounded matrix agrees with
+$B_\theta$.
+
+Apply the conclusion of the supplied proof in $N_0$ to the
+number represented by the reserved name $u$. The block equations
+supply a list of bottom witness names. For each $a_i$ name zero
+and $a_i$ successive successors. External induction identifies
+the final name with the internal numeral. Hence the positive
+$B_\theta$ test is selected on these names, $u$ and the witnesses,
+omitting unused entries according to the free-variable list.
+Realize this test together with all the successor facts, zero, all
+witness names and, where needed, numerical equalities to the chosen
+representatives. In this single failing trial the parameter values
+are exactly $\vec a$, the input is its own offending $x$, and
+every witness has value below $s$. This contradicts \eqref{bad}
+and finishes the proof in $\PA$.
+\end{proof}
+% --- insertion.tex ---
+\section{Intervals and insertion of low bits}\label{sec:scale}
+
+To obtain a trial at an economical level we need an action which
+multiplies a whole interval of indices by the same factor. The next
+two sections prove the required part of the scaling phenomenon of
+\cite[Theorem 7.2]{dougherty2} directly in $\PA$. The first step
+is to understand how a short row changes when space is made for
+additional low bits.
+
+Here the table level is $l$. Write $\pi(a)$ for the period of row
+$a$, and abbreviate $J_a(i)$ to $a(i)$, reserving $a*i$ for a
+table entry. Residues in comparisons of row indices use the order
+$1,\ldots,2^l$, with zero last, unless explicitly taken as ordinary
+remainders. Bit positions start at zero. If $a(i)=j<l$, bit $j$
+of $a$ is zero. In fact at level $j+1$ the output is $2^j$, so
+the row index there is zero or strictly less than $2^j$.
+In particular $a(0)=v_l(a+1)$ is the first zero bit, defaulting
+to $l$. We write $w:\alpha\mapsto\beta\mapsto\gamma$ when $w$
+has critical point $\alpha$ and its next two orbit points are
+$\beta,\gamma$. By \eqref{acteq} applying $J$ to these three
+points gives the corresponding triple for $J\bat w$ whenever the
+images are unsaturated. We use row indices in this notation as well.
+
+\begin{lemma}[Translations]\label{shift}
+Let $d$ be a power of two, $d\mid t$, and $0<t\le l$.
+If $2^t\nmid a$, then
+\[
+                    a(t)\ge\min(l,t+d).
+\]
+If also $l>t+d$ and the ordinary remainder of $a$ modulo $2^{t+d}$
+is at least $2^t$, then $a(t)>t+d$. Moreover
+\[
+                  J_{2^t-1}(i)=t+i
+             \qquad(0\le i\le d,\quad t+i<l).
+\]
+\end{lemma}
+\begin{proof}
+Induct on the positive integer $t$, proving the bounds before the
+translation formula. It suffices to use the largest power of two
+$d$ dividing $t$. The weak bound for this $d$ gives even the
+strict bound needed for every smaller one when $l$ exceeds the
+smaller endpoint. Lift the row index to a higher level and project
+back if necessary, so we may prove the bounds at $l>t+d$.
+
+If $t>d$ and $2^{t-d}\nmid a$, then $2d\mid t-d$ and the earlier
+bound gives $a(t-d)\ge t+d$. Growth up to saturation proves both
+claims. Otherwise $a$ fixes all positions below $t-d$.
+
+We describe a partition of $[t-d,t-1]$ into intervals with shared
+endpoints $[\alpha,\beta]$, each having a row
+$w:\alpha\mapsto\beta\mapsto t$. There is no interval to construct
+when $d=1$. For $d>1$ first work on $[0,d-1]$. Use $[0,d/2]$
+and then the intervals
+\[
+               [d-2b,d-b]\qquad(b=d/4,d/8,\ldots,1)
+\]
+with the list empty if $d=2$. The initial triple comes from the
+translation by $d/2$. For the others transport
+$0\mapsto b\mapsto 2b$ by the translation by $d-2b$, available
+through $2b$ since $2b\mid d-2b$. If $t>d$, transport the entire
+list by the translation by $t-d$, available through $d$.
+Only smaller positive translation parameters have been used.
+
+Descend on the nonzero remainder of $a$ modulo $2^t$. If
+$a(t-d)\ge t$, increase up to saturation gives $a(t)\ge t+d$.
+Equality forces the consecutive images to fill $[t,t+d]$, so all
+these bits of $a$ are zero, excluding the hypothesis of the strict
+bound. In the other case $a(t-d)<t$ while $a(t-1)\ge t$, since
+the nonzero row at level $t$ has period at most $2^{t-1}$. This
+also handles the initial case $t=d=1$, when the other case cannot
+occur. Choose an interval in the partition with
+$a(\alpha)<t\le a(\beta)$. The row $a*w$ has valuation
+$a(\alpha)\in[t-d,t)$, using fixation below $t-d$. Its projection
+at level $t$ is a nonzero output and hence strictly larger than
+the projection of $a$. The output at level $t+d$ is likewise nonzero
+and strictly larger, so the extra hypothesis for the strict bound
+is preserved. Use the descending hypothesis and
+\[
+              a(t)=J_{a*w}(a(\beta))\ge J_{a*w}(t)
+\]
+to finish both bounds.
+
+For the translation work at level $t+d+1$ and put $D=2^t$.
+For $K=Dj$ with $0<j<2^d$ and $0<i<D$, the strict bound just
+proved gives $\pi(K+i)\mid D$. Starting with $K*1=K+1$, use
+$(K+i)*(K+1)=(K+i)*1$ to obtain $K*i=K+i$ up to $i=D$.
+Starting now with $(D-1)*1=D$, the recursion gives
+$(D-1)*j=Dj$ through $j=2^d$. Evaluate at $j=2^i$ and project
+or lift to the specified level. This completes the simultaneous
+induction.
+\end{proof}
+
+\subsection{The insertion formula}
+
+Suppose an index ends in $t$ ones. Its outputs are multiples of
+$D=2^t$, by projection to level $t$. The formula below replaces each
+output by a block of $D$ successive entries ending at that output.
+For example, at level four take $t=1$, $K=12$ and $a=13$. The
+period block $14,0$ of $a$ expands to $13,14,15,0$ for $K$.
+The delicate point is the passage from the end of one block to the
+beginning of the next.
+
+\begin{lemma}[Low-bit insertion]\label{insert}
+Let $N$ be a power of two dividing $t$, where $0\le t\le l$.
+Put $D=2^t$, let $D\mid K$, and suppose $a=K+D-1$ has period
+$r\le 2^N$. Then
+\begin{equation}\label{insert:eq}
+ K*(Dw+j)=F(Dw+j):=a*(w+1)-D+j
+       \qquad(0\le w<r,\quad 1\le j\le D).
+\end{equation}
+In particular $K*D=K+D$ and $\pi(K)=Dr$.
+\end{lemma}
+\begin{proof}
+All additions to indices are cyclic. When $t=0$, $a=K$ and the
+formula is the definition. When $K=0$ and $t>0$, we must have
+$l\le t+N$, since otherwise Lemma~\ref{shift} gives
+$J_{D-1}(N)<l$, contrary to $r\le2^N$. Projecting the last
+calculation of that lemma gives $(D-1)*j=Dj$ through
+$j=2^{l-t}$, as required for the identity row.
+
+Induct on the level, and at the same level descend on nonzero
+multiples $K$ of $D$. Now $D>1$, $t<l$ and $H=2^{l-1}$ is
+divisible by $D$. The $r$ distinct outputs of $a$ are multiples of
+$D$ and increase up to the final zero. Thus $Dr\le2^l$.
+The proposed $F$ is a strictly order-preserving injection from
+the table of size $Dr$ into the given table, with $F(0)=0$,
+$F(1)=K+1$. Extend it periodically in its argument.
+
+\emph{Projection.}
+The period $r_-$ of the projection of $a$ at level $l-1$ divides
+$r$. Reducing the proposed block formula modulo $H$ gives exactly
+the lower formula repeated with period $Dr_-$. The lower-level
+induction therefore yields
+\begin{equation}\label{insert:proj}
+                 F(j)\equiv K*j\pmod H\qquad\text{for all }j .
+\end{equation}
+In particular this gives $K*D\equiv K+D\pmod H$. We have yet to
+prove equality at the current level.
+
+\emph{A simultaneous descent.}
+For $i=Dr-1,\ldots,1$ prove that $F$ preserves the entire $i$th
+row, assuming this for larger rows and for zero. It suffices to prove
+\begin{equation}\label{ins:succ}
+                         F(i)*(K+1)=F(i+1).
+\end{equation}
+Indeed $\pi(F(i))\mid H$ since $F(i)$ is nonzero. Equation
+\eqref{insert:proj} and the homomorphism property of left translations
+then give
+\[
+\begin{aligned}
+ F(i)*F(j)&=F(i)*(K*j)=F(i+1)^{[j]}\\
+           &=F((i+1)^{[j]})=F(i*j).
+\end{aligned}
+\]
+The products inside $F$ are in the table of size $Dr$. The powers
+of $i+1$ only use larger rows or zero, so the penultimate equality
+uses only the descending hypothesis.
+
+If $D\nmid i$, we have $F(i+1)=F(i)+1$. The already preserved
+larger rows and zero send the entire power sequence of $i+1$ to
+that of $F(i)+1$. Injectivity and preservation of zero show that
+the two sequences first hit zero at the same time. Thus
+$\pi(F(i))=\pi(i)$, with the latter computed in the small table.
+Its level is $t+\log_2 r\le t+N$, so Lemma~\ref{shift} gives
+$\pi(i)\mid D$. Consequently $F(i)*(K+1)=F(i)*1$, proving
+\eqref{ins:succ} within a block.
+
+\emph{The carry.}
+Let $i=Dw$, where $1\le w<r$. Set
+\[
+             C=F(i)=a*w,\qquad K'=C*(K+1)-1 .
+\]
+The output $C$ is nonzero and exceeds $K$. Modulo $D$ its row
+is the identity, so $C*(K+1)$ is congruent to $1$ and is nonzero.
+It follows that $D\mid K'$ and $K'\ge C>K$.
+The lower-level congruence and the recursion imply
+\[
+ F(i+1)\equiv K*(i+1)\equiv C*(K+1)=K'+1\pmod H .
+\]
+Using the proposed formula for $F(i+1)$ gives
+$K'+D\equiv a*(w+1)\pmod H$.
+
+We check the period hypothesis for the larger multiple $K'$.
+The element $a*(w+1)$ generates a proper subalgebra of the
+$r$-element image of left translation by $a$. It is zero or larger
+than $a+1$, so its powers never reach $a+1$. By Lemma~\ref{table}
+the subalgebra size is a power of two and hence at most $r/2$.
+Projection cannot increase this size. Lifting the resulting generator
+to $K'+D$ can at most double it, by applying the period assertion
+to its predecessor row. Thus $\pi(K'+D-1)\le r$.
+
+Apply the descending hypothesis at $K'$ and use the composite
+left translation with index $K'$. We obtain
+\[
+ K'+D=K'*D=C*(K*D)=C*(K+D)=a*(w+1).
+\]
+The third equality uses only \eqref{insert:proj} and $\pi(C)\mid H$.
+The last is \eqref{tbl:row} for $a$. This proves \eqref{ins:succ}
+also at a carry. The descent is complete. Since $F$ is a homomorphism
+and takes $1$ to $K+1$, it agrees everywhere with the row of $K$.
+The first return is at $Dr$.
+\end{proof}
+
+\begin{cor}\label{secondbit}
+The position $a(1)$ is the second zero bit of $a$, or $l$ if
+there are fewer than two. More generally, for a power of two $N$
+with $N\mid t$, $t+N\le l$, $2^t\mid K$, put $a=K+2^t-1$ and
+$u=a(N)$. Then
+\begin{equation}\label{add}
+ u\ge t+N,\qquad J_K(t+N)\ge u,\qquad
+ K*2^t\equiv K+2^t\pmod{2^u}.
+\end{equation}
+\end{cor}
+\begin{proof}
+If the first two zero bits are $h<q$, project to level $q+1$.
+There $K=a+1=2^q-2^h$ and $K+2^h-1=2^q-1$ has period two.
+Indeed its first output is $2^q$ and the next is zero by projection
+and strict increase. Apply Lemma~\ref{insert} with $N=1,t=h$.
+It gives $\pi(K)=2^{h+1}$, so $a*2=K*K\ne0$. Thus $a(1)\le q$.
+It exceeds the first zero bit and must itself be a zero bit, proving
+the assertion, including the case of too few such bits.
+
+For \eqref{add}, $a(0)\ge t$ and growth gives $u\ge t+N$.
+At level $u$ the period of $a$ divides $2^N$. Lemma~\ref{insert}
+gives $\pi(K)\mid2^{t+N}$ there and the asserted entry in column
+$2^t$. Reading these statements at the original level proves the
+claim.
+\end{proof}
+% --- scaling.tex ---
+\section{Square scaling}\label{sec:square}
+
+The insertion lemma controls a carry. We now arrange the carries
+so that a whole block of $N$ bit positions in an input is stretched
+to $N^2$ positions in the output.
+
+\begin{lemma}\label{scale}
+For $N=2^{2^m}$ and $l>N^2$ we have
+\[
+                       J_{2^N-2}(i)=Ni\qquad(0\le i\le N).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work at $l=N^2+1$, since all asserted valuations
+are below that level. In the induction on $m$ maintain also the
+availability of rows with triples
+\begin{equation}\label{triples}
+ N/2^{2^{j+1}}\ \longmapsto\ N/2^{2^j}\ \longmapsto\ N
+                         \qquad(0\le j<m).
+\end{equation}
+The list is empty for $m=0$. We first derive the scaling at a given
+stage from these triples, then produce those for the next stage.
+
+\emph{A bound for rows with a specified block.}
+Suppose $N\mid t$, $t+N\le l$, and
+\[
+       a\bmod 2^{t+N}=2^t x+2^t-1,\qquad 1\le x\le 2^N-2 .
+\]
+We prove by descending induction on $x$ that
+\begin{equation}\label{scale:bound}
+            a(N)\ge\min(l,t+N^2).
+\end{equation}
+We also prove that $a(N)=l$ if $t=0$ and
+$a\bmod 2^{N^2}>2^N$. We may assume throughout a step that
+$a(N)<l$.
+
+For $x=2^N-2$ the first two zero bits give $a(0)=t$ and
+$a(1)\ge t+N$. For $0\le i<N$ let $c_i=a*(2^i-1)$.
+The translation by $i$ on positions zero and one, using the identity
+for $i=0$, and \eqref{acteq} show that $J_{c_i}$ takes
+$a(0),a(1)$ to $a(i),a(i+1)$. Its unsaturated action is strictly
+increasing, so each of these gaps is at least $N$. This proves
+\eqref{scale:bound} in the initial case.
+
+If $t=0$ and $a(N)=N^2$, all the gaps are exactly $N$. Each
+$J_{c_i}$ maps $[0,N]$ onto $[iN,(i+1)N]$. For $1\le i<N$
+the number $c_i$ is odd by reduction modulo two. For any $j$
+in this image interval, bit $j$ of $c_i$ is zero and its projection
+at level $j+1$ is nonzero. That projection is an output of row
+$a$, so the projected index of $a$ is zero or strictly smaller.
+Thus bit $j$ of $a$ is also zero. The intervals cover all positions
+from $N$ through $N^2-1$, excluding the extra hypothesis. This
+proves the strengthened initial case.
+
+Now let $x<2^N-2$. We need a triple
+$w:\alpha\mapsto\beta\mapsto N$ satisfying
+\begin{equation}\label{crossing}
+                t<a(\alpha)<t+N\le a(\beta).
+\end{equation}
+If $a(1)\ge t+N$, the given block has exactly one zero bit,
+by Corollary~\ref{secondbit}. This bit cannot be the first position
+of the block, since that would give the excluded largest $x$.
+Thus $t<a(0)<t+N$. The row $2^N-3$ has critical point zero, first
+zero bit one and second zero bit $N$, giving the triple needed.
+If $a(1)<t+N$, then $a(1)>t$ and $a(N-1)\ge t+N$, since the
+low $t+N$ bits contain fewer than $N$ zeros. The intervals with
+first two endpoints in \eqref{triples} partition $[1,N/2]$
+in reverse index order. The intervals $[N-2b,N-b]$ from the proof
+of Lemma~\ref{shift} cover $[N/2,N-1]$. For $N=2$ the latter
+case cannot occur. Otherwise an interval crossing $t+N$ gives
+\eqref{crossing}.
+
+Put $K=a*w$. By \eqref{acteq}, $v_l(K)=a(\alpha)$ lies strictly
+between $t$ and $t+N$. Thus $K\bmod 2^{t+N}=2^t x'$ with $x'$
+positive and even. It is a nonzero output at that level, so
+$x'>x$ and $x'\le 2^N-2$. Apply the descending hypothesis to
+$a'=K+2^t-1$. When $t=0$ the extra hypothesis is inherited as
+well, since the projection of $K$ at level $N^2$ is a nonzero
+output there. Corollary~\ref{secondbit} now gives
+\[
+            a(N)=J_K(a(\beta))\ge J_K(t+N)\ge a'(N).
+\]
+This finishes the descent.
+
+\emph{Repeating bits.}
+Let $Y=2^N-1$ and let $F(z)$ repeat each of the low $N$ bits
+of $z$ exactly $N$ times. For $1\le z<Y$ put $t=Nv_N(z+1)$.
+The trailing ones in $z$ give
+\[
+ F(z)=C+2^t-1,\qquad F(z+1)=C+2^tY,\qquad 2^{t+N}\mid C .
+\]
+We claim $F(z)*u=C+2^t u$ for $1\le u\le Y$. For $u=1$ this
+is the first-column rule. In passing to $u\ge2$ the preceding
+value is $K=C+2^t(u-1)$. Apply the bound to $a'=K+2^t-1$ with
+$x=u-1$. If $t>0$, then $t\ge N$, so $a'(N)=l$. If $t=0$,
+then $C=F(z)>0$ is a multiple of $2^N$ with the lowest block
+zero, so $2^N<C+u-1<2^{N^2}$. The strengthened bound gives the
+same conclusion. By \eqref{add} the period of $K$ divides
+$2^{t+N}$ and $K*2^t=K+2^t$. As $2^{t+N}\mid C$, the recursion
+therefore gives
+\[
+                   K*(C+2^t)=K*2^t=K+2^t .
+\]
+
+Finally $(Y-1)*1=Y=F(1)$. Taking $u=Y$ in the claim and applying
+\eqref{tbl:row} successively gives $(Y-1)*z=F(z)$ through $z=Y$.
+The inputs $z=2^i$ give the required valuations for $i<N$.
+For the endpoint use $J_Y(0)=N$, $J_{Y-1}(0)=0$ and
+$(Y-1)*Y=2^{N^2}-1$ in \eqref{acteq}. They give
+$J_{Y-1}(N)=J_{2^{N^2}-1}(0)=N^2$.
+
+For the next scale $N^2$ lift the rows to the required higher
+level. The unsaturated triple values and the just proved scaling
+persist there. Transport all the old triples by the scaling action.
+This multiplies their entries by $N$. The one missing triple is
+$1\mapsto N\mapsto N^2$, given by the scaling row itself since
+$v_l(2^N-2)=1$. This includes the transition from the initial
+empty list and completes the induction.
+\end{proof}
+% --- growth.tex ---
+\section{A whole trial below one period threshold}\label{sec:size}
+
+We now assume $\LT$ and work in $\PA+\LT$. For a fixed trial
+length we first make a short synchronized chain. To make many
+numbers available at its start we will insert edges \emph{before}
+this chain. Each insertion moves the last coordinate higher. The
+scaling lemma lets us reserve enough positions for exponentially
+many insertions while keeping the whole trial below the single threshold $q(k)$.
+
+\begin{prop}\label{small}
+Given $\ell\ge1$ and $H\ge\max(6,\ell)$, for all sufficiently
+large $k$ there is a trial of length $\ell$ and height $H$ at a
+level $s\le q(k)-1$ admitting every $x\le k$.
+\end{prop}
+\begin{proof}
+The parameters controlling the fixed part of the construction are
+\[
+\begin{aligned}
+ u_0&=H+1,& u_j&=\sum_{i<j}u_i-1\quad(1\le j\le H),\\
+ \delta&=\sum_{j=0}^H u_j=1+H2^H,& f&=2+\ell,\qquad r=H+f\delta .
+\end{aligned}
+\]
+Indeed each partial sum is twice the preceding sum minus one.
+Let $\lambda_i=j_*^i(0)$, $b=\lambda_{r+\delta}$.
+Choose a scale $N=2^{2^m}\ge\max(4,b)$ and work at
+\begin{equation}\label{working}
+                         s=j_*(Nb)+1=q(Nb+1).
+\end{equation}
+Until the insertion of edges we allow all rows.
+
+\emph{A rescaled orbit.}
+Write $J=J_1$. Its orbit starts $0\mapsto1\mapsto2$ by direct
+calculation in $A_3$ and projection. For $0\le i<Nb$ put
+\[
+              Y_i=J\bat J_{2^i-1},\qquad U_i=Y_i\bat J.
+\]
+Here $Y_0$ is the identity. The row $Y_i$ fixes zero, and
+$Y_iJ=JJ_{2^i-1}$. Lemma~\ref{shift} through position one gives
+$Y_i(1)=j_*(i)$ and $Y_i(2)=j_*(i+1)$. Thus
+\[
+                  U_i:0\longmapsto j_*(i)\longmapsto j_*(i+1).
+\]
+These points are unsaturated by \eqref{working}. Between the two
+inputs $0$ and $j_*(i)$ strict increase gives
+$j_*(i+1)\ge2j_*(i)$. In particular $s>N^2$.
+
+Set $V=J\bat J_{2^N-2}$ and $K=V\bat J$. Since $c_V=J(1)=2$,
+$V$ fixes zero and one. By $KV=VJ$ and Lemma~\ref{scale},
+\[
+ \alpha_0=0,\qquad
+ \alpha_i=K^i(0)=V\lambda_i=j_*(N\lambda_{i-1})
+                           \quad(1\le i\le r+\delta+1).
+\]
+Indeed $\lambda_{i-1}\le b\le N$, so scaling applies there and
+the subsequent action of $J$ has input at most $Nb$. In particular
+$\alpha_1=1$, $\alpha_2=j_*(N)$ and
+$\alpha_{r+\delta+1}=s-1$. The critical point of $K$ is zero.
+
+\emph{Synchronization.}
+Take $B=(\alpha_0,\ldots,\alpha_H)$ and put
+\[
+ R_j=K^j\bat K,\qquad L=R_0^{u_0}\cdots R_H^{u_H},\qquad
+ L_j=R_0^{u_0}\cdots R_{j-1}^{u_{j-1}}.
+\]
+Powers in these expressions are compositions. Each $R_j$ fixes
+everything below $\alpha_j$ and advances $\alpha_i$ one place
+for $j\le i\le r+\delta$, by \eqref{acteq}. The factors of
+higher index act first, so $(LB)_i$ has orbit index
+$i+\sum_{a\le i}u_a$. In particular $(LB)_0=\alpha_{H+1}>B_H$.
+For $1\le j\le H$ we have
+\[
+\begin{aligned}
+ (LB)_i&=L_jB_i\quad(i<j),\\
+ (LB)_{j-1}&=\alpha_{j+u_j}=R_j^{u_j}B_j,\qquad
+ L_j(LB)_{j-1}=(LB)_j .
+\end{aligned}
+\]
+The middle equality is precisely the recursion for $u_j$.
+Hence $L_j$ witnesses the $j$th position of $B\to LB$.
+Repeated transport by $L$ gives
+$C_0\to\cdots\to C_f$ with $C_j=L^jB$. Each application advances
+the top by $\delta$, so the final top is $\alpha_r$. Put $P=L$,
+which fixes everything below $(C_0)_0$.
+
+Tentatively take $\cc=(B_0,(B_1,\ldots,B_6))$ and $\ddc=P\cc$.
+These tuples need not yet be positive cells over the base.
+The shifted product
+\[
+                 Q=R_1^{u_0-1}R_2^{u_1}\cdots R_6^{u_5}
+\]
+fixes everything below $B_1$ and satisfies
+$QB_{i+1}=(LB)_i$ for $0\le i\le5$. Indeed the displacement is
+$\sum_{a\le i}u_a-1$. If $e=\sum_{a\le5}u_a$, then
+$Q(LB)_5$ has orbit index $4+2e$, while $(LB)_6$ has index
+$6+e+u_6=5+2e$. Thus $Q$ verifies the eligibility equations
+for $\cc$ at $C_1$ and $P\bat Q$ verifies them for $\ddc$ at
+$C_2$. Only the location above the base and the restrictions on
+the acting rows remain to be arranged.
+
+\emph{Doubling entire rows.}
+To insert an edge it will suffice to have a row $A$ satisfying
+$AB=LB$ and advancing the current last point without saturation.
+We will preserve this equality for a list of rows while doubling
+the length of that list. Put
+\[
+                         X=K^r(K\bat K^{\delta-1}).
+\]
+The factor in parentheses fixes zero and takes $Kz$ to $K^\delta z$.
+Applying it to $0,1=K0,\alpha_2=K1$ gives, after the remaining
+factor,
+\[
+ X0=\alpha_r,\qquad X1=\alpha_{r+\delta}=L\alpha_r,\qquad
+ X\alpha_2=\alpha_{r+\delta+1}=s-1 .
+\]
+Transport $U_i$ for $0\le i<N$ by $X$. The resulting rows satisfy
+\[
+ w_i:\alpha_r\mapsto v_i\mapsto v_{i+1},\qquad
+ v_i=Xj_*(i),\quad v_0=L\alpha_r,\quad v_N=s-1 .
+\]
+The last equality ensures that none of the earlier values saturates.
+
+Starting with the one row $L$, construct a list of length $D=2^N$
+with
+\begin{equation}\label{line}
+ \alpha_r=t_0<\cdots<t_D=s-1,\qquad
+              A_jB=LB,\quad A_jt_j=t_{j+1}\quad(j<D).
+\end{equation}
+The initial list reaches $v_0$. If the current list reaches $v_i$,
+replace every row in a copy of it by $w_i\bat A_j$ and every point
+by its $w_i$ image. By \eqref{acteq} this copy starts at $v_i$
+and ends at $v_{i+1}$. All its points remain strictly increasing.
+Both $B$ and $LB$ are fixed pointwise by $w_i$, since their tops
+are below $\alpha_r$. Thus every new row still sends $B$ to $LB$.
+Append the copy. Each of the $N$ steps doubles the length, proving
+\eqref{line}. This is a use of the doubling argument of
+\cite[Lemmas 3--5]{dougherty1} in which the entire action on $B$
+is retained.
+
+\emph{Prepending edges.}
+At step $j$ the full chain starts at $B$ and has last coordinate
+$t_j$. Apply $A_j$ to it and prepend $B\to A_jB=LB$. The new
+top is $t_{j+1}<s$. Carry along the images of $C_i,\cc,\ddc$,
+and replace $P,Q$ and all edge witnesses by their images under
+$A_j\bat(\,\cdot\,)$. Equations \eqref{acteq}--\eqref{fixeq}
+preserve synchronization, the fixed initial intervals and the
+eligibility equations. In particular the original synchronized part
+is never required to start at the new base.
+
+Use the same letters for the transported data after all $D$ steps.
+There are now $D$ edges before $C_0$. Deleting the top coordinate
+of each column gives $e(D)\le(C_0)_{H-1}$. The first coordinates
+of $C_0$ and $C_1$ are above $B_H$, and the first seven entries
+of each give genuine positive cells $\cc<\ddc=P\cc$ at $C_2$.
+The row $P$ fixes everything below $(C_0)_0=p_{\cc}$, so it
+belongs to $\act$. The eligibility witnesses also belong to
+$\act$ by their fixed initial intervals. Eligibility of $\cc$ at
+$C_1$ passes to $C_2$, while $\ddc$ is eligible there directly.
+All columns after the base are available by transitivity.
+Thus $T^i=C_{2+i}$ for $0\le i\le\ell$ is a trial, and it admits
+every $x\le D$.
+
+\emph{Choosing the scale.}
+Let $N_0$ be the first allowed scale at least $\max(16,b)$.
+For $k\ge bN_0+2$ take the largest scale $N$ with $bN\le k-2$.
+The next scale is $N^2$, so
+\[
+          k-2<bN^2,\qquad k\le bN^2+2\le 2N^3\le2^N .
+\]
+The last inequality holds at $16$ and persists by induction.
+As $q$ increases strictly, \eqref{working} gives
+\[
+                      s=q(Nb+1)\le q(k-1)\le q(k)-1 .
+\]
+Hence the same trial covers the whole interval, including its
+endpoint.
+\end{proof}
+
+\begin{cor}\label{prop:lower}
+$\PA+\LT$ proves $\RFN^{\rm arith}_{\Sigma^0_1}(\TE)$ and, for
+all the data of Theorem~\ref{finite:witness}, proves
+\[
+ \exists k_0\ge1\ \forall k\ge k_0\ \forall x\le k\
+       \exists\vec y<q(k)-1\quad\Tr_{\rm bd}(\theta,\vec a,x,\vec y).
+\]
+An internally finite batch of proofs can use a common trial.
+\end{cor}
+\begin{proof}
+Take the length of Theorem~\ref{finite:witness}, set
+$H=\max(6,\ell)$ and apply Proposition~\ref{small}. For reflection,
+prefix the existential sentence by a vacuous universal quantifier
+and take $x=k=k_0$. The generalization and restriction to $\omega$
+are verified syntactically in $\PA$.
+
+For a batch, collect the lengths and take their maximum together
+with $1$. Cutting a trial back to a smaller positive length preserves
+its admitted inputs. In fact the construction works for $x\le2^N$
+with components below $q(Nb+1)$. Induction on the batch length and
+on the input interval collects the witnesses into a table. There
+is no corresponding estimate for the code of the table itself.
+One may also enlarge $b$, for example to
+$\lambda_{H+(4+2\ell)\delta+2}$. Then the last point in
+\eqref{line} is $\alpha_{r+\delta+1}\le s-1$, which suffices for
+every transport.
+\end{proof}
+% --- transfer.tex ---
+\section{From a proof with a cofinal orbit to a finite list of ranks}
+\label{sec:transfer}
+
+The following comparison will let us apply the finite witness
+theorem to the Wholeness Axiom. Write $W^{\cof}$ and
+$W^{+,\cof}$ for the extensions of $W^-$ and $W^+$ by the
+following cofinality assertion \cite{jeon,jm}. For every ordinal
+$\alpha$ there exist $n\in\omega$ and a sequence of ordinals
+$f$ of domain $n+1$ such that $f(0)$ is the least moved ordinal,
+$f(i+1)=j(f(i))$ for $i<n$, and $f(n)>\alpha$.
+This asserts the existence of a finite orbit long enough to pass
+a given ordinal. We do not include a separate assertion of existence
+for every internally specified length.
+
+\begin{theorem}\label{thm:transfer}
+$\PA$ proves the universal closure over arithmetic sentence codes $a$ of
+\[
+ \prov_{\TE}(\widehat a)\ \longleftrightarrow\
+ \prov_{W^-}(\widehat a)\ \longleftrightarrow\
+ \prov_{W^{\cof}}(\widehat a).
+\]
+The same holds with choice added throughout.
+\end{theorem}
+
+Lemma~\ref{upper:translate} and inclusion give two implications.
+For the remaining one we turn a proof into a tree whose height
+bounds the number of changes of rank that can occur while following
+a branch. We give details of this cut elimination \cite{gentzen} so that the argument
+applies to internal proof codes.
+
+\subsection{A finite elimination of cuts}
+
+A refutation starts with a list of formulas in negation normal form.
+Retain the list at each step. A conjunction adds both constituents,
+a disjunction branches by adding one constituent on each side, an
+existential adds an instance with a fresh variable, and a universal
+adds an instance with an admissible term. A leaf contains complementary
+literals. Treat equality as a relation, adjoining universal axioms
+for equivalence and congruence of all symbols. Substitution for
+general terms and formulas then follows by induction on syntax.
+
+\begin{lemma}\label{cut}
+$\PA$ verifies that from a proof of a closed formula one can obtain
+such a refutation of the closed axioms used together with the
+negation of the conclusion.
+\end{lemma}
+\begin{proof}
+Temporarily allow a cut, branching by adding a formula or its
+dual. A list containing dual formulas closes by induction on their
+construction. At a quantifier first introduce a fresh variable
+from the existential and use that variable in the universal.
+The negations of the propositional axioms close by decomposing the
+connectives down to complementary substituted formulas.
+Universal instantiation uses the same term on both sides.
+For the distribution axiom introduce a fresh witness to the
+failure of the universal conclusion and instantiate the universal
+premise there. The side condition leaves the antecedent unchanged.
+Modus ponens is simulated by cutting in the two premises, and
+generalization by a fresh variable in the negated conclusion.
+The line induction admits open intermediate conclusions. Rename the
+generalized variable in the earlier tree to the fresh one, which
+leaves the closed theory assumptions unchanged.
+Thus a refutation with cuts is built by induction on proof lines.
+
+The rank of a cut counts connectives and quantifiers. Consider
+one cut whose two subtrees have only lower cuts. We combine them
+using only lower cuts by induction on the sum of their heights.
+Weakening and substitution of a term for a free variable preserve
+height and the cut-rank bound after freshening eigenvariables.
+If one side of the cut is already in the common context, use the
+subtree with that side. A closed leaf either closes in the context
+or has the dual of the cut literal in the context, which is the
+same case.
+
+If a first rule in a subtree does not decompose the cut formula
+on that side, combine the opposite subtree with each child by the
+height induction and reapply the rule. This includes a lower cut.
+If both first rules decompose their cut formulas, first combine
+each child with the original opposite tree by the same height
+induction. This removes the retained copy of the cut formula in
+each child. For a conjunction $B\land C$ we now have three trees
+with additions $B,C$ together, the dual of $B$ alone, and the
+dual of $C$ alone. Two smaller cuts suffice. For a quantifier first rename the existential eigenvariable away
+from the whole opposite subtree and its instantiating term. Substitute
+that term for the eigenvariable and cut once on the instance.
+The dual cases interchange the sides. This proves the reduction.
+
+Induct on tree height to remove all cuts of maximal rank, and
+then on the rank bound. The inductions concern existence of finite
+coded output trees, for which full induction in $\PA$ suffices.
+\end{proof}
+
+\subsection{A truth test indexed by the depth of the tree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Apply Lemma~\ref{cut} to a proof of $\widehat a$ in the cofinal
+theory. Let $h$ be the height in edges of the resulting tree and
+$d\ge1$ bound the nesting depth of $j$ in every term of the tree.
+In $\ZF$ take a witness to $E((h+1)d)$, including the extra image
+point of Lemma~\ref{upper:layers}, and put
+\[
+                   A_i=V_{u_{1+id}}\qquad(0\le i\le h+1).
+\]
+These ranks satisfy $\ZF$ and form an elementary chain. With choice
+their well-ordering witnesses also belong to the ranks by the
+finite extra rank of the graphs. Interpret $j$ in $V_\mu$ by
+extending $e$ arbitrarily to a total function, say with default
+value $\varnothing$. For arguments in $A_i$, $i\le h$, each
+term in the tree has value in $A_{i+1}$. Each application of $j$
+in it is within the original domain.
+
+For arbitrary assignments in this expanded structure define tests
+$L_i$ by syntax recursion. Let $L_{h+1}$ always hold. For $i\le h$
+use actual truth for literals and the usual rules for conjunction
+and disjunction, with
+\[
+\begin{aligned}
+ L_i(\exists x\,B)&\ \longleftrightarrow\
+                  \exists x\in A_{i+1}\ L_{i+1}(B),\\
+ L_i(\forall x\,B)&\ \longleftrightarrow\
+          \forall k\in[i,h]\ \forall x\in A_k\ L_k(B).
+\end{aligned}
+\]
+Assignments on the right are updated at $x$. Induction on formulas
+gives the substitution law for term values. It also gives
+$L_i\Rightarrow L_{i+1}$. Existential witnesses remain available,
+whereas a universal has fewer stages left to check.
+
+If all formulas at the root pass at stage zero, start with any
+assignment there in $A_0$. At a node of depth $i<h$ whose list
+passes at stage $i$ with parameters in $A_i$, select a child
+passing at stage $i+1$. For a disjunction take a true branch.
+For an existential assign the new variable its witness. For a
+universal use $k=i+1$ and the value of the instantiating term.
+Any extra free variables in the term can be assigned the empty
+set. The retained list passes by monotonicity. A leaf at depth
+at most $h$ cannot pass because its complementary literals are
+evaluated literally. We check that all root axioms pass.
+
+\emph{Pure formulas.}
+For parameters in $A_{i+1}$, truth of a pure formula there implies
+$L_i$. This follows by induction. At an existential keep its witness
+and use elementary inclusion into $A_{i+2}$ when another stage
+is needed. For a universal, for each $k\ge i$ use elementary
+inclusion into $A_{k+1}$ and instantiate at any element of $A_k$.
+The terminal stage is automatic. In particular pure axioms pass.
+In an elementarity axiom, after the universal parameters have been
+assigned at some stage $i$, they are all in $A_i$. The formula on
+these parameters there agrees with the same formula on their
+images in $V_{u_{2+id}}$ by restriction of $e$. Both can be read
+in $A_{i+1}$ by elementary inclusion. Treating the image terms
+as values, the pure-formula assertion applies to the needed
+polarities of the two formulas in the biconditional.
+
+\emph{Bounded formulas with $j$.}
+For parameters in $A_i$, truth in the expanded structure implies
+$L_i$ for a bounded formula. A witness belonging to the value of
+a bounding term lies in $A_{i+1}$ by transitivity. For a bounded
+universal at a later stage $k$, an argument in $A_k$ either
+satisfies the outside-bound literal or is a genuine instance, to
+which the induction hypothesis at $k$ applies. This also permits
+a leading block of unrestricted universal quantifiers when the
+bounded instances are true for every allowed assignment.
+For separation on $a_0\in A_i$ take the subset specified by actual
+satisfaction in the expanded set structure. It is in $A_i$ by its
+rank, hence is an available existential witness. The membership
+biconditional passes at every required later assignment by the
+bounded assertion. No collection of images for arbitrary formulas
+involving $j$ was used.
+
+\emph{The remaining axioms.}
+Actual equality gives congruence, and $u_0$ witnesses nontriviality.
+For cofinality at $\alpha\in A_i$ an ordinal, use the least moved
+ordinal $u_0$ and the witnesses
+\[
+                   n=1+id,\qquad f=u\upharpoonright(n+1).
+\]
+Since $1+id\le(h+1)d$, even the last required sequence is available.
+These witnesses belong to $A_{i+1}$ and $f(n)=u_{1+id}>\alpha$. The test
+for the first moved ordinal is bounded, as are the recursion and
+last-value tests on the sequence. One can name $\omega$ by an
+existential variable specified by its pure definition. All these
+witnesses remain available as the existential block is traversed,
+and reaching stage $h+1$ already suffices.
+
+It follows that the negation of $\widehat a$ cannot be true in
+$A_1$. Its arithmetic, including every finite assignment, is the
+ambient arithmetic. Thus we have $\Sat(\mathcal N,a)$, where
+$\mathcal N$ is the natural number structure. The argument just
+given is a fixed theorem of $\ZF$ about a coded tree, a sentence
+code and the required embedding, or of $\ZFC$ in the choice case.
+
+In $\PA$ construct the tree and a proof verifying the numerical
+checks on its code. Instantiate that fixed theorem and supply
+the single scheme axiom at order $(h+1)d$. Finally generate,
+along the syntax tree of $a$, a proof of equivalence between set
+satisfaction of its numeral code and $\widehat a$. Use the operation
+definitions for terms and the same $\omega$ at each quantifier.
+This is a transformation of proofs, with no truth predicate for
+unrestricted arithmetic in $\PA$. It gives the missing implication.
+\end{proof}
+
+\begin{cor}\label{choice:extend}
+Let $T_{\rm ext}^-$ be $\ZF$ with unboundedly many extendible
+cardinals. Here $\kappa$ is extendible if for every $\alpha>\kappa$
+there is an elementary $f:V_\alpha\to V_\beta$ with critical point
+$\kappa$ and $f(\kappa)>\alpha$. $\PA$ proves, universally over arithmetic sentence codes
+$a$,
+$\prov_{T_{\rm ext}^-}(\widehat a)\to\prov_{W^-}(\widehat a)$.
+The same implication holds with choice added to both sides.
+\end{cor}
+\begin{proof}
+Work in $\ZF+E(1)$. For $u_0<\alpha<u_1$ the restriction
+$e\upharpoonright V_\alpha:V_\alpha\to V_{e(\alpha)}$ belongs
+to $V_{u_2}$ and moves $u_0$ above $\alpha$. Reflect existence
+with parameters $u_0,\alpha$ to $V_{u_1}$. This says exactly that
+$u_0$ is extendible in that rank. For each $\beta<u_0$ reflect
+existence of an extendible above $\beta$ to $V_{u_0}$. This rank
+therefore verifies the given proof line by line. Eliminate arithmetic
+satisfaction as in the theorem and apply Lemma~\ref{upper:translate}.
+With choice the same ranks satisfy choice.
+\end{proof}
+% --- measures.tex ---
+\section{The comparison with finite orders of hugeness}\label{sec:huge}
+
+For this section work in $\ZFC$. We state the measure convention
+explicitly, since the order and the critical point both matter.
+
+\begin{defn}\label{huge:def}
+For $n\ge1$ let $H(n,\kappa)$ assert that there are uncountable
+cardinals $\kappa=\kappa_0<\cdots<\kappa_n=\tau$ and a proper
+$\kappa$-complete ultrafilter $U$ on $I=\Pow(\tau)$ satisfying
+\begin{equation}\label{concentration}
+ \{x\in I:\forall i<n\ \otp(x\cap\kappa_{i+1})=\kappa_i\}\in U .
+\end{equation}
+Require $U$ to be fine, so $\{x\in I:\alpha\in x\}\in U$ for every
+$\alpha<\tau$, and normal, so for every sequence $X_\alpha\in U$
+indexed by $\alpha<\tau$ we have
+$\{x\in I:\forall\alpha\in x\ (x\in X_\alpha)\}\in U$.
+Completeness concerns intersections of length strictly below
+$\kappa$. We use the measure characterization in
+\cite[\S1]{aspero-friedman}. Write
+\[
+ H(n)=\exists\kappa\,H(n,\kappa),\qquad
+ \THuge=\ZFC+\{H(\num n):n\ge1\}.
+\]
+\end{defn}
+
+\begin{prop}\label{prop:huge}
+$\ZFC$ proves the universal closures for $n,m\in\omega$ with $n\ge1$
+and for arbitrary $\kappa$ of
+\begin{equation}\label{huge:bounds}
+ E(n,\kappa)\ \Longrightarrow\ H(n,\kappa),\qquad
+ H(m+2,\kappa)\ \Longrightarrow\ E(m,\kappa).
+\end{equation}
+Consequently $\PA$ proves for every pure sentence code $b$ that
+$\prov_{\TE^+}(b)\leftrightarrow\prov_{\THuge}(b)$.
+\end{prop}
+\begin{proof}
+From $E(n,\kappa)$ take $\kappa_i=u_i$ and $\tau=u_n$.
+With choice the condition in Lemma~\ref{upper:layers} implies
+strong inaccessibility, since singularity gives a shorter cofinal
+sequence and a failure of the strong limit property gives a surjection
+from a lower power set. Put $s=e''\tau$. For $X\subseteq I$ put
+$X\in U$ if $s\in e(X)$. The relevant sets and sequences up to
+length $\tau$ are in the domain rank, whose limit height exceeds
+$\tau$. We have $s\in e(I)$. Images of complements give the
+ultrafilter property. Intersections of fewer than $\kappa$ sets
+are preserved term by term because the indices are fixed.
+The elements $e(\alpha)$ of $s$ give fineness, and checking the
+image of a diagonal intersection at those very elements proves
+normality. Finally $s\cap e(\kappa_{i+1})=e''\kappa_{i+1}$ has
+order type $\kappa_{i+1}=e(\kappa_i)$, giving \eqref{concentration}.
+
+Conversely, from $H(n,\kappa)$ take the ultrapower of
+$B=V_{\tau^+}$ by $U$, using all functions $I\to B$. For each
+formula the truth equivalence follows by induction on its code
+using set satisfaction. At an existential step choose witnesses
+on the set of indices where they exist, filling the other entries
+arbitrarily. The ultrapower is well founded, since otherwise one
+could choose a descending sequence and representatives, then
+intersect the countably many sets where consecutive membership
+relations hold. This would give an actual descending sequence.
+Collapse to a transitive $M$ and write $j:B\to M$ for the resulting
+embedding.
+
+Every function into $\beta<\kappa$ is constant on a set in $U$,
+by completeness applied to the complements of its fibers.
+Induction on $\beta$ therefore shows that $j$ fixes all ordinals
+below $\kappa$. For the class of the identity function we have
+\[
+ s=[x\mapsto x]=j''\tau,\qquad
+ j(\kappa_i)=\otp(s\cap j(\kappa_{i+1}))=\kappa_{i+1}\quad(i<n).
+\]
+Fineness gives one inclusion for $s$. If $[f]\in s$ differs from
+every $j(\alpha)$, the diagonal intersection of the sets
+$\{x\in I:f(x)\ne\alpha\}$ contradicts $f(x)\in x$ almost everywhere.
+Now use \eqref{concentration} and correctness of order types in
+the transitive collapse. In particular $\kappa$ is the critical
+point.
+
+We spell out the closure needed to turn the target into an actual
+rank. Given $\pair{a_\alpha:\alpha<\tau}$ in the universe with
+$a_\alpha=[f_\alpha]\in M$, choose the representatives simultaneously.
+The function sending $x$ to the function
+$\pair{f_\alpha(x):\alpha\in x}$ with domain $x$ has values in
+$B$ by regularity of $\tau^+$. Its class has domain $s$ and value
+$a_\alpha$ at $j(\alpha)$. In $M$ compose it with the increasing
+enumeration of $s$. Indeed $B$ contains an increasing enumeration of
+every subset of $\tau$ and its ordinal domain by the finite rank
+bound. Elementarity gives such an enumeration in $M$ for $s\subseteq
+j(\tau)$, and transitivity gives its true order type $\tau$.
+Composition and taking ranges also transfer from $B$. This recovers the given sequence in $M$.
+Thus every subset of $M$ of size at most $\tau$ belongs to $M$
+as well, by taking ranges and treating the empty set separately.
+
+The cardinal $\kappa$ is strongly inaccessible. A cofinal map
+from a smaller ordinal or a surjection from $\Pow(\beta)$,
+$\beta<\kappa$, onto $\kappa$ would have image under $j$ with
+unchanged domain and values. For the power set, each subset of
+$\beta$ is fixed and all are in $M$, giving exactly the same
+domain. Neither map could have the required range after taking
+images. Transfer inaccessibility successively to the $\kappa_i$.
+The source $B$ computes it correctly and $M$ cannot miss a failure
+of regularity or of the strong limit property at these cardinals.
+A short cofinal sequence or an injection into a smaller power set
+would belong to $M$ by the closure just proved. Hence $\tau$ is
+strongly inaccessible. By rank induction $V_\tau\subseteq M$,
+since $|V_\alpha|<\tau$ for every $\alpha<\tau$.
+
+For $n=m+2$ restrict $j$ to $V_{\kappa_{m+1}}$. Its target rank
+in $M$ is exactly $V_\tau$ in the universe. The critical sequence
+through $\kappa_m$ lies in the source, proving $E(m,\kappa)$.
+The two proofs of \eqref{huge:bounds} are uniform set-theoretic
+proofs about finite sequences and set satisfaction. In $\PA$
+replace each scheme line by the corresponding numeral instance,
+adjusting the order as indicated. This works for arbitrary pure
+conclusions.
+\end{proof}
+
+\subsection{What changes when the critical point may change}
+
+One fewer order suffices for a different conclusion. From $H(m+1)$
+use the same ultrapower and put $\rho=\kappa_m+\omega<\tau$.
+The graph of $j\upharpoonright V_\rho$ is in $M$ by closure,
+since the source has size below $\tau$ and its elements belong
+to $M$. The source rank is correct there and the target is
+$j(V_\rho)$. Applying $j$ to the formula for set satisfaction,
+with codes fixed and finite assignments mapped pointwise, verifies
+elementarity in $M$. The target height is below $j(\tau)$.
+Consequently $M$ has a witness to $E(m)$ with target height below
+$j(\tau)$. Reflect existence, without naming the critical point,
+to $B$. The reflected witness has target height below $\tau$ and
+belongs to $V_\tau$. Its correctness is absolute by the rank
+calculation in Lemma~\ref{upper:layers}. Thus $V_\tau$ satisfies
+$\ZFC+E(m)$ and the ground universe has $E(m)$ too.
+
+In the other direction the measure derived from $E(n)$ already
+belongs to $V_{e(u_n)}$. This last height is strongly inaccessible
+and the measure and all sequences testing its properties have
+rank bounded by $u_n$ plus a finite amount. Thus this rank satisfies
+$\ZFC+H(n)$. In the ambient theory, verifying proof lines by set satisfaction
+in each rank model gives consistency of the corresponding theory. By the second incompleteness theorem, if $\ZFC+E(m)$ is
+consistent it does not prove $H(m+1)$, and if $\ZFC+H(n)$ is
+consistent it does not prove $E(n)$. These fixed-order distinctions
+are compatible with the equivalence of the two schemes.
+% --- choice.tex ---
+\section{Recovering choice in a rank model}\label{sec:choice}
+
+We return to $\ZF$. Our aim is to force a rank satisfying
+$\ZFC+E(m,\kappa)$ from $E(m+1,\kappa)$. We will keep the original
+critical point. The construction uses a variant of Woodin's
+partial-function collapse and the direct and inverse limits discussed
+in \cite{woodin,abl,spoerl}. We give the local argument since we
+need to know exactly how many points of the critical sequence are
+used, and which part of the embedding can be lifted.
+
+Fix a witness $e$ to $E(m+1,\kappa)$ and write
+\[
+\begin{gathered}
+ \kappa_i=u_i,\qquad \Lambda=\kappa_{m+1},\qquad
+ \Theta=\kappa_{m+2}=e(\Lambda),\\
+ U=V_\Theta,\qquad j=e\upharpoonright V_\Lambda:V_\Lambda\to U .
+\end{gathered}
+\]
+In this and the following section call an uncountable cardinal $\delta$ strongly
+inaccessible if no $V_a$ with $a<\delta$ maps cofinally into
+$\delta$. This implies regularity and is the form needed without
+choice. Lemma~\ref{upper:layers} applies up to and including
+$\Theta$. In particular $\sup j''\Lambda<\Theta$ by regularity,
+and $j$ itself belongs to $U$, since the rank of each image is bounded
+by the image of an ordinal below $\Lambda$. We will first obtain
+a supply of stages at which dependent choice can be increased.
+We will then stop the iteration at a closure point and lift the
+map only where the two required ranks have stabilized.
+
+\subsection{Names, short sequences and collapse}
+
+We use set forcing, with stronger conditions smaller. Statements in
+generic extensions stand for assertions of the forcing relation.
+We use the forcing theorem in $\ZF$ for each fixed formula. In
+particular, below a condition forcing an existential statement,
+conditions forcing an instance with some name are dense. This
+follows from the negation and universal clauses of the forcing
+relation. We never select a single name for an arbitrary forced
+existential at the original condition. When codes vary in a set
+structure we apply forcing to the fixed formula $\satset$.
+Several elementary facts in the absence of choice will be useful.
+
+For a forcing $P$ let $\mathcal D_0(P)=\varnothing$, let
+$\mathcal D_{a+1}(P)=\Pow(\mathcal D_a(P)\times P)$, and take
+unions at limits. Every member of $V_a$ of an extension has a
+name in $\mathcal D_a(P)$. To see the successor step, given a name
+for a subset of the preceding rank, take all pairs of a lower name
+and a condition forcing that name to belong to the proposed set.
+The truth lemma and the preceding step identify its value. The
+same construction gives a uniform name for a uniquely specified
+value of bounded rank, using a successor name level above the rank bound if necessary
+and a default value off the condition
+where the specification is required. This uses no simultaneous
+choice of names for arbitrary existential assertions.
+
+If $P\in V_\delta$ for $\delta$ strongly inaccessible, the name
+levels for $a<\delta$ belong to $V_\delta$ by induction, using
+regularity to bound ranks at limits. Thus $V_\delta[G]=V[G]_\delta$.
+The cardinal $\delta$ remains strongly inaccessible. Otherwise a
+condition would force a cofinal map from some $V_a$ to $\delta$.
+For each pair of a condition below it and a name in
+$\mathcal D_a(P)$ read the decided ordinal value if there is one,
+and zero otherwise. Density of decisions would give a cofinal
+map from a set of rank below $\delta$ in the ground universe,
+a contradiction.
+
+If an elementary map takes each condition of a source generic into
+a target generic for the image forcing, send each name value to
+the value of the image name. This is well defined by transferring
+the forcing relation for equality. Truth and its negation transfer
+by the forcing theorem, giving an elementary lift. When the assertion
+to be transferred concerns all codes for a set structure, we apply
+this argument to the single formula for set satisfaction.
+
+Write $\DC_\eta$ for the assertion that every rule on a nonempty
+set giving a nonempty set of successors to every history of length
+less than $\eta$ has a legal sequence of length $\eta$. A first
+failure must occur at an infinite regular cardinal. Every legal history can be extended by one term, excluding all
+successor lengths, finite or infinite, as first failures. If a first failure
+were at a limit of smaller cofinality, split the length into
+successive intervals along a shorter cofinal sequence. Each history
+can be extended through the next interval by the corresponding
+shorter instance, and the shorter instance for the number of
+intervals chooses successive extensions. Their union gives the
+required sequence. This also rules out a noninitial limit ordinal
+as a first failure.
+
+Under $\DC_{<d}$, a $<d$-closed forcing adds no sequences of
+length less than $d$ of elements of a ground set and preserves
+$\DC_{<d}$. For the first assertion build a descending sequence
+deciding one entry at a time. At each limit take a lower bound
+before deciding the next entry, and take a final lower bound.
+For the second, start with names for the rule and its underlying
+set. At a step, strengthen to force an allowed successor represented
+by a name from the domain of the underlying set name. Such pairs
+of a condition and a name are dense as possibilities below a
+condition forcing the preceding history legal, by the truth lemma.
+Use the ground instance of dependent choice on these pairs, with
+arbitrary defaults on illegal histories. A final lower bound forces
+the resulting sequence to be legal. This argument also preserves
+regularity of $d$ when $d$ was regular.
+
+For an infinite regular cardinal $d$ and a strongly inaccessible
+$\nu>d$, let $R(d,\nu)$ consist of partial functions
+\[
+ t:d\times\nu\rightharpoonup V_\nu,\qquad
+       |\dom t|<d,\qquad t(u,v)\in V_{v+1}.
+\]
+Extension is strengthening. A well-orderable family of fewer than
+$d$ pairwise compatible conditions has a union which is a condition.
+The domains have a common ambient well-order, and the order type
+of each restricted well-order is below $d$. Regularity bounds these
+order types jointly. The square law for well-ordered infinite
+cardinals bounds the union, without choosing enumerations.
+In a generic extension every old $V_a$, $a<\nu$, injects into $d$.
+For each member of that rank it is dense to put it in a free position
+of column $a$. Use the least occurrence of each value.
+
+\subsection{Raising the length of dependent choice}
+
+\begin{lemma}\label{self:jump}
+In $U$, suppose $P$ forces that $\dot d$ is an infinite regular
+cardinal and that $\DC_{<\dot d}$ holds. There are arbitrarily
+large ground-model strongly inaccessible $\nu$ with
+$P,\dot d\in V_\nu$ such that $P$ forces $d<\nu$ and
+$P*R(d,\nu)$ forces regularity of $\nu$ and $\DC_{<\nu}$.
+The second forcing is computed in the first extension.
+\end{lemma}
+\begin{proof}
+By $V_{\kappa_0}\prec U$ it suffices to prove the assertion
+in $V_{\kappa_0}$. Fix the parameters and a proposed lower
+bound there. Write
+\[
+             \delta=\kappa_0,\qquad B=V_{\kappa_1},
+                    \qquad C=V_{\kappa_2}.
+\]
+We have $V_\delta\prec B\prec C$. The case $m=0$ is included,
+with $C=U$. We show in $B$ that $\nu=\delta$ works, then reflect
+existence to $V_\delta$.
+
+Let $H$ be $P$-generic. Both $P$ and its elements are fixed by
+$h=e\upharpoonright B$. This map lifts to $h_H:B[H]\to C[H]$,
+fixing $V_\delta[H]$ pointwise by low-rank names. In particular
+$d=\dot d^H<\delta$. In $C[H]$, split the columns at $\delta$.
+\[
+                   R(d,\kappa_1)=R(d,\delta)\times T .
+\]
+The first factor agrees with the one computed in $B[H]$.
+Every condition in it belongs to $V_\delta[H]$, since its column
+indices form a bounded subset of $\delta$ by regularity and the
+values have the indicated rank bounds. Thus the individual
+conditions are fixed, while the forcing as a whole maps to the
+product. For a product generic $g\times k$ we obtain
+\begin{equation}\label{short:lift}
+                  h^*:B[H][g]\longrightarrow C[H][g\times k].
+\end{equation}
+For every set $X$ on the left the restriction $h^*|_X$ is a set
+on the right. Initially $h\in C$ because
+$\sup h''\kappa_1<\kappa_2$. At either lift, pair the values of
+the names in the domain of a name for $X$ with the values of their
+image names and restrict the resulting relation to $X$. Equality
+of name values makes this a function. This explains why no extra
+rank above $C$ is needed.
+
+On the left $\delta$ is still regular. A cofinal sequence of
+length below $\delta$ would be sent to a sequence cofinal in
+$\kappa_1$ with the same length and the same entries. Closure gives
+$\DC_{<d}$. All ordinals below $\delta$ now inject into $d$ by
+the collapse. By the first-failure observation it remains to prove
+$\DC_d$.
+
+Fix on the left a rule on a set $X$. On the right $X$ can be
+well ordered. Indeed the domain of an $R(d,\delta)$-name for it
+belongs in $C[H]$ to some rank below $\kappa_1$. The larger collapse
+well orders that domain, so choose the earliest name for each
+value in $X$. Every sequence of length less than $d$ of elements
+of $X$ on the right is already on the left. To verify this, start
+in $C[H]$ with $\DC_{<d}$. Both factors are $<d$-closed, and
+after adjoining $g$ the old tail $T$ is still closed, since no new
+short sequences of its conditions were added. Adding $k$ therefore
+adds no such sequences of elements of $X$. Moreover
+\[
+                 B[H][g]=(C[H][g])_{\kappa_1}
+\]
+by the small-forcing calculation, and the sequences have rank
+below $\kappa_1$.
+
+On the right recursively take for $d$ steps the earliest value
+allowed by the \emph{original} rule. Every proper history belongs
+to the left structure, so the rule applies to it. Apply the set
+function $h^*|_X$ term by term to this sequence. Since $d<\delta$,
+the image of each proper history agrees with the corresponding
+prefix of the new sequence. Thus the new sequence obeys the image
+rule. Elementarity of \eqref{short:lift} gives a legal sequence on
+the left. Any condition purporting to force a failure there could
+be extended by the second generic in this argument, yielding the
+same contradiction. This proves the forcing assertion in $B$ and
+finishes the reflection.
+\end{proof}
+% --- iteration.tex ---
+\section{Unions in the tail and the final lift}\label{sec:lift}
+
+We describe the recursion in $U$ without parameters so that $j$
+will carry each sufficiently short initial segment to the
+corresponding longer one. At stage $\xi$ the ordinal $\gamma_\xi$
+is chosen in the ground model. The cardinal $d_\xi$ is computed
+in the $Q_\xi$ extension. The invariant is
+\begin{equation}\label{self:req}
+ Q_\xi\Vdash
+   d_\xi\ge\gamma_\xi,\quad d_\xi\text{ is an infinite regular
+   cardinal},\quad \DC_{<d_\xi}.
+\end{equation}
+Start with trivial $Q_0$ and $\gamma_0=d_0=\omega$.
+At a successor take the least $\nu>\gamma_\xi$ supplied by
+Lemma~\ref{self:jump} for $Q_\xi,\dot d_\xi$. Set
+\[
+ Q_{\xi+1}=Q_\xi*R(d_\xi,\nu),\qquad
+                         \gamma_{\xi+1}=d_{\xi+1}=\nu .
+\]
+In particular $Q_\xi\in V_{\gamma_{\xi+1}}$ and $d_\xi$ is forced
+below $\gamma_{\xi+1}$. At a limit $\rho$ put
+$\gamma_\rho=\sup_{\xi<\rho}\gamma_\xi$. If $\gamma_\rho$ is
+strongly inaccessible in the ground model, then $\gamma_\rho=\rho$
+by regularity and strict increase. Take a direct limit and put
+$d_\rho=\gamma_\rho$. Otherwise take an inverse limit and use
+$d_\rho=(\gamma_\rho^+)^{U[G_\rho]}$. We verify the limit clauses
+below.
+
+\subsection{Forcing conventions for the iteration}
+
+A condition lists its supported coordinates and names. Absent
+coordinates are empty functions, and the support must be bounded
+below each direct limit, including the length itself if it is a
+direct limit. At coordinate $\xi$ use all bounded names forced
+legal by the top condition. For instance the name level
+$\mathcal D_{\gamma_{\xi+1}+\omega+1}(Q_\xi)$ suffices for the
+graphs involved. A locally specified value can be made total by
+the default construction of the preceding section. For an ordinal
+$d_\rho$ specified uniquely in the extension, use pairs of canonical
+ordinal names with conditions forcing membership in it. The possible
+values form a bounded set since deciding conditions each give just
+one value. These choices make the recursion definable.
+
+Set $p\le t$ when at every coordinate $\xi$ the prefix
+$p\upharpoonright\xi$ forces $p(\xi)$ to extend $t(\xi)$.
+One may replace a prefix by a stronger one while keeping the rest
+of a condition. One may also put an empty prefix before any tail
+because the coordinate names were chosen globally legal.
+
+Suppose we have constructed $Q_\eta$ and verified \eqref{self:req}
+at all $\xi<\eta$. Fix $\alpha<\eta$. In a $Q_\alpha$ extension
+by $H$, take as tail conditions the ground tails on $[\alpha,\eta)$
+and put
+\[
+                  p\le_H t\quad\longleftrightarrow\quad
+              \exists s\in H\ (s\cup p\le s\cup t).
+\]
+Directedness of $H$ and replacement of a prefix prove transitivity.
+The splitting into a prefix and a constant name for a tail gives
+a dense embedding into the two-step forcing with this tail order,
+identifying mutually extending conditions only for forcing equivalence.
+We work with the preorder of concrete ground tails when deciding
+names and forming coordinate unions. Indeed one can strengthen
+to decide a tail since it belongs to a ground set. A ground
+comparison gives the forced comparison. Conversely, if a prefix
+forces the comparison of two fixed tails, a dense set of its
+strengthenings witnesses the comparison in the ground order. To
+check any intermediate coordinate below a proposed strengthening
+of the left condition, strengthen its prefix further to one of
+these witnesses. The resulting condition forces the required
+coordinate comparison. Density gives the comparison already at
+the original coordinate prefix. This also verifies the factorization
+at inverse limits.
+
+\begin{lemma}[Unions of directed families]\label{lift:union}
+Suppose $r\in Q_\alpha$ forces that $\dot D$ is a downward directed
+family of tails. Assume the union of the supports of all tails
+possibly in $\dot D$ below $r$ is legal. Assume also that for
+$\alpha\le\xi<\eta$, in every $Q_\xi$ extension containing $r$
+the set of values
+$\{p(\xi)^{G_\xi}:p\in D\}$ has cardinality below $d_\xi$.
+Then some ground tail $q$ is forced by $r$ to be a lower bound
+of $D$.
+\end{lemma}
+\begin{proof}
+Use the stated support. At $\xi$ take a bounded name for the union
+of the indicated values, with empty default if the data do not
+apply or the union is illegal. We prove simultaneously for all
+$s\le r$ in $Q_\alpha$ and all ground tails $p$ with
+$s\Vdash p\in\dot D$ that
+\begin{equation}\label{ground:comparison}
+ (s\cup q)\upharpoonright\xi\le(s\cup p)\upharpoonright\xi
+                      \qquad(\alpha\le\xi\le\eta).
+\end{equation}
+The initial comparison is equality. At a limit the already proved
+coordinate comparisons suffice, since the support is legal.
+
+For the successor step let $G_\xi$ contain
+$(r\cup q)\upharpoonright\xi$, and let $H$ be its prefix generic
+at $\alpha$. If $s\in H$ strengthens $r$, the same tail prefix of
+$q$ with $s$ substituted is in $G_\xi$. A common strengthening
+of the two original conditions extends that splice.
+For $t,p\in D$ with $t\le_H p$, strengthen the witnessing prefix
+inside $H$ to force $t\in\dot D$ and to extend $r$. By the
+induction hypothesis the corresponding prefix with tail $t$ is
+in $G_\xi$. The ground comparison witnessing $t\le_H p$ thus
+implies $t(\xi)^{G_\xi}$ extends $p(\xi)^{G_\xi}$.
+Directedness now gives pairwise compatibility of the coordinate
+values. Their size bound makes their union legal in the collapse.
+This proves the next coordinate of \eqref{ground:comparison}
+for every $s,p$ as stated. At $\eta$ each $p\in D$ has some
+$s\in H$ forcing its membership, so the ground comparisons witness
+$q\le_H p$. The argument never infers membership of a condition in
+a filter just from membership of its shorter projections.
+\end{proof}
+
+\subsection{Closure and the two kinds of limit}
+
+The tail after $\alpha$ is $<d_\alpha$-closed. To see this, take
+a descending sequence there, and choose $r\in H$ deciding its
+length $\mu$ and forcing $\mu<d_\alpha$ and descent. Its range is
+directed. At $\alpha$ the required size bound is immediate. For
+$\xi>\alpha$ it follows from $\mu<\gamma_{\alpha+1}\le d_\xi$.
+For a direct limit $\alpha<\rho\le\eta$, each possible sequence
+entry has bounded support below $\rho$. To bound them simultaneously
+use a ground function on $\mu\times Q_\alpha$. If a condition
+below $r$ decides the indicated entry, return the supremum of the
+successors of its support positions below $\rho$, otherwise return
+zero. Every possible entry is covered by a decision. Since
+$\mu<\rho$ and $Q_\alpha\in V_{\gamma_{\alpha+1}}\subseteq V_\rho$,
+strong inaccessibility in the ground universe bounds the range
+strictly below $\rho$. This uses no choice of deciding conditions.
+Lemma~\ref{lift:union} now proves closure. The tail therefore
+preserves $d_\alpha$ as regular, preserves $\DC_{<d_\alpha}$ and
+adds no shorter sequences of old elements.
+
+At a limit $\eta$ the regular cardinals and dependent choice obtained
+at successor stages persist by this closure. Thus $\gamma_\eta$ is
+still a cardinal and $\DC_{<\gamma_\eta}$ holds. If the limit is
+direct, for each $\mu<\eta$ choose a successor $\alpha<\eta$ with
+$\gamma_\alpha>\mu$. The small forcing $Q_\alpha$ preserves
+regularity of $\eta$, and its tail adds no ordinal sequence of
+length $\mu$. Hence $\eta$ remains regular.
+
+For an inverse limit the ground $\gamma_\eta$ is singular. Indeed
+a regular limit of the strongly inaccessible successor-stage heights
+would itself be strongly inaccessible in our sense. A cofinal image
+of a fixed lower $V_a$ would have order type that regular cardinal.
+Enumerating the image in order would give a surjection from $V_a$
+onto each sufficiently large intervening inaccessible cardinal,
+which is impossible. A short ground cofinal sequence still witnesses
+singularity in the extension. By the regularity of the first length
+at which dependent choice can fail, we get
+$\DC_{<\gamma_\eta^+}$. This successor cardinal is regular there.
+Otherwise a cofinal sequence of length at most $\gamma_\eta$
+would allow us, by the dependent choice just established, to choose
+surjections from $\gamma_\eta$ onto its nonzero terms. Combining
+them and using the square law would give a surjection onto
+$\gamma_\eta^+$. This proves \eqref{self:req} in the remaining
+case and justifies the recursion.
+
+\subsection{Stopping the iteration}
+
+Every club in $\Theta$ contains a strongly inaccessible cardinal.
+First consider a club $C$ in $\kappa_0$. The set $e(C)$ contains
+$e''C=C$ and is closed in $\kappa_1$, hence contains $\kappa_0$.
+This is a strongly inaccessible point in the target. Reflect the
+existence assertion to obtain such a point in $C$. Testing this
+property of a cardinal needs only finitely many additional ranks,
+including all subsets used as clubs and the maps testing strong
+inaccessibility. Transfer it successively to $\Theta$.
+
+In the ground universe take a strongly inaccessible $\delta<\Theta$
+such that
+\begin{equation}\label{closure:point}
+ \sup j''\Lambda<\delta,\qquad
+   \xi<\delta\ \Longrightarrow\
+                 \gamma_\xi<\delta\ \land\ Q_\xi\in V_\delta .
+\end{equation}
+Indeed the recursion inside the set $U$ defines in the ground
+universe the function
+$\xi\mapsto\max\{\gamma_\xi,\operatorname{rank}(Q_\xi)\}$
+on $\Theta$. Its closure points form a club. For unboundedness
+iterate strict bounds on initial-segment values countably many
+times and take a supremum, using regularity. Closedness follows
+by taking unions of initial segments. Intersect with the final
+segment given by the first inequality. For each $\kappa_i\le\Lambda$
+the same closure under the recursion follows from
+$V_{\kappa_i}\prec U$. Consequently for each of these heights
+$\zeta$, and for $\zeta=\delta$, we have $\gamma_\zeta=\zeta$
+and a direct limit
+\[
+                   Q_\zeta=\bigcup_{\xi<\zeta}Q_\xi
+                                    \subseteq V_\zeta .
+\]
+
+Let $G$ be $Q_\delta$-generic and $G_\xi$ its initial segments.
+Work for now over $U$. Each such $\zeta$ is regular in the full
+extension by the direct-limit argument and subsequent closure.
+
+\begin{lemma}[Stabilization]\label{stabilize}
+For every $a<\zeta$ there is a successor $\xi<\zeta$ such that
+\[
+             U[G]_a=U[G_\xi]_a,\qquad
+             U[G_\xi]\models |V_a|<d_\xi .
+\]
+\end{lemma}
+\begin{proof}
+Induct on $a$. The empty rank is immediate. Once a rank has
+stabilized with the size bound, all its subsets in the final
+extension were already present at that stage. Code a subset by its
+characteristic function on a well-ordered set of size below $d_\xi$
+and use tail closure. Thus the successor rank has stabilized too.
+Choose a later collapse whose column range includes this rank.
+It injects the rank into the cardinal used for the collapse, which
+is strictly smaller than the new successor-stage cardinal.
+
+At a limit $a$ take a common bound below $\zeta$ on the first
+witnessing stages for $b<a$. For precision, the ground model $U$
+can collect for the stages under consideration the sets of bounded
+names for the ranks, the names of $d_\xi$ and bounded names for
+possible injections. The latter are relations on a rank and an
+ordinal and need only finitely many extra ranks above the two.
+Evaluating these sets with the prefix generics defines the required
+tests in $U[G]$, so the function of least witnessing stages exists
+there. Regularity of $\zeta$ bounds it. At a stage beyond the bound
+the union of the lower ranks has stabilized. Collapse it at a later
+stage as in the successor step.
+\end{proof}
+
+In particular $U[G]_\delta\models\ZFC$. Each lower rank is well
+orderable and has size below the regular cardinal $\delta$.
+Separation is obtained by taking subsets and replacement by bounding
+the ranks of the image of a set of size below $\delta$. This argument
+using set satisfaction covers all scheme codes.
+
+\subsection{A condition capturing the image of the generic}
+
+For each $\theta<\Lambda$ we have $j(Q_\theta)=Q_{j(\theta)}$,
+compatibly with restriction of conditions. This follows from the
+parameter-free recursion and $V_\Lambda\prec U$. Thus
+$j''Q_\Lambda\subseteq Q_\delta$ and $j|_{Q_\Lambda}$ is a set in
+$U$. We do not use $j(Q_\Lambda)$, since the entire forcing need
+not belong to the domain rank.
+
+The conditions in $Q_{\kappa_0}$ are individually fixed. Therefore
+$j''G_{\kappa_0}\subseteq G_{\kappa_1}$ is forced by the top
+condition. At step $0\le i\le m$ put $\beta=\kappa_{i+1}$.
+Suppose $r\in Q_\beta$ forces $j''G_{\kappa_i}\subseteq G_\beta$.
+Let $\eta=\kappa_{i+2}$ if $i<m$, and $\eta=\delta$ if $i=m$.
+For $p\in G_\beta$ the prefix of $j(p)$ at $\beta$ is
+\[
+          j(p)\upharpoonright\beta
+                    =j(p\upharpoonright\kappa_i)\in G_\beta .
+\]
+These image conditions belong to $Q_\eta$ by the direct-limit
+description and \eqref{closure:point}. Let $D$ consist of their
+tails from $\beta$ onwards. They are directed for $\le_{G_\beta}$.
+For two source conditions take a common strengthening in the source
+filter. The prefix of its image belongs to $G_\beta$ and witnesses
+the two tail comparisons.
+
+We apply Lemma~\ref{lift:union} at $\alpha=\beta$. Its two bounds
+come from different arguments.
+\begin{enumerate}
+\item At any direct limit $\beta<\rho\le\eta$ each image support is
+bounded below $\rho$. The bounds for all $p\in Q_\beta$ are jointly
+bounded there, since $Q_\beta\subseteq V_\beta$ and $\rho$ is
+strongly inaccessible in the ground model. Use the ground map
+assigning the individual support bound to $p$.
+\item At a coordinate $\beta\le\xi<j(\theta)$ for some $\theta<\beta$,
+the name $j(p)(\xi)$ is determined by $p\upharpoonright\theta$.
+The set $Q_\theta\in V_\beta$ has size below $\beta$ in $U[G_\beta]$.
+Indeed choose $\nu+1<\beta$ with
+$\operatorname{rank}(Q_\theta)<\gamma_{\nu+1}$. The collapse at
+$\nu$ injects this old set into $d_\nu<\gamma_{\nu+1}<\beta$.
+The injection persists. Thus there are fewer than $d_\xi$ possible
+values of the coordinate in any further prefix extension, since
+$d_\xi\ge\beta$. If $\xi\ge\sup j''\beta$, every such coordinate
+is empty by bounded support of each $p$ at the direct limit
+$\beta$.
+\end{enumerate}
+No size bound on the whole family $D$ is needed. The lemma gives
+a tail $q$ so that $r\cup q$ forces
+$j''G_\beta\subseteq G_\eta$, using the prefix inclusion and the
+factorization. In the ground model make these $m+1$ finite
+extensions. We obtain a condition forcing
+\begin{equation}\label{master}
+                         j''G_\Lambda\subseteq G_\delta .
+\end{equation}
+
+\subsection{Lifting only at a stable stage}
+
+\begin{theorem}\label{lift:theorem}
+The following statement of pure set forcing is provable in $\ZF$.
+\begin{equation}\label{lift:forcing}
+\begin{split}
+ \forall m\in\omega\ \forall\kappa\ \bigl(E(m+1,\kappa)
+ \ \longrightarrow\ \exists P\,\exists p\in P\,\exists\delta\quad\\
+       p\Vdash_P V_{\check\delta}\models
+                    \ZFC+E(\check m,\check\kappa)\bigr).
+\end{split}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Below the condition of \eqref{master} put
+$\rho=\kappa_m+\omega<\Lambda$, so $j(\rho)=\Lambda+\omega<\delta$.
+Apply Lemma~\ref{stabilize} with $\zeta=\Lambda$, $a=\rho+1$,
+and choose a successor witness $\xi<\Lambda$.
+Since $Q_\xi\in V_\Lambda$ we have
+$V_\Lambda[G_\xi]=U[G_\xi]_\Lambda$. This source sees
+$|V_{\rho+1}|<d_\xi$, because $d_\xi=\gamma_\xi<\Lambda$ and the
+injection graph still has rank below $\Lambda$. By \eqref{master}
+the images of conditions in $G_\xi$ belong to $G_{j(\xi)}$.
+The name construction therefore lifts $j$ to
+\[
+                     V_\Lambda[G_\xi]\longrightarrow U[G_{j(\xi)}].
+\]
+Transfer the size assertion. The target sees
+$|V_{j(\rho)+1}|<d_{j(\xi)}$. On each side the remaining tail
+adds no subsets of any of the relevant lower ranks, since such
+subsets are coded by sequences shorter than the corresponding
+cardinal. Induction on rank, taking unions at limits, identifies
+both ranks with the full-extension ranks.
+
+Restrict the lifted map to height $\rho$. By transfer of the set
+satisfaction formula, all codes being fixed and assignments mapped
+pointwise, it is elementary into the rank of height $j(\rho)$.
+Its graph is a set by pairing name values with image name values
+as in \eqref{short:lift}. The required ground restriction is in
+$U$. Its action on ordinals is unchanged, so the critical point
+is $\kappa_0$ and the orbit through $\kappa_m$ is retained.
+The graph and this finite orbit have rank below $\delta$.
+
+Finally a generic over the whole ground universe is generic over
+$U$, and $Q_\delta\in U$ preserves correctness of ranks below
+$\Theta$ by the small-forcing calculation. The rank of height
+$\delta$ in the full extension therefore satisfies the assertion
+just proved over $U$, including $\ZFC$. This proves
+\eqref{lift:forcing}.
+\end{proof}
+
+\begin{cor}\label{lift:proof}
+$\PA$ proves, universally over arithmetic sentence codes $a$,
+$\prov_{\TE^+}(\widehat a)\leftrightarrow\prov_{\TE}(\widehat a)$.
+\end{cor}
+\begin{proof}
+For a proof on the left take the largest order $m$ used, or zero
+if none was used. In $\ZF+E(\overline{m+1})$ use
+Theorem~\ref{lift:theorem} and a proof that the supplied numeral
+code passes the syntactic checks. In the forced rank model truncate
+the sequence to obtain each required lower order. Verification of
+proof lines by set satisfaction shows that a condition forces
+$\Sat(\mathcal N,\num a)$. The arithmetic structure and its
+finite assignments do not change under set forcing. The ground
+satisfaction table satisfies the same recursion, hence by uniqueness
+the ground model already has this truth. Eliminate the satisfaction
+predicate for the given code as in Theorem~\ref{thm:transfer}.
+The other implication is inclusion.
+\end{proof}
+
+The extra order in Theorem~\ref{lift:theorem} has a logical purpose.
+If $\ZF+E(m)$ is consistent, it cannot prove the corresponding
+rank-model assertion using $E(m)$ alone at that order. Verification
+in the forced rank and invariance of arithmetic would give a proof
+of its own consistency.
+% --- hierarchy.tex ---
+\section{External orders, internal orders and one critical point}
+\label{sec:orders}
+
+The scheme $\THuge$ gives a proof access to the finitely many
+orders whose axioms occur in it. Consider the two single-sentence
+extensions
+\[
+\begin{aligned}
+ U_1&=\ZFC+\forall n\in\omega\,(n\ge1\to H(n)),\\
+ U_2&=\ZFC+\exists\kappa\,\forall n\in\omega\,(n\ge1\to H(n,\kappa)).
+\end{aligned}
+\]
+The second requires the same critical point, but the measures can
+depend on $n$. By \eqref{huge:bounds} one may equivalently use
+$E(m)$ and $E(m,\kappa)$ in the respective internal assertions,
+starting at $m=0$.
+
+\begin{prop}\label{comparison:three}
+For $(T,T')=(\THuge,U_1)$ and for $(T,T')=(U_1,U_2)$,
+\begin{equation}\label{comparison:truth}
+ T'\vdash\forall a\in\omega\
+ \bigl(\operatorname{ArSent}(a)\land\prov_T(\widehat a)
+                      \ \longrightarrow\ \Sat(\mathcal N,a)\bigr).
+\end{equation}
+If $T'$ is consistent, $\PA$ proves neither the implication from
+$\Con(T)$ to $\Con(T')$ nor the implication from uniform arithmetic
+$\Sigma^0_1$ reflection for $T$ to that for $T'$. Both reverse
+implications are provable in $\PA$.
+\end{prop}
+\begin{proof}
+In $U_1$ take any proof in $\THuge$, let $b$ be the largest order
+used and use $b=1$ if there is none. By $E(b)$ the strongly
+inaccessible rank $V_{e(u_b)}$ satisfies $\ZFC+H(b)$. For each
+smaller positive order the same embedding gives the corresponding
+measure there by the first half of Proposition~\ref{prop:huge}.
+This rank verifies the proof. Its arithmetic satisfaction agrees
+with that of the universe, proving the first instance.
+
+In $U_2$ fix the common $\kappa$. For arbitrary $b$ take
+$E(b+1,\kappa)$. The restriction from $V_{u_b+\omega}$ to
+$V_{u_{b+1}+\omega}$ has its graph in $V_{u_{b+2}}$ and witnesses
+$E(b)$ there. Since $V_\kappa\prec V_{u_{b+2}}$, reflect the
+existence assertion using only $b$ as parameter. This proves
+$V_\kappa\models E(b)$. Now the rank $V_\kappa$ is the same for
+all $b$ and has the ambient $\omega$. Thus it satisfies $U_1$.
+Verification of proofs in this rank gives the second instance.
+
+Replacing weaker axiom lines by the appropriate consequences of
+stronger axioms gives the two downward implications in arithmetic.
+By \eqref{comparison:truth} the theory $T'$ proves $\Con(T)$
+and uniform arithmetic $\Sigma^0_1$ reflection for $T$, since
+set satisfaction and partial truth agree on that class. Either
+proposed upward implication in $\PA$, interpreted in $T'$, would
+make $T'$ prove its own consistency. Apply the second incompleteness
+theorem.
+\end{proof}
+
+One can locate the extra induction needed on the Wholeness side
+quite precisely. In $W^-$, the assertion that a $j$-orbit of length
+$n+1$ starts at the critical point $\kappa$ is $\Sigma_1(j)$.
+Existentially quantify the sequence and auxiliary sets and check its
+entries by bounded ordered-pair formulas. The initial case and
+extension by one term are provable. If we allow induction for this
+one formula, there is an orbit through $m+2$ for every $m$. Once
+the sequence is a set, use the restriction of $j$ to a set containing
+its entries as a set parameter. Pure induction verifies increase and
+the limit property. The restrictions from Lemma~\ref{upper:translate}
+then give $\forall m\in\omega\,E(m)$. Separation for $\Sigma_1(j)$
+also suffices, by first separating the successful lengths on
+$\omega$ and then using pure induction. This explains why the
+numeral-by-numeral proof transformation in that lemma must be
+distinguished from induction on the orbit assertion itself.
+% --- reflection.tex ---
+\section{Arithmetic reflection and bounds on witnesses}\label{sec:strength}
+
+Let $\Gamma$ be the translations of the arithmetic $\Pi^0_1$
+sentences true in the background arithmetic. On a proof line invoking
+such a premise we include its original sentence code and check its
+truth by the universal block and bounded evaluation. This defines an
+arithmetic proof relation. We make no assumption that $\Gamma$ is
+recursively enumerable.
+
+\begin{theorem}\label{comparison:all}
+Let $S,T$ be any two theories on the following list.
+\[
+ W^-,\qquad W^{\cof},\qquad \TE,\qquad
+ W^+,\qquad W^{+,\cof},\qquad \TE^+,\qquad \THuge .
+\]
+Without any consistency assumption, $\PA$ proves
+\begin{align}
+ &\forall a\in\operatorname{ArSent}\quad
+      \bigl(\prov_S(\widehat a)\longleftrightarrow
+                      \prov_T(\widehat a)\bigr),\label{comparison:pr}\\
+ &\Con(S)\longleftrightarrow\Con(T),\label{comparison:con}\\
+ &\LT\longleftrightarrow\RFN^{\rm arith}_{\Sigma^0_1}(S)
+ \longleftrightarrow\RFN^{\rm arith}_{\Pi^0_2}(S)
+ \longleftrightarrow\Con(S+\Gamma).\label{comparison:rfn}
+\end{align}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:transfer}, Corollary~\ref{lift:proof} and
+Proposition~\ref{prop:huge} connect the entire list, proving
+\eqref{comparison:pr}. Apply this to $0=1$, whose translation
+is provably equivalent to the chosen contradiction in each theory,
+to obtain \eqref{comparison:con}. In particular this gives the
+equiconsistency asked for in \cite[Question 7.3]{jeon}.
+Since \eqref{comparison:pr} applies to every closed numeral
+instance, Proposition~\ref{prop:upper} and Corollary~\ref{prop:lower}
+give the first equivalence in \eqref{comparison:rfn}.
+
+Given a proof of a universal-existential sentence in translation,
+take any list of numbers for its universal block. Generate proofs
+that their numerals belong to $\omega$, instantiate the universal
+quantifiers and apply existential reflection. Induction on the
+block length verifies the transformation. Conversely the universal
+block may be empty.
+
+If existential reflection fails, negate the false proved instance
+and put its negation into universal form. This is a true premise of
+$\Gamma$, giving a contradiction. Conversely suppose a contradiction
+proof uses the true premises
+$\forall\vec z_i\,\eta_i(\vec z_i)$ for $i<r$, with bounded
+matrices. Discharge the finite list by the deduction theorem.
+At generalization steps the discharged assumptions are closed.
+Rename bound variables apart and introduce zero for the variables
+unused by a given disjunct. This produces an $S$ proof of the
+translation of
+\[
+        \exists\vec z_0\cdots\exists\vec z_{r-1}\
+                          \bigvee_{i<r}\neg\eta_i(\vec z_i).
+\]
+For $r=0$ the empty disjunction is a fixed false bounded sentence.
+The partial truth equations exclude every disjunct, contradicting
+existential reflection. These last two transformations also apply
+when the recursive base theory is enlarged by a fixed axiom.
+\end{proof}
+
+\subsection{Discharging the negation of unboundedness}
+
+For every $S$ on the list we have
+\begin{equation}\label{neg}
+ \PA\vdash\forall b\in\operatorname{Sent}_{\Pi^0_2}\quad
+ \bigl(\prov_{S+\neg\LT}(\widehat b)
+                 \longleftrightarrow\prov_S(\widehat b)\bigr).
+\end{equation}
+Here and below an arithmetic premise adjoined to set theory stands
+for its translation. Write $\Box b$ for the arithmetic formula
+$\prov_S(\widehat b)$, using the numeral for the indicated code.
+We explain the syntactic transformation, since an appeal just to
+the truth of reflection would not remove the premise from a proof.
+
+From the left side obtain an $S$ proof of the translation of
+$\LT\lor b$. Translate the fixed arithmetic proof of
+\eqref{comparison:rfn} into $S$ and instantiate at the numeral for
+$b$. Generate, along the matrix and then the two quantifier blocks,
+the proof eliminating partial truth for this instance. It follows
+that $S$ proves the translation of
+$\LT\to(\Box b\to b)$. The two proofs combine to give a proof of
+$\Box b\to b$.
+
+Apply the following uniform version of the argument of \cite{loeb}.
+Let $\operatorname{Sub}(u,v,w)$ express that substituting the
+numeral for $v$ in the distinguished free place of formula $u$
+yields code $w$. Use the formula
+\[
+ H(u)=\bigl(\exists w\,(\operatorname{Sub}(u,u,w)
+                 \land\prov_S(\widehat w))\bigr)\to b .
+\]
+In this display $\widehat w$ inside a provability predicate denotes
+the code function for translation. Put $d=H(\cp H)$, where the
+argument is the numeral for the code. The computed substitution
+and uniqueness of its output give a proof of
+$d\leftrightarrow(\Box d\to b)$.
+
+We detail the uniform verification needed to iterate the box.
+For an arithmetic sentence code $t$ write $\Box t$ in the form
+$\exists p\,C_S(p,t)$. Include in $p$ the computation of the
+translation and the full accepting computation of the proof checker.
+The predicate $C_S$ can thus be a fixed bounded formula, since
+checking the steps of a supplied computation only requires bounded
+loops over its entries. Totality and uniqueness of the syntactic
+computations prove equivalence with the original presentation in
+$\PA$.
+
+For this checker $\PA$ proves the universal closure of
+\[
+ C_S(p,t)\ \longrightarrow\
+ \prov_S\bigl(\cp{\iota(C_S(\num p,\num t))}\bigr).
+\]
+To construct the proof, simultaneously generate derivations of
+true numeral instances and of negations of false ones for the
+subformulas of the fixed checker. For atomic formulas compute the
+terms using the recursion equations and verify the final comparison.
+Boolean steps combine the corresponding proofs by propositional
+logic. For a true bounded existential or a false bounded universal
+use one witness. For a true bounded universal with bound $b$,
+collect the proofs for $i<b$ by induction on the list length.
+Generate by successor induction a proof that every $x<\num b$ is
+one of the numerals $\num i$ for $i<b$, taking the empty disjunction
+to be false. Equality substitution and a case distinction give the
+bounded universal. The false existential is dual. These operations
+first produce arithmetic proofs, which are translated into $S$.
+All the inductions verifying the generators allow $p,t$ to vary.
+
+Append existential introduction on the certificate in the generated
+proof and quantify over $p$ in the verifying argument. This gives
+$\Box t\to\Box\Box t$ internally, with the second box applied to
+the code of the first assertion. Translate the verifying proof into
+$S$ and specialize at $d$.
+Concatenation and modus ponens give the distribution of the box
+over implication. Box the forward fixed-point implication. Using
+distribution twice and $\Box d\to\Box\Box d$ gives
+$\Box d\to\Box b$. With the proved implication $\Box b\to b$
+we get $\Box d\to b$, and the reverse fixed-point implication
+gives $d$. Verify this last proof to get $\Box d$, hence $b$.
+Each step is a construction on proofs in the arithmetic
+interpretation of $S$, verified in $\PA$ by induction on the
+corresponding finite codes. The converse in \eqref{neg} is inclusion.
+
+It follows that \eqref{comparison:rfn} holds also with
+$S+\neg\LT$ in place of $S$, including
+$\LT\to\Con(S+\neg\LT+\Gamma)$. Only the recursive theory $S$
+was used in the box argument.
+
+\subsection{Keeping all the inputs at once}
+
+\begin{theorem}\label{growth:main}
+Work in $\PA+\LT$. Let $S$ be any of the seven theories, and
+let $S'$ be obtained by adjoining either, both or neither of
+$\neg\LT$ and $\Gamma$. For every bounded matrix code $\theta$,
+parameter list $\vec a$ and proof code $d$, we have
+\begin{equation}\label{growth:bound}
+\begin{aligned}
+ &\Prf_{S'}\bigl(d,\cp{\iota(\forall x\,\exists\vec y\,
+                           \theta(\num{\vec a},x,\vec y))}\bigr)\\
+ &\quad\Longrightarrow\quad
+ \exists k_0\ge1\ \forall k\ge k_0\ \forall x\le k\
+       \exists\vec y<q(k)-1\quad\Tr_{\rm bd}(\theta,\vec a,x,\vec y).
+\end{aligned}
+\end{equation}
+The bound is componentwise. Variables may be unused, with evaluation
+restricted to the sublist indicated by the free-variable list.
+The threshold may depend on all the given data.
+\end{theorem}
+\begin{proof}
+Use the notation for the finite list of true premises in the proof
+of Theorem~\ref{comparison:all}. First discharge them. In
+$S+\neg\LT$ we obtain a proof of the translation of
+\[
+ \forall x\,\exists\vec y\,\exists\vec z_0\cdots\exists\vec z_{r-1}\
+ \left(\theta(\num{\vec a},x,\vec y)
+                    \lor\bigvee_{i<r}\neg\eta_i(\vec z_i)\right).
+\]
+Indeed in the original disjunct fill the counterexample variables
+by zeros. In a premise-failure disjunct use its counterexample
+tuple and fill the original witness variables and the other tuples
+by zeros. The premises are closed, so $x$ can be generalized.
+This is still a universal-existential sentence. Apply \eqref{neg}
+and \eqref{comparison:pr} to get a $\TE$ proof. Corollary~\ref{prop:lower}
+bounds every component of the combined existential block for all
+$x\le k$. Truth of the premises eliminates all the extra disjuncts
+by bounded evaluation, leaving the required witnesses.
+
+All the lists here may have internal lengths. Applying the proof
+constructions by induction along any finite batch permits the use
+of one common trial as in Corollary~\ref{prop:lower}. For existence
+at an arbitrary input use $k=\max(k_0,x)$. For the eventual bound
+on the original input take $x=k$.
+\end{proof}
+
+\begin{cor}\label{growth:program}
+In $\PA+\LT$, if $S'$ proves a deterministic program $g$ total,
+then the program is total and for every sufficiently large $k$
+there is a complete successful computation on that input with code
+$c$ such that
+\begin{equation}\label{strict}
+                         g(k)<c<q(k)-1<q(k).
+\end{equation}
+The assertion is uniform in the program, numerical parameters and
+proof code.
+\end{cor}
+\begin{proof}
+For definiteness use register programs with increment, conditional
+zero test with decrement and jump, and halt. The program header
+specifies the register count. The first register serves as input
+and output and all others start at zero. Include in $c$ the step
+count and the entire list of configurations, each containing the
+instruction address and all register values. The predicate
+$\operatorname{Run}(e,k,c,z)$ checks the program and address
+formats, the initial configuration, the length, each prescribed
+nonhalting step including all unchanged registers, and a final
+halt with output $z$.
+
+This is a bounded predicate. For example the successive tails of
+a list of code $a$ decrease strictly to zero. Their codes can be
+stored as digits in base $a+2$ in a number below $(a+2)^{a+1}$.
+Bounded division with remainder verifies the digits and each
+head-tail equation. Repeat this at the fixed nesting depth of the
+configuration format. Since components are strictly smaller than
+the containing nonempty list code, $z<c$. Two successful records
+agree step by step by induction up to the shorter length. No earlier
+configuration is a halt, so their lengths and outputs agree.
+
+Apply Theorem~\ref{growth:main} to the translation of
+$\forall k\,\exists c,z\,\operatorname{Run}(\num e,k,c,z)$
+with any parameters included in the program or supplied as numerals.
+The existence argument gives totality, and at $x=k$ the witness
+$c$ itself satisfies the strict upper bound. Auxiliary calculations
+for the steps of other deterministic machines may be included in
+the configuration records.
+\end{proof}
+
+\subsection{Consequences and limits of the comparison}
+
+In the standard natural numbers the conclusion on domination assumes
+$\NN\models\LT$, equivalently the corresponding reflection principle.
+Constant programs rule out a common threshold independent of the
+program and proof. Moreover $U_1$ proves $\LT$ by \eqref{huge:bounds}
+and \eqref{upper:uniform}. It therefore proves total the program
+searching successive tables for the first qualifying level. This
+program computes $q$ itself, so even an eventual strict bound by
+$q(k)$ fails for that theory.
+
+Put $A=\PA+\LT$ and $U=\ZF+\forall m\in\omega\,E(m)$.
+For a listed $S$, $A$ proves $\Con(S)$ by \eqref{comparison:rfn}.
+This sentence can be written as a $\Pi^0_1$ assertion excluding
+a successful contradiction-proof check, including its computation
+record. Hence in $A$ it is one of the true premises available in
+$S+\Gamma$. By consistency of the latter we have
+$\Con(S+\Con(S))$, and by the $\omega$ interpretation we obtain
+$\Con(\PA+\Con(S))$. Thus if $\PA+\Con(S)$ is consistent it cannot
+prove $\LT$, by the second incompleteness theorem. Consistency of
+$A$ suffices for this hypothesis. Likewise a consistent $S$ cannot
+prove $\LT$, since that would make it prove $\Con(S)$.
+
+For $V=U$ or $U_1$, a fixed proof of $\LT$ in $V$ and the arithmetic
+interpretation give $\PA\vdash\Con(V)\to\Con(A)$. If $A$ is
+consistent it therefore proves neither $\Con(V)$ nor uniform
+arithmetic $\Sigma^0_1$ reflection for $V$. In the other direction
+the latter reflection implies $\LT$ in $\PA$, by instantiating
+the internal universal axiom to recover the corresponding scheme
+and using \eqref{comparison:rfn}. Consequently, in the ordering
+by provable implication over $\PA$, with the weaker sentence
+written first, consistency of $A$ gives
+\[
+                \Con(S)<\LT<\RFN^{\rm arith}_{\Sigma^0_1}(V).
+\]
+Consistency is used here only to exclude the converse implications.
+% --- references.tex ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{abl} J. P. Aguilera, J. Bagaria and P. Lücke.
+\href{https://arxiv.org/abs/2411.11568}{Large cardinals, structural reflection, and the HOD Conjecture}.
+Preprint, arXiv:2411.11568v4 (2025), \S 6, Theorem 6.6.
+\bibitem{aspero-friedman} D. Asperó and S.-D. Friedman.
+\href{https://doi.org/10.1016/j.apal.2008.07.006}{Large cardinals and locally defined well-orders of the universe}.
+Annals of Pure and Applied Logic \textbf{157} (2009), 1--15.
+\bibitem{corazza} P. Corazza.
+\href{https://doi.org/10.1016/S0168-0072(99)00052-4}{The wholeness axiom and Laver sequences}.
+Annals of Pure and Applied Logic \textbf{105} (2000), 157--260.
+\bibitem{dougherty1} R. Dougherty.
+\href{https://arxiv.org/abs/math/9205202}{Critical points in an algebra of elementary embeddings}.
+Preprint, 1992, \S 2, Lemmas 3--5.
+\bibitem{dougherty2} R. Dougherty.
+\href{https://arxiv.org/abs/math/9503204}{Critical points in an algebra of elementary embeddings, II}.
+Preprint, 1995, \S\S 4, 6, 7, Corollary 4.2 and Theorem 7.2.
+\bibitem{dj} R. Dougherty and T. Jech.
+\href{https://doi.org/10.1006/aima.1997.1655}{Finite left-distributive algebras and embedding algebras}.
+Advances in Mathematics \textbf{130} (1997), 201--241. See also
+\href{https://arxiv.org/abs/math/9209202}{the preprint}, \S\S 3, 9.
+\bibitem{drapal} A. Drápal.
+\href{https://doi.org/10.1016/S0022-4049(96)00071-0}{Finite left distributive algebras with one generator}.
+Journal of Pure and Applied Algebra \textbf{121} (1997), 233--251.
+\bibitem{gentzen} G. Gentzen.
+Untersuchungen über das logische Schließen, I, II.
+Mathematische Zeitschrift \textbf{39} (1935), 176--210, 405--431.
+\bibitem{hamkins} J. D. Hamkins.
+\href{https://doi.org/10.1007/s001530050169}{The wholeness axioms and $V=\mathrm{HOD}$}.
+Archive for Mathematical Logic \textbf{40} (2001), 1--8.
+\bibitem{atlas} hzyhhzy.
+\href{https://github.com/hzyhhzy/laver-table-results/blob/1b316bdb78084d207b8644cc2f6c3eb7457d8862/finite-order/proof.md}{Classical Laver tables and arithmetic of all finite orders}, \S 1.
+\href{https://github.com/hzyhhzy/laver-table-results/blob/1b316bdb78084d207b8644cc2f6c3eb7457d8862/zermelo/proof.md}{Zermelo set theory cannot prove unboundedness of first-row periods}, \S\S 2--6, 9.
+Electronic manuscripts (2026), revision \texttt{1b316bdb}.
+\bibitem{jeon} H. Jeon.
+\href{https://arxiv.org/abs/2101.07455}{How strong is a Reinhardt set over extensions of CZF?}
+Preprint, 2021, arXiv:2101.07455v3 (2022). Proposition 1.1, Lemma 6.11, Question 7.3.
+\bibitem{jm} H. Jeon and R. Matthews.
+\href{https://arxiv.org/abs/2204.05831}{Very large set axioms over constructive set theories}.
+Bulletin of Symbolic Logic \textbf{30} (2024), 455--535. \href{https://doi.org/10.1017/bsl.2024.8}{doi:10.1017/bsl.2024.8}.
+\bibitem{laver} R. Laver.
+\href{https://arxiv.org/abs/math/9204204}{On the algebra of elementary embeddings of a rank into itself}.
+Advances in Mathematics \textbf{110} (1995), 334--346.
+\bibitem{loeb} M. H. L\"ob.
+Solution of a problem of Leon Henkin.
+Journal of Symbolic Logic \textbf{20} (1955), 115--118.
+\bibitem{spoerl} J. Spoerl.
+\href{https://diposit.ub.edu/server/api/core/bitstreams/7cf6497e-0aef-4e41-bc1c-a84ef0aa63f0/content}{Cardinals Beyond Choice and the HOD-Dichotomy}.
+Master's thesis, Universitat de Barcelona, 2020, Definitions 36 and 43.
+\bibitem{taranovsky} D. Taranovsky.
+\href{https://taranovsky.github.io/BTEE.html}{Elementarily self-embeddable models of ZFC}.
+Electronic manuscript (2020, revised 2021), Theorem 6.4 and the following note.
+\bibitem{woodin} W. H. Woodin.
+\href{https://doi.org/10.1142/S021906131000095X}{Suitable extender models I}.
+Journal of Mathematical Logic \textbf{10} (2010), 101--339.
+\end{thebibliography}
+\end{document}

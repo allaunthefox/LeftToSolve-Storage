@@ -1,0 +1,107 @@
+=== verifiers/verify_rogerhu12_preprints.py (SHA-256 2d699fe3ccddd82ce319850bdb0b86f4cdb935556ab897f201efa7003a996468, stdout SHA-256 e51857e29bfba8a9ac860f27750d4415cd1cbfa51097d3e40d4444f83f0c3318) ===
+AUDIT_VERIFIER_SUMMARY: positive_checks=6685 negative_controls=6 status=PASS
+
+
+=== verifiers/verify_laver_scaling_engine.py (SHA-256 24d54fddfc4799407e9847d078082829e8c9a0689596b4f4f702fd8b8f4c19bd, stdout SHA-256 408cf159a89aef4d76a06723b1fd0032aaa9ff611375c7b6e211abd29b253fcb) ===
+{
+  "counts": {
+    "negative_controls_passed": 10,
+    "oracle_cross_checks": 5461,
+    "section10_cor10_3_checks": 16605,
+    "section10_lemma10_1_checks": 17792,
+    "section10_lemma10_2_checks": 54230,
+    "section11_lemma11_1_checks": 238240,
+    "section12_prop12_1_checks": 490,
+    "section3_checks": 58922,
+    "section5_checks": 7622,
+    "total_positive_checks": 399362
+  },
+  "lt_n_huge_en_tex_sha256": "ffec08245c286a55fcdf220eac667556504f38f774e28ce920098d6e0d1ca7d7",
+  "status": "ALL_CHECKS_PASSED",
+  "verifier_sha256": "24d54fddfc4799407e9847d078082829e8c9a0689596b4f4f702fd8b8f4c19bd"
+}
+
+
+=== verifiers/verify_laver_prefix_reading.py (SHA-256 82714f7731c78ca028a067b475d2c00951d906aa889a2b8f6e0b3c2d62fdf757, stdout SHA-256 dc597e51a8a7ca6eebace02aa588486ea05b404d53cb33016e90d3cd7dfd879b) ===
+=== LAVER 2-PREFIX READING & COMPRESSION AUDIT VERIFIER ===
+script_sha256: 82714f7731c78ca028a067b475d2c00951d906aa889a2b8f6e0b3c2d62fdf757
+ast_nodes_audited_exact: 11863
+suite1_ld_triples: 102985
+suite1_period_checks: 127
+suite1_valuation_checks: 5461
+suite1_fix_and_line59_checks: 1411
+suite1_row_identities: 10142
+suite1_lemma71_algebra_and_sat: 6876
+suite2_avail_cols_a5: 1
+suite2_avail_edges_a5: 0
+suite2_candidates_filtered: 112
+suite2_legal_labels_enumerated: 116
+suite2_lemma61_checks: 332
+suite3_section7_full_height_checks: 330
+suite4_negative_controls_passed: 8
+total_exact_positive_checks: 127776
+negative_controls: 8/8 PASS (100% deterministic rejection)
+VERDICT: ALL FINITE MODEL CHECKS AND NEGATIVE CONTROLS PASSED
+
+
+=== LaverMetatheoryCore/verify_laver_metatheory_audit.py (SHA-256 3d856fdb9db8bfa501b052e99d37a2bb6b0f8cbca65324f7d37d9d866a645539, stdout SHA-256 170dcbcd531c07643ac6e8cfce23548eb94d475637d6d54e4059925ba275f587) ===
+PASS: verify_laver_metatheory_audit.py completed all exact checks and negative controls
+  suite_1_laver_insertion_scaling_checks = 7996 (negative_controls = 1)
+  suite_2_bisimulation_zf_quotient_checks = 248 (negative_controls = 2)
+  suite_3_stage_truth_refutation_checks = 44 (negative_controls = 2)
+  suite_4_ast_and_lean_hygiene_checks = 4876
+  total_exact_checks = 13164
+  total_negative_controls = 5/5
+  sha256[LaverMetatheoryCore.lean] = 8948f78ef06c457528aecc649629758f536591191dd1f44f32b2f8afaf0ac2bc
+  sha256[LaverMetatheoryCore/QuotientZF.lean] = 152c9fc325853adc482dae8a41ccf12afaea4b7de7dc719edad75e2ac5c9b2d6
+  sha256[LaverMetatheoryCore/StageTruthCut.lean] = e32985cab24896d2ab5948ff8b61ce67756788dac5892aec9c99da9252c7f828
+  sha256[ParanoidReplay.lean] = 971b6c9a6923e5d1b68aea4258aef270804c3a5324de80e9c086413d940b45fd
+  sha256[lakefile.toml] = 9f870a053e7c604b6999bd82ab50841c96d739e4754255ae658ac4697a9564e9
+  sha256[lean-toolchain] = dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24
+  sha256[verify_laver_metatheory_audit.py] = 3d856fdb9db8bfa501b052e99d37a2bb6b0f8cbca65324f7d37d9d866a645539
+
+
+=== verifiers/verify_laver_trial_model.py (SHA-256 1b91cb8b615c9b157a879ad6186525f4b9f5e308d7bb569302a877993a58c1e4, stdout SHA-256 35e8d7bd0ba536b5a0a29b33240841c2eefc19330545204b189fb9efe60e35ab) ===
+LAVER_TRIAL_MODEL_PYTHON_VERIFIER: PASS
+  hygiene: assert_nodes=0 float_nodes=0
+  suite_1_laver_tables_A1_A4: checked_ld_triples=4680
+  suite_2_section4_trace_algebra: trace_checks=458
+  suite_3_section4_orbit_reflection: orbit_len=8
+  suite_4_5_section8_open_conditions_8_2: invariance_checks=65 selected_commands=1
+  suite_6_lemma_8_1_quotient_H_8_3: quotient_size=6
+  suite_7_lemma_8_2_descent_thm_5_1: descent_runs=28
+  suite_8_negative_controls: passed=6/6
+
+
+=== verifiers/verify_laver_choiceless_forcing.py (SHA-256 e7d2ad5f915aa8c302e0370a547589e0456e7c3208caea3beb21bee5d3ec8f5a, stdout SHA-256 9aca39d8d8402985d0840e946b3472bb12ad3f83bda487bb062f6fe9c91bf96e) ===
+=== LaverChoicelessForcing Exact Finite-Model & Negative-Control Verifier ===
+[S1] Canonical Lex Well-Order & Collapse Uniqueness : PASS (pairs=688, subsets_3x4=4096, checks=82182)
+[S2] Woodin R(d,nu) Choiceless Union & Col Density  : PASS (|R(3,2)|=109, dense_ext=545, compat_unions=36506, checks=111302)
+[S3] Lemma 15.1 Split Iso & Earliest-Name Transfer  : PASS (|R(3,3)|=349, order_pairs=2500, d_steps=5, checks=6424)
+[S4] Pure-ZF DC Cofinal Split & <d-Closed Posets    : PASS (macro_trajs=128, closed_chains=49, checks=387)
+[S5] Two-Step Preorder <=_H & Lemma 16.1 Tail Union : PASS (filters=9, trans_triples=8967, checks=14345)
+[S6] (m+1)-Step Master Condition & Thm 16.3 Lift    : PASS (master_steps=6, orders=[0,1,2], checks=1166)
+[S7] Negative Controls (NC-1..NC-7 All Rejected)    : PASS (controls=7/7, checks=27)
+[S8] AST Zero-Assert / Zero-Float / Zero-Path Gate  : PASS (ast_nodes=8479, checks=4)
+TOTAL EXACT CHECKS PASSED: 215837 (0 asserts, 0 floats, 7/7 negative controls)
+
+
+=== verifiers/verify_laver_huge_reflection.py (SHA-256 d49afe8b6c4aae95dd2550659e4686b2233c3d254fd8102f0ad5fe182da1a715, stdout SHA-256 9786bf51faf128472e2607708d189f7b8a4871b1637056d11e54f6f2777e74e8) ===
+=== LaverHugeReflection Exact Python 3 Verification Report ===
+  S1_LaverTables: 5061 exact checks PASSED
+  S2_Section14_Measures: 147356 exact checks PASSED
+  S3_Section17_18_Loeb_GL: 22886 exact checks PASSED
+  S4_Section18_RegMachines: 3413 exact checks PASSED
+  S5_NegativeControls: 90 exact checks PASSED
+  Negative Controls Verified: 8/8
+    [PASS] NC-1(Loeb_fails_on_non_re_oracle_without_Box_iter)
+    [PASS] NC-2(Constant_programs_defeat_uniform_threshold_k0)
+    [PASS] NC-3(U1_table_search_computes_q_escaping_domination)
+    [PASS] NC-4(Identity_seed_ne_image_tau_without_normality)
+    [PASS] NC-5(Below_crit_ordinals_not_fixed_without_kappa_completeness)
+    [PASS] NC-6(Upward_Con_implication_refuted_by_Goedel2)
+    [PASS] NC-7(Bare_Con_S_without_Gamma_consistent_with_neg_LT)
+    [PASS] NC-8(Degenerate_n0_principal_ultrafilter_trivial_ultrapower)
+TOTAL EXACT CHECKS PASSED: 178806
+VERIFIER STATUS: PASS
+
