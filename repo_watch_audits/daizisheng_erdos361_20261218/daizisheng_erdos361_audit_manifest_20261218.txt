@@ -1,0 +1,17 @@
+CLAIM_AUDIT_ID: AUDIT-ERD361-DAIZISHENG-20261218-R1
+TIMESTAMP_CST: 2026-12-18 11:48:28 CST
+TARGET_REPO: https://github.com/daizisheng/erdos-361
+HEAD_COMMIT: dc36695cea1b1511c37191a15508e228e2da02ea
+PAPER_PINNED_COMMIT: 5b5bfaf57d3d5776b5a2466ebcf630b7050a56e2
+MANUSCRIPT_ARXIV: arXiv:2612.28414 (Zhuang, Li, Cai, Yang, Dec 2026, 105 pp.)
+PRIOR_ART_BASELINE: arXiv:2611.17205v1 (Matijasevick, 12 Nov 2026)
+LEAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+STATIC_LEAN_MODULES: 138/138 reachable from Erdos361.lean (34928 LOC, 0 escape hatches, 20 requireStandardAxioms gates)
+KERNEL_REPLAY_STATUS: UNREPLAYED_EXTERNAL (2-vCPU / 331MB sandbox boundary; 7993-job Mathlib v4.36.0 build not replayed locally)
+FINITE_ORACLE_VERIFIER_SHA256: cd9e3f9d79dfdf90c8f59e6a82e40c90849463663a3e59a093f793db46a057ca
+FINITE_ORACLE_OUTPUT_SHA256: 76fb5de0c1c8748dcb63b69f9c1b3fa2f900f2f0a924b7cab87ec1ba130d7ace
+EXACT_CHECKS_PASSED: 12778 (byte-identical python3 -B and python3 -B -O; 0 assert, 0 float, 0 ast.Div)
+NEGATIVE_CONTROLS_REJECTED: 5/5 (NC-1..NC-5)
+PACKAGING_AND_LICENSE_DEFECTS: LICENSE missing (Apache-2.0 attribution gap in Erdos361/W0/Vendor/{Kneser,MulStab}.lean); no Challenge.lean / Solution.lean / comparator.json / formalization.yaml
+VERDICTS: FINITE_VERIFIED (finite/piecewise/period subclaims) | PROVED_UNFORMALIZED_LOCALLY / STATIC_SOURCE_AUDITED_UNREPLAYED_KERNEL (full asymptotic & abelian theorems) | PARTIAL_OVERLAP (c>=1 & q in Q(c) in 2611.17205v1; full 0<c<1 periodic density & all-abelian V_G=B_G new in 2612.28414) | RESEARCH_ONLY (not adopted into active zero-Mathlib tracks)
