@@ -1,0 +1,126 @@
+{
+  "claims": [
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos633.md": "0f7e72100a73de3141b595f1f2d83705b8354dff98bb5716d78e99f3d973ee04",
+        "Erdos633.erdos_633.R1.lean": "dc5447d80e8d8266d8d35dc778c28ee24e6630c0078b7ccb18b2e8af53f5ef09",
+        "Erdos633TriangleCutCore.lean": "f091c0806d0579137fa9b51b22fdb68b7c33c1f207526a922b67ea601e4bde77",
+        "verify_erdos633_dissection.py": "08cbc42aa843e76f2bab6b6f22dd21cb2b48392fd30eb75a5d79407d94b2a27a"
+      },
+      "claim_id": "CL-OMA-WAVE5A-ERDOS633-20261215",
+      "exact_checks": 300142,
+      "falsification_notes": "Audited Beeson-Laczkovich-Zhang (arXiv:2604.03609v4, 2026) classification of triangles without square congruent cuts. Formalized 77 Init-only theorems in Erdos633TriangleCutCore.lean covering exact integer/cyclotomic witnesses across the 8 non-square-dissectable N-tile families (including N=27, 42, 48, etc.) and refuting Erdos-Soifer square-N-only folklore. Gated live OMA R1 PR (HOLD_LIVE_OMA_REDUCTION_PR) due to placeholders.json skipAxiomsOf reduction asymmetry.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 77
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Erdos633.erdos_633",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "DISPROVED_ANY_AND_CLASSIFIED_BLZ2026_8_FAMILIES",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED_PLACEHOLDERS"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos416_MaierPomerance.md": "307e47c28d8c23c483b2a226735c3b32a871f7bdb630ad39fc6bc9ecd5e8ce72",
+        "Erdos416.erdos_416.variants.Maier_Pomerance.R1.lean": "65e8e57a6cf59c0922dbbebdf7e25b6049154b6b4ca2c600bf4f471a3e800aca",
+        "Erdos416TotientValuesCore.lean": "53f43f908522f3941cfb5a4ff96ce26f58c13433d97e727eb8691665efb144bd",
+        "verify_erdos416_totient_values.py": "642e38a4aeb1aa129850a354158ad1ba3155823b92408ac26cf7e0a644321ce0"
+      },
+      "claim_id": "CL-OMA-WAVE5B-ERDOS416-MAIER-POMERANCE-20261215",
+      "exact_checks": 98865,
+      "falsification_notes": "Formalized 156 Init-only theorems in Erdos416TotientValuesCore.lean covering exact totient-image V(x) sieve identities, normal-order omega(p-1) concentration, Maier-Pomerance F(u) saddle-point constant C = 0.8178146..., and Ford 1998 secondary exponent. Caught and documented published typo in Ford arXiv:1104.3264v2 eq. (1.5) (duplicated '64' digit in decimal expansion of C). Gated live OMA R1 PR (HOLD_LIVE_OMA_REDUCTION_PR) due to placeholders.json skipAxiomsOf reduction asymmetry.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 156
+      },
+      "negative_controls_rejected": "9/9",
+      "problem_id": "Erdos416.erdos_416.variants.Maier_Pomerance",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_MAIER_POMERANCE_1988_FORD_1998",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED_PLACEHOLDERS"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos697_part2.md": "9cfb01f0bc03966ba0dbd7fb0cae9299f3c26e50bf62e557b320b1cc6a7d4545",
+        "Erdos697.erdos_697.parts.ii.R1.lean": "7f0726ceaed52f1c235834a18cc4e03327159d7892cb5ababaab7cb86d0baa9b",
+        "Erdos697HallSupercriticalCore.lean": "eadcb0a89bc61120f997dab0f322f662b911ba715617dcb7984d678ac2ba89f9",
+        "verify_erdos697_part2_hall.py": "fb87f47452cc4666b5eeee6fb1d8de94d44a4054090641146426d9a48f34fdf7"
+      },
+      "claim_id": "CL-OMA-WAVE5C-ERDOS697-PART2-HALL-20261215",
+      "exact_checks": 12324,
+      "falsification_notes": "Falsified naive single-prime Turan-Kubilius concentration decoy and formalized 96 Init-only theorems (89 public) in Erdos697HallSupercriticalCore.lean: Erdos-Renyi 1965 arbitrary finite-group non-empty subset-product first moment, exact pairwise independence, second moment, and Paley-Zygmund hitting lower bound H1, plus Turan-CRT F1/F2 bounds and master 3-failure horizon bound. Gated live OMA R1 PR until formal-conjectures merges Erdos697.density_exists and OMA bumps upstreamCommit.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 89,
+        "total_theorems": 96
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Erdos697.erdos_697.parts.ii",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_TRIPLE_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_HALL_1992_SUPERCRITICAL_LOG2",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_DELTA_FREE_R1_STORAGE_GATED"
+      }
+    },
+    {
+      "artifacts": {
+        "bnb_knapsack_optimizer.py": "2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9",
+        "oma_autonomous_daemon.py": "2e18857b7dc582ddde551c899db028a5a079388a790fafa02e2b87d7b193e5b7"
+      },
+      "claim_id": "CL-OMA-PIPELINE-V22-CI-SORRYAX-SHIELD-20261215",
+      "exact_checks": 4,
+      "falsification_notes": "Upgraded oma_autonomous_daemon.py to v2.2.0-20261215 with detect_oma_ci_axiom_hazards(): pre-screens reductions/ targets against data/placeholders.json skipAxiomsOf asymmetry and upstream formal-conjectures sorry-backed noncomputable definitions (such as Erdos697.delta -> density_exists) before solver invocation, routing blocked reductions cleanly to HOLD_LIVE_OMA_REDUCTION_PR.",
+      "negative_controls_rejected": "4/4",
+      "problem_id": "oma_autonomous_daemon.v2.2.0",
+      "verdict": {
+        "exact_verifier": "VERIFIED_4_CONTROL_FIXTURES_ZERO_ASSERT_ZERO_FLOAT",
+        "mathematical_claim": "PRE_SOLVE_CI_AXIOM_HAZARD_SHIELD"
+      }
+    }
+  ],
+  "content": "{\n  \"claims\": [\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos633.md\": \"0f7e72100a73de3141b595f1f2d83705b8354dff98bb5716d78e99f3d973ee04\",\n        \"Erdos633.erdos_633.R1.lean\": \"dc5447d80e8d8266d8d35dc778c28ee24e6630c0078b7ccb18b2e8af53f5ef09\",\n        \"Erdos633TriangleCutCore.lean\": \"f091c0806d0579137fa9b51b22fdb68b7c33c1f207526a922b67ea601e4bde77\",\n        \"verify_erdos633_dissection.py\": \"08cbc42aa843e76f2bab6b6f22dd21cb2b48392fd30eb75a5d79407d94b2a27a\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE5A-ERDOS633-20261215\",\n      \"exact_checks\": 300142,\n      \"falsification_notes\": \"Audited Beeson-Laczkovich-Zhang (arXiv:2604.03609v4, 2026) classification of triangles without square congruent cuts. Formalized 77 Init-only theorems in Erdos633TriangleCutCore.lean covering exact integer/cyclotomic witnesses across the 8 non-square-dissectable N-tile families (including N=27, 42, 48, etc.) and refuting Erdos-Soifer square-N-only folklore. Gated live OMA R1 PR (HOLD_LIVE_OMA_REDUCTION_PR) due to placeholders.json skipAxiomsOf reduction asymmetry.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 77\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Erdos633.erdos_633\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"DISPROVED_ANY_AND_CLASSIFIED_BLZ2026_8_FAMILIES\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED_PLACEHOLDERS\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos416_MaierPomerance.md\": \"307e47c28d8c23c483b2a226735c3b32a871f7bdb630ad39fc6bc9ecd5e8ce72\",\n        \"Erdos416.erdos_416.variants.Maier_Pomerance.R1.lean\": \"65e8e57a6cf59c0922dbbebdf7e25b6049154b6b4ca2c600bf4f471a3e800aca\",\n        \"Erdos416TotientValuesCore.lean\": \"53f43f908522f3941cfb5a4ff96ce26f58c13433d97e727eb8691665efb144bd\",\n        \"verify_erdos416_totient_values.py\": \"642e38a4aeb1aa129850a354158ad1ba3155823b92408ac26cf7e0a644321ce0\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE5B-ERDOS416-MAIER-POMERANCE-20261215\",\n      \"exact_checks\": 98865,\n      \"falsification_notes\": \"Formalized 156 Init-only theorems in Erdos416TotientValuesCore.lean covering exact totient-image V(x) sieve identities, normal-order omega(p-1) concentration, Maier-Pomerance F(u) saddle-point constant C = 0.8178146..., and Ford 1998 secondary exponent. Caught and documented published typo in Ford arXiv:1104.3264v2 eq. (1.5) (duplicated '64' digit in decimal expansion of C). Gated live OMA R1 PR (HOLD_LIVE_OMA_REDUCTION_PR) due to placeholders.json skipAxiomsOf reduction asymmetry.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 156\n      },\n      \"negative_controls_rejected\": \"9/9\",\n      \"problem_id\": \"Erdos416.erdos_416.variants.Maier_Pomerance\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_MAIER_POMERANCE_1988_FORD_1998\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED_PLACEHOLDERS\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos697_part2.md\": \"9cfb01f0bc03966ba0dbd7fb0cae9299f3c26e50bf62e557b320b1cc6a7d4545\",\n        \"Erdos697.erdos_697.parts.ii.R1.lean\": \"7f0726ceaed52f1c235834a18cc4e03327159d7892cb5ababaab7cb86d0baa9b\",\n        \"Erdos697HallSupercriticalCore.lean\": \"eadcb0a89bc61120f997dab0f322f662b911ba715617dcb7984d678ac2ba89f9\",\n        \"verify_erdos697_part2_hall.py\": \"fb87f47452cc4666b5eeee6fb1d8de94d44a4054090641146426d9a48f34fdf7\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE5C-ERDOS697-PART2-HALL-20261215\",\n      \"exact_checks\": 12324,\n      \"falsification_notes\": \"Falsified naive single-prime Turan-Kubilius concentration decoy and formalized 96 Init-only theorems (89 public) in Erdos697HallSupercriticalCore.lean: Erdos-Renyi 1965 arbitrary finite-group non-empty subset-product first moment, exact pairwise independence, second moment, and Paley-Zygmund hitting lower bound H1, plus Turan-CRT F1/F2 bounds and master 3-failure horizon bound. Gated live OMA R1 PR until formal-conjectures merges Erdos697.density_exists and OMA bumps upstreamCommit.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 89,\n        \"total_theorems\": 96\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Erdos697.erdos_697.parts.ii\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_TRIPLE_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_HALL_1992_SUPERCRITICAL_LOG2\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_DELTA_FREE_R1_STORAGE_GATED\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"bnb_knapsack_optimizer.py\": \"2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9\",\n        \"oma_autonomous_daemon.py\": \"2e18857b7dc582ddde551c899db028a5a079388a790fafa02e2b87d7b193e5b7\"\n      },\n      \"claim_id\": \"CL-OMA-PIPELINE-V22-CI-SORRYAX-SHIELD-20261215\",\n      \"exact_checks\": 4,\n      \"falsification_notes\": \"Upgraded oma_autonomous_daemon.py to v2.2.0-20261215 with detect_oma_ci_axiom_hazards(): pre-screens reductions/ targets against data/placeholders.json skipAxiomsOf asymmetry and upstream formal-conjectures sorry-backed noncomputable definitions (such as Erdos697.delta -> density_exists) before solver invocation, routing blocked reductions cleanly to HOLD_LIVE_OMA_REDUCTION_PR.\",\n      \"negative_controls_rejected\": \"4/4\",\n      \"problem_id\": \"oma_autonomous_daemon.v2.2.0\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_4_CONTROL_FIXTURES_ZERO_ASSERT_ZERO_FLOAT\",\n        \"mathematical_claim\": \"PRE_SOLVE_CI_AXIOM_HAZARD_SHIELD\"\n      }\n    }\n  ],\n  \"schema\": \"CLAIM_INTAKE_V1\",\n  \"storage_repo\": \"https://github.com/allaunthefox/LeftToSolve-Storage\",\n  \"timestamp_utc\": \"2026-12-15T14:32:00Z\",\n  \"upstream_formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"wave\": \"WAVE_5\"\n}",
+  "schema": "CLAIM_INTAKE_V1",
+  "source": "gemini",
+  "title": "OMA_OUTSIDE_AUDIT_WAVE_5_AND_CI_HAZARD_SHIELD_V22_20261215"
+}

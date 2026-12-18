@@ -1,0 +1,125 @@
+{
+  "claims": [
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos697_delta_lt.md": "1784df35752416e14660e480ab70f15231a9863f708abc644986e6395cdb746c",
+        "Erdos697.erdos_697.variants.delta_lt.R1.lean": "86744d23329382e5f98cf32ed46417a8a6e644708267d4bc85e8e37188ea0509",
+        "Erdos697MultiplesDensityCore.lean": "d1da8db7bb7c69c7168dad1f9675e6ae9be784b31312fc711dd66adf2ef01805",
+        "verify_erdos697_delta_lt.py": "9514e1e55a40c3536420344346df717d18ee3d1bd58270f15be516e56c3cdd10"
+      },
+      "claim_id": "CL-OMA-WAVE4A-ERDOS697-DELTA-LT-20261215",
+      "exact_checks": 20429,
+      "falsification_notes": "Proved uniform stronger bound delta(m, alpha) <= sum_{k=1}^K 1/(k*m+1) <= m^(alpha-1) < (m^alpha + 1)/m across all m >= 1 and all alpha in R (including m=1 where delta=1/2 < 2, alpha <= 0 where delta=0, and alpha > 1/log 2 where delta -> 1). Detected critical upstream CI hazard: Erdos697.delta unfolds to (Erdos697.density_exists m alpha).choose proved by sorry and absent from placeholders.json, so live submission must target Erdos697.density_exists first while R1.lean (H1, H2 100% delta-free) is archived in LeftToSolve-Storage.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 62
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Erdos697.erdos_697.variants.delta_lt",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_ERDOS1979_HALL1992",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos961_upper_bound.md": "25b3c56aaea01dd65d728bd39cfc84f12cc9311fb0c5bd0bf78d6aae19a786df",
+        "Erdos961.erdos_961.variants.erdos_upper_bound.R1.lean": "f3f9ed36285ceaa5811c77b9ca02ae4e7bdc6fe364f2e8e1293ae9d77784fb69",
+        "Erdos961SmoothBlocksCore.lean": "3ca8848ac388c19ce625932d3fa01dd36ba22154652439057f2f3163775b857a",
+        "verify_erdos961_upper_bound.py": "d5d25c08024d812cbee57fd00b40d9d9e1b10719fe8dfe11fdaec7e167f4cac4"
+      },
+      "claim_id": "CL-OMA-WAVE4B-ERDOS961-UPPER-BOUND-20261215",
+      "exact_checks": 124530,
+      "falsification_notes": "Falsified un-shifted base candidate binom(n+f, f) <= k^pi(k) via (k,n,f)=(2,3,1), (3,7,2), and Stormer pair (7,4373,2). Formalized 111 Init-only theorems proving Erdos 1955 max-p-power witness deletion prod_{i notin W}(u+1+i) | (t-1)! and t*binom(u+t,t) <= (u+t)^pi(k), composite-in-[k+1,2k] smoothness equivalence proving necessity of short-interval prime gaps, and 14/9 exponent split with Ingham 7/11 yielding c=147/50 < 3.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 111
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Erdos961.erdos_961.variants.erdos_upper_bound",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_ERDOS1955",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R1"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_OeisA247824_conj2.md": "ad418c9751d87ab3e69e2287d37a6adab4d69c4e1416a2f29c83716b1141b657",
+        "OeisA247824.conjecture_2.R3.lean": "45f5507a5f3aaeb04518bf308ff7589d436dc82e359976d491905de5b74e9cf4",
+        "OeisA247824CounterexampleCore.lean": "70f01d9f6767305bd4581435b575d61d08ce96f83480343d65c0aa3c5adb27c2",
+        "verify_oeis_a247824_conj2.py": "787d1860ad7fd361fdc9bec21a0f339028ae9ec6942e50949744b1f807b9b31e"
+      },
+      "claim_id": "CL-OMA-WAVE4C-OEISA247824-CONJ2-20261215",
+      "exact_checks": 6185,
+      "falsification_notes": "Verified exact 1-index alignment of FormalConjectures/OEIS/247824.lean across n=1..5000 (refuting 0-index and m=0 truncation decoys). Formalized 84 Init-only theorems including from-scratch Fermat/Lucas primality certificates for p_{1322164} = 20868473 and q* = 81744924555067, witnessing m* = 2636932401176 > 1748116320732 = n(n-1), plus modular parity/sieve elimination of 1301/1383 crossing-window candidates across slopes 16..30 and collision-free R3 isolating the 82 surviving prime-rank checks.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 84
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "OeisA247824.conjecture_2",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "DISPROVED_NGUYEN_DANG_OCT_2026",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R3"
+      }
+    },
+    {
+      "artifacts": {
+        "bnb_knapsack_optimizer.py": "2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9",
+        "oma_autonomous_daemon.py": "b24357c71c29c8de5e57a29ae070bff201edca5c715571242de7dda0d03f1609"
+      },
+      "claim_id": "CL-OMA-PIPELINE-V21-DLPFC-BNB-KNAPSACK-20261215",
+      "exact_checks": 261,
+      "falsification_notes": "Implemented Hong-Stauffer (Science Dec 2026, doi:10.1126/science.aeh5125) dual-signal branch-and-bound in bnb_knapsack_optimizer.py and oma_autonomous_daemon.py v2.1.0: clique-partition upper-bound ramp + zero-delta dominance pruning cut G_29 independent-set search tree from 325 to 24 nodes and C_30 from 715 to 7 nodes, plus exact 0-1 knapsack desk-tier scheduler and repeated error-hash stagnation pruning.",
+      "negative_controls_rejected": "6/6",
+      "problem_id": "oma_autonomous_daemon.v2.1.0",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "mathematical_claim": "EXACT_DUAL_SIGNAL_BNB_OPTIMIZATION"
+      }
+    }
+  ],
+  "content": "{\n  \"claims\": [\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos697_delta_lt.md\": \"1784df35752416e14660e480ab70f15231a9863f708abc644986e6395cdb746c\",\n        \"Erdos697.erdos_697.variants.delta_lt.R1.lean\": \"86744d23329382e5f98cf32ed46417a8a6e644708267d4bc85e8e37188ea0509\",\n        \"Erdos697MultiplesDensityCore.lean\": \"d1da8db7bb7c69c7168dad1f9675e6ae9be784b31312fc711dd66adf2ef01805\",\n        \"verify_erdos697_delta_lt.py\": \"9514e1e55a40c3536420344346df717d18ee3d1bd58270f15be516e56c3cdd10\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE4A-ERDOS697-DELTA-LT-20261215\",\n      \"exact_checks\": 20429,\n      \"falsification_notes\": \"Proved uniform stronger bound delta(m, alpha) <= sum_{k=1}^K 1/(k*m+1) <= m^(alpha-1) < (m^alpha + 1)/m across all m >= 1 and all alpha in R (including m=1 where delta=1/2 < 2, alpha <= 0 where delta=0, and alpha > 1/log 2 where delta -> 1). Detected critical upstream CI hazard: Erdos697.delta unfolds to (Erdos697.density_exists m alpha).choose proved by sorry and absent from placeholders.json, so live submission must target Erdos697.density_exists first while R1.lean (H1, H2 100% delta-free) is archived in LeftToSolve-Storage.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 62\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Erdos697.erdos_697.variants.delta_lt\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_ERDOS1979_HALL1992\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R1_STORAGE_GATED\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos961_upper_bound.md\": \"25b3c56aaea01dd65d728bd39cfc84f12cc9311fb0c5bd0bf78d6aae19a786df\",\n        \"Erdos961.erdos_961.variants.erdos_upper_bound.R1.lean\": \"f3f9ed36285ceaa5811c77b9ca02ae4e7bdc6fe364f2e8e1293ae9d77784fb69\",\n        \"Erdos961SmoothBlocksCore.lean\": \"3ca8848ac388c19ce625932d3fa01dd36ba22154652439057f2f3163775b857a\",\n        \"verify_erdos961_upper_bound.py\": \"d5d25c08024d812cbee57fd00b40d9d9e1b10719fe8dfe11fdaec7e167f4cac4\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE4B-ERDOS961-UPPER-BOUND-20261215\",\n      \"exact_checks\": 124530,\n      \"falsification_notes\": \"Falsified un-shifted base candidate binom(n+f, f) <= k^pi(k) via (k,n,f)=(2,3,1), (3,7,2), and Stormer pair (7,4373,2). Formalized 111 Init-only theorems proving Erdos 1955 max-p-power witness deletion prod_{i notin W}(u+1+i) | (t-1)! and t*binom(u+t,t) <= (u+t)^pi(k), composite-in-[k+1,2k] smoothness equivalence proving necessity of short-interval prime gaps, and 14/9 exponent split with Ingham 7/11 yielding c=147/50 < 3.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 111\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Erdos961.erdos_961.variants.erdos_upper_bound\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_ERDOS1955\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R1\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_OeisA247824_conj2.md\": \"ad418c9751d87ab3e69e2287d37a6adab4d69c4e1416a2f29c83716b1141b657\",\n        \"OeisA247824.conjecture_2.R3.lean\": \"45f5507a5f3aaeb04518bf308ff7589d436dc82e359976d491905de5b74e9cf4\",\n        \"OeisA247824CounterexampleCore.lean\": \"70f01d9f6767305bd4581435b575d61d08ce96f83480343d65c0aa3c5adb27c2\",\n        \"verify_oeis_a247824_conj2.py\": \"787d1860ad7fd361fdc9bec21a0f339028ae9ec6942e50949744b1f807b9b31e\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE4C-OEISA247824-CONJ2-20261215\",\n      \"exact_checks\": 6185,\n      \"falsification_notes\": \"Verified exact 1-index alignment of FormalConjectures/OEIS/247824.lean across n=1..5000 (refuting 0-index and m=0 truncation decoys). Formalized 84 Init-only theorems including from-scratch Fermat/Lucas primality certificates for p_{1322164} = 20868473 and q* = 81744924555067, witnessing m* = 2636932401176 > 1748116320732 = n(n-1), plus modular parity/sieve elimination of 1301/1383 crossing-window candidates across slopes 16..30 and collision-free R3 isolating the 82 surviving prime-rank checks.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 84\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"OeisA247824.conjecture_2\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"DISPROVED_NGUYEN_DANG_OCT_2026\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R3\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"bnb_knapsack_optimizer.py\": \"2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9\",\n        \"oma_autonomous_daemon.py\": \"b24357c71c29c8de5e57a29ae070bff201edca5c715571242de7dda0d03f1609\"\n      },\n      \"claim_id\": \"CL-OMA-PIPELINE-V21-DLPFC-BNB-KNAPSACK-20261215\",\n      \"exact_checks\": 261,\n      \"falsification_notes\": \"Implemented Hong-Stauffer (Science Dec 2026, doi:10.1126/science.aeh5125) dual-signal branch-and-bound in bnb_knapsack_optimizer.py and oma_autonomous_daemon.py v2.1.0: clique-partition upper-bound ramp + zero-delta dominance pruning cut G_29 independent-set search tree from 325 to 24 nodes and C_30 from 715 to 7 nodes, plus exact 0-1 knapsack desk-tier scheduler and repeated error-hash stagnation pruning.\",\n      \"negative_controls_rejected\": \"6/6\",\n      \"problem_id\": \"oma_autonomous_daemon.v2.1.0\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"mathematical_claim\": \"EXACT_DUAL_SIGNAL_BNB_OPTIMIZATION\"\n      }\n    }\n  ],\n  \"schema\": \"CLAIM_INTAKE_V1\",\n  \"storage_repo\": \"https://github.com/allaunthefox/LeftToSolve-Storage\",\n  \"timestamp_utc\": \"2026-12-15T08:12:00Z\",\n  \"upstream_formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"wave\": \"WAVE_4\"\n}",
+  "schema": "CLAIM_INTAKE_V1",
+  "source": "gemini",
+  "title": "OMA_OUTSIDE_AUDIT_WAVE_4_AND_BNB_V21_20261215"
+}

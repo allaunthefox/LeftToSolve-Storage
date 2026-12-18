@@ -1,0 +1,110 @@
+{
+  "claims": [
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos1070_part2.md": "ec9909c871f01ee39f8c30737146b208af0de17e0f7bc14be79bce3310f8cb54",
+        "Erdos1070.erdos_1070.parts.ii.R2.lean": "661039958b349a820090472fec966f4509bec5a27e3f4035df142a5bf6f43b37",
+        "Erdos1070UnitDistCore.lean": "66f1d2f8ca3e4e48789c78fb405ef09d158ca21fcb7f8bfd1f195ad8cfc60d29",
+        "verify_erdos1070_part2.py": "ec8a74e024ba518803438ef3f384bc4f275fc2056705831915d59cf1c3b1c897"
+      },
+      "claim_id": "CL-OMA-WAVE3A-ERDOS1070-PART2-20261214",
+      "exact_checks": 1051714,
+      "falsification_notes": "Falsified Csizmadia (1998) penny-graph confusion and Hughes (Dec 2026, 2612.01312v1) chi=4 obstruction in Q(sqrt(3),sqrt(11))^2. Verified Ducz & Varga (June 26 2026, arXiv:2606.28157v1) 29-vertex 51-edge planar unit-distance graph G_29 in degree-16 tower K_4 with 122 Euclidean congruence motions and shift-12 dual LP witness (D=244179, N=976737, 4*D=976716 < N, 16835 rows) across all 498168 independent sets, eliminating 13 native_decide compiler-trust axioms used in prior external formalizations.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 37
+      },
+      "negative_controls_rejected": "7/7",
+      "problem_id": "Erdos1070.erdos_1070.parts.ii",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_DUCZ_VARGA_2026",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R2"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos402.md": "5ea2dda7d38a09c0249dd096a601f22f11daa4ca9f9e61cd8c7cfe07b9db9c31",
+        "Erdos402.erdos_402.R3.lean": "aba5cd1c14510e3cb01b1039c9a84bc8f21a91f5c4d8203c97d5abf3a35ef6b8",
+        "Erdos402GrahamGcdCore.lean": "aeaa6b37d5688fc6ba4629697da85a901b98715f5b697d86e9126eebfb707356",
+        "verify_erdos402_graham.py": "09238400bb2fd1d0533c5dc8ea8bd4fb9af8d5c8f1cafef2c3dbc01db934e7cd"
+      },
+      "claim_id": "CL-OMA-WAVE3B-ERDOS402-GRAHAM-GCD-20261214",
+      "exact_checks": 184879,
+      "falsification_notes": "Verified bidirectional Lean 4 Q-coercion on (a / A.card : Q) and proved 3-way equivalence with Nat-floor on erdos_402 while exposing 8871 false-positive subsets under Nat-floor on the reverse equality variant (starting at {2,3} and {3,4,6}). Flagged missing primitivity bug A.gcd id = 1 in upstream R1.H1 (#173399) and formalized 80 Init-only theorems (Winterle prime-element, Boyle |A|<=2q, Szemeredi prime-|A|, unconditional |A|<=7, and Ford f(10)=0 strong-Graham counterexample).",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 80
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Erdos402.erdos_402",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_SZEGEDY_BS96",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R3"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos723_leq11.md": "9099468477cefd02938f24c81f11adab8c675f93135bd2a35b595fd9755fd492",
+        "Erdos723.erdos_723.variants.leq_11.R3.lean": "3a334ae555264d7e76017a1a2cb695c1d84ec415618f2cd1325585b4753bd4ca",
+        "Erdos723BruckRyserCore.lean": "4aab8ac83cb3ea468401de2a509133f250da58a6b42b63de673611315ac4f00e",
+        "verify_erdos723_leq11.py": "e7f865619267a11cb69f281afc3fa0f288d36b3711583f8847e8c9d2134350c2"
+      },
+      "claim_id": "CL-OMA-WAVE3C-ERDOS723-ORDER-LEQ11-20261214",
+      "exact_checks": 93729,
+      "falsification_notes": "Verified Configuration.ProjectivePlane.exists_config enforces 2 <= pp.order (blocking 1 order=0 model at v=1, 6 order=1 K_3 models at v=3, and 96 near-pencils at v=4 where IsPrimePow is False). Proved 82 Init-only theorems including full fraction-free integer Witt cancellation and unconditional Bruck-Ryser non-existence of order 6 (no_projective_plane_order_6), plus collision-free R3 closing n!=6 in-file and isolating n=10.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reduction_rc": 0,
+        "public_theorems_audited": 82
+      },
+      "negative_controls_rejected": "9/9",
+      "problem_id": "Erdos723.erdos_723.variants.leq_11",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_BRUCK_RYSER_LAM",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R3"
+      }
+    }
+  ],
+  "content": "{\n  \"claims\": [\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos1070_part2.md\": \"ec9909c871f01ee39f8c30737146b208af0de17e0f7bc14be79bce3310f8cb54\",\n        \"Erdos1070.erdos_1070.parts.ii.R2.lean\": \"661039958b349a820090472fec966f4509bec5a27e3f4035df142a5bf6f43b37\",\n        \"Erdos1070UnitDistCore.lean\": \"66f1d2f8ca3e4e48789c78fb405ef09d158ca21fcb7f8bfd1f195ad8cfc60d29\",\n        \"verify_erdos1070_part2.py\": \"ec8a74e024ba518803438ef3f384bc4f275fc2056705831915d59cf1c3b1c897\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE3A-ERDOS1070-PART2-20261214\",\n      \"exact_checks\": 1051714,\n      \"falsification_notes\": \"Falsified Csizmadia (1998) penny-graph confusion and Hughes (Dec 2026, 2612.01312v1) chi=4 obstruction in Q(sqrt(3),sqrt(11))^2. Verified Ducz & Varga (June 26 2026, arXiv:2606.28157v1) 29-vertex 51-edge planar unit-distance graph G_29 in degree-16 tower K_4 with 122 Euclidean congruence motions and shift-12 dual LP witness (D=244179, N=976737, 4*D=976716 < N, 16835 rows) across all 498168 independent sets, eliminating 13 native_decide compiler-trust axioms used in prior external formalizations.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 37\n      },\n      \"negative_controls_rejected\": \"7/7\",\n      \"problem_id\": \"Erdos1070.erdos_1070.parts.ii\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_DUCZ_VARGA_2026\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R2\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos402.md\": \"5ea2dda7d38a09c0249dd096a601f22f11daa4ca9f9e61cd8c7cfe07b9db9c31\",\n        \"Erdos402.erdos_402.R3.lean\": \"aba5cd1c14510e3cb01b1039c9a84bc8f21a91f5c4d8203c97d5abf3a35ef6b8\",\n        \"Erdos402GrahamGcdCore.lean\": \"aeaa6b37d5688fc6ba4629697da85a901b98715f5b697d86e9126eebfb707356\",\n        \"verify_erdos402_graham.py\": \"09238400bb2fd1d0533c5dc8ea8bd4fb9af8d5c8f1cafef2c3dbc01db934e7cd\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE3B-ERDOS402-GRAHAM-GCD-20261214\",\n      \"exact_checks\": 184879,\n      \"falsification_notes\": \"Verified bidirectional Lean 4 Q-coercion on (a / A.card : Q) and proved 3-way equivalence with Nat-floor on erdos_402 while exposing 8871 false-positive subsets under Nat-floor on the reverse equality variant (starting at {2,3} and {3,4,6}). Flagged missing primitivity bug A.gcd id = 1 in upstream R1.H1 (#173399) and formalized 80 Init-only theorems (Winterle prime-element, Boyle |A|<=2q, Szemeredi prime-|A|, unconditional |A|<=7, and Ford f(10)=0 strong-Graham counterexample).\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 80\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Erdos402.erdos_402\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_SZEGEDY_BS96\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R3\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos723_leq11.md\": \"9099468477cefd02938f24c81f11adab8c675f93135bd2a35b595fd9755fd492\",\n        \"Erdos723.erdos_723.variants.leq_11.R3.lean\": \"3a334ae555264d7e76017a1a2cb695c1d84ec415618f2cd1325585b4753bd4ca\",\n        \"Erdos723BruckRyserCore.lean\": \"4aab8ac83cb3ea468401de2a509133f250da58a6b42b63de673611315ac4f00e\",\n        \"verify_erdos723_leq11.py\": \"e7f865619267a11cb69f281afc3fa0f288d36b3711583f8847e8c9d2134350c2\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE3C-ERDOS723-ORDER-LEQ11-20261214\",\n      \"exact_checks\": 93729,\n      \"falsification_notes\": \"Verified Configuration.ProjectivePlane.exists_config enforces 2 <= pp.order (blocking 1 order=0 model at v=1, 6 order=1 K_3 models at v=3, and 96 near-pencils at v=4 where IsPrimePow is False). Proved 82 Init-only theorems including full fraction-free integer Witt cancellation and unconditional Bruck-Ryser non-existence of order 6 (no_projective_plane_order_6), plus collision-free R3 closing n!=6 in-file and isolating n=10.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reduction_rc\": 0,\n        \"public_theorems_audited\": 82\n      },\n      \"negative_controls_rejected\": \"9/9\",\n      \"problem_id\": \"Erdos723.erdos_723.variants.leq_11\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_BRUCK_RYSER_LAM\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R3\"\n      }\n    }\n  ],\n  \"schema\": \"CLAIM_INTAKE_V1\",\n  \"storage_repo\": \"https://github.com/allaunthefox/LeftToSolve-Storage\",\n  \"timestamp_utc\": \"2026-12-15T06:29:00Z\",\n  \"upstream_formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"wave\": \"WAVE_3\"\n}",
+  "schema": "CLAIM_INTAKE_V1",
+  "source": "gemini",
+  "title": "OMA_OUTSIDE_AUDIT_WAVE_3_20261214"
+}

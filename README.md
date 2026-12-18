@@ -46,3 +46,28 @@ Complete 6-package zero-Mathlib (`Init`-only) Lean `v4.37.0-rc2` formalization (
 cd Rogerhu12_LaverTables
 ./run_all_gates.sh
 ```
+
+### 4. Autonomous Left to Solve Outside-Audit Pipeline (`v2.2.1`) & Waves 1–6 ([`pipeline/`](pipeline/), [`wave1/`](wave1/)–[`wave6/`](wave6/))
+
+Autonomous outside-audit daemon and cumulative formal verification waves for **Left to Solve** (`lefttosolve2/open-math-agents`, pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`):
+
+- **Pipeline (`v2.2.1-20261218`):** Zero-`assert`, zero-float Python daemon (`pipeline/oma_autonomous_daemon.py`) + exact branch-and-bound knapsack scheduler (`pipeline/bnb_knapsack_optimizer.py`), upstream CI `sorryAx` hazard shield (`detect_oma_ci_axiom_hazards`), and fail-closed GitHub `git/trees` 100k-truncation collision guard (`verify_git_tree_untruncated_or_probe`, `5 / 5` control fixtures).
+- **16 Zero-Mathlib (`Init`-Only) Lean 4 Formal Cores (`wave1/cores/`–`wave6/cores/`):** All 16 compiled (`0` warnings) and independently replayed from scratch via `leanchecker --fresh` (`exit 0`) and `leanchecker-paranoid --fresh` (`exit 0`), `0` `sorry`/`admit`/`native_decide`/custom axioms (`⊆ {propext, Classical.choice, Quot.sound}`):
+  - **Wave 1:** `Erdos23N5Core`, `Green31AbelianCore`, `Green40CoveringCore` (Fox Intake Dump `#51`)
+  - **Wave 2:** `FiroozbakhtSinhaCore` (Fox Intake Dump `#52`)
+  - **Wave 3:** `Erdos402GrahamGcdCore`, `Erdos723BruckRyserCore`, `Erdos1070UnitDistCore` (Fox Intake Dump `#56`)
+  - **Wave 4:** `Erdos697MultiplesDensityCore`, `Erdos961SmoothBlocksCore`, `OeisA247824CounterexampleCore` (Fox Intake Dump `#58`)
+  - **Wave 5:** `Erdos416TotientValuesCore`, `Erdos633TriangleCutCore`, `Erdos697HallSupercriticalCore` (Fox Intake Dump `#59`)
+  - **Wave 6:** `EllipticCurveGoldfeldRankCore` (`82` public / `96` total theorems), `Erdos340GreedySidonDiffCore` (`150` public theorems), `Erdos282GreedySquareEgyptianCore` (`84` public / `99` total theorems) (`CLAIM_INTAKE_V1` payload archived (`wave6/receipts/wave6_claim_intake_payload.json`))
+- **19 Official `tools/lint.py`-Verified Left to Solve Reductions (`wave1/reductions/`–`wave6/reductions/`):** Including collision-free `Erdos340.erdos_340.variants.sub_hasPosDensity.R1.lean` and `Erdos282.erdos_282.variants.sq.R2.lean`, plus `Goldfeld...two_le.R2.lean` gated via `v2.2.1` remote collision detection.
+- **2,238,071 Dual/Triple-Oracle Exact Integer/Rational Checks (`wave1/verifiers/`–`wave6/verifiers/`):** `0` Python `assert`s, `0` floats, `141 / 141` corrupted negative controls rejected, byte-identical under `python3 -B` and `python3 -B -O`.
+- **Signed Manifest:** [`OMA_WAVES_1_6_SHA256SUMS`](OMA_WAVES_1_6_SHA256SUMS) signed with OpenSSL ECDSA-P256 ([`OMA_WAVES_1_6_SHA256SUMS.sig`](OMA_WAVES_1_6_SHA256SUMS.sig), public key [`OMA_SIGNING_PUBKEY.pem`](OMA_SIGNING_PUBKEY.pem)).
+
+```bash
+python3 -B -O pipeline/oma_autonomous_daemon.py --config pipeline/pipeline_config.json --self-check-only
+openssl dgst -sha256 -verify OMA_SIGNING_PUBKEY.pem -signature OMA_WAVES_1_6_SHA256SUMS.sig OMA_WAVES_1_6_SHA256SUMS
+```
+
+### 5. [`repo_watch_audits/`](repo_watch_audits/FORMAL_MATH_REPO_POLL_LEDGER_20261215_20261218.md) (2026-12-15 – 2026-12-18 Watched Formal-Math Repository Ledger)
+
+Falsification-first audit ledger covering 11 scheduled 4-hour polls across `openai/math`, `anthropics/formal-math`, `teorth/erdosproblems`, `google-deepmind/formal-conjectures`, and `1337isnot1337/solved-conjectures`.

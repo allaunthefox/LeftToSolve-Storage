@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Firoozbakht_consequence.md": "70d90d101fa642deb40ade2b3699a664ff09bfcf19b0f37618c3a77040eba78f",
+        "FiroozbakhtSinhaCore.lean": "6ddb007771b2e3993aab30c057a231e9ddff8cb5ff1c475960da6ce769a2f94b",
+        "reductions": {
+          "Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H1.R1.lean": "d04b1c7a7a2a005c3cff88622fee660996b20cec238b94bac90c997243a5f34d",
+          "Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H2.R1.lean": "f2bfd26e43c0e16cae8c616b6d6fe248e32b4cb0ae98138eea8a5c62252235d3",
+          "Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H3.R1.lean": "179822b43bbd25250414d2cf7aa58e17e23d657645da426fe32c36786ecc38e6",
+          "Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R2.H3.R1.lean": "840b3568426d050dd54ea9fcd7b36d81f88afaeff00ded2dc7c8df905da31b78"
+        },
+        "verify_firoozbakht_consequence.py": "d289e47a25d8c35254da6aebb414885aeacd5bced6d22be2353174537e7ddca5"
+      },
+      "claim_id": "CL-OMA-WAVE2A-FIROOZBAKHT-CONSEQUENCE-20261214",
+      "exact_checks": 12394,
+      "falsification_notes": "Corrected literature attribution (arXiv:1506.03042v4 is Kourbatov 2015 Theorem 1 with -1 margin for k>9; Sinha 2010 arXiv:1010.1399 proved asymptotic implication). Certified razor-thin n=5 (p=13, gap=4) margin in (1401/100000, 1402/100000), refuted n=0..3 showing 3<n is sharp, refuted Kourbatov -1 strengthening at n=5 and n=8, proved synthetic q_n=3^(n+1)+1 satisfies strict Firoozbakht root-monotonicity while failing quadratic log gap at n=4 (proving PNT density is indispensable), and identified exact 4-term Axler algebraic identity in Lean 4.",
+      "kernel_gates": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "forbidden_axioms_found": [],
+        "lean_compile_rc": 0,
+        "lean_toolchain": "Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+        "leanchecker_fresh_rc": 0,
+        "leanchecker_paranoid_rc": 0,
+        "official_lint_core_rc": 0,
+        "official_lint_reductions_rc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "theorems_audited": 34
+      },
+      "negative_controls_rejected": "8/8",
+      "problem_id": "Firoozbakht.firoozbakht_conjecture_consequence",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE"
+      }
+    }
+  ],
+  "content": "{\n  \"claims\": [\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Firoozbakht_consequence.md\": \"70d90d101fa642deb40ade2b3699a664ff09bfcf19b0f37618c3a77040eba78f\",\n        \"FiroozbakhtSinhaCore.lean\": \"6ddb007771b2e3993aab30c057a231e9ddff8cb5ff1c475960da6ce769a2f94b\",\n        \"reductions\": {\n          \"Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H1.R1.lean\": \"d04b1c7a7a2a005c3cff88622fee660996b20cec238b94bac90c997243a5f34d\",\n          \"Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H2.R1.lean\": \"f2bfd26e43c0e16cae8c616b6d6fe248e32b4cb0ae98138eea8a5c62252235d3\",\n          \"Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R1.H3.R1.lean\": \"179822b43bbd25250414d2cf7aa58e17e23d657645da426fe32c36786ecc38e6\",\n          \"Firoozbakht.firoozbakht_conjecture_consequence.R3.H1.R2.H3.R1.lean\": \"840b3568426d050dd54ea9fcd7b36d81f88afaeff00ded2dc7c8df905da31b78\"\n        },\n        \"verify_firoozbakht_consequence.py\": \"d289e47a25d8c35254da6aebb414885aeacd5bced6d22be2353174537e7ddca5\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE2A-FIROOZBAKHT-CONSEQUENCE-20261214\",\n      \"exact_checks\": 12394,\n      \"falsification_notes\": \"Corrected literature attribution (arXiv:1506.03042v4 is Kourbatov 2015 Theorem 1 with -1 margin for k>9; Sinha 2010 arXiv:1010.1399 proved asymptotic implication). Certified razor-thin n=5 (p=13, gap=4) margin in (1401/100000, 1402/100000), refuted n=0..3 showing 3<n is sharp, refuted Kourbatov -1 strengthening at n=5 and n=8, proved synthetic q_n=3^(n+1)+1 satisfies strict Firoozbakht root-monotonicity while failing quadratic log gap at n=4 (proving PNT density is indispensable), and identified exact 4-term Axler algebraic identity in Lean 4.\",\n      \"kernel_gates\": {\n        \"allowed_axioms\": [\n          \"propext\",\n          \"Classical.choice\",\n          \"Quot.sound\"\n        ],\n        \"forbidden_axioms_found\": [],\n        \"lean_compile_rc\": 0,\n        \"lean_toolchain\": \"Lean v4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)\",\n        \"leanchecker_fresh_rc\": 0,\n        \"leanchecker_paranoid_rc\": 0,\n        \"official_lint_core_rc\": 0,\n        \"official_lint_reductions_rc\": [\n          0,\n          0,\n          0,\n          0\n        ],\n        \"theorems_audited\": 34\n      },\n      \"negative_controls_rejected\": \"8/8\",\n      \"problem_id\": \"Firoozbakht.firoozbakht_conjecture_consequence\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE\"\n      }\n    }\n  ],\n  \"schema\": \"CLAIM_INTAKE_V1\",\n  \"storage_repo\": \"https://github.com/allaunthefox/LeftToSolve-Storage\",\n  \"timestamp_utc\": \"2026-12-15T03:09:00Z\",\n  \"upstream_formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"wave\": \"WAVE_2A\"\n}",
+  "schema": "CLAIM_INTAKE_V1",
+  "source": "gemini",
+  "title": "OMA_OUTSIDE_AUDIT_WAVE_2A_FIROOZBAKHT_20261214"
+}

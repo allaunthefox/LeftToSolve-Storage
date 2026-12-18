@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "artifacts": {
+        "CLAIM_RECORD_GoldfeldRankTwoLe.md": "1d77e3f418e4b6bf45aa32c5e5b8bd9725086b3a71c5b55a90e4fe87d5dbf0d1",
+        "EllipticCurveGoldfeldRankCore.lean": "8fd9c9e4af48fb97de80c71b7680a7f159fde81dca7288c2eb49b21db8127624",
+        "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le.R2.lean": "330f16eb2293226384d5f439330019c02ed9475d81bc45f427663bfe4bee6432",
+        "verify_goldfeld_rank_two_le.py": "b957b051f69077cfa608284adc5150ac6807723bf913de26f02df8552695db59"
+      },
+      "claim_id": "CL-OMA-WAVE6A-GOLDFELD-RANK-TWO-LE-20261215",
+      "exact_checks": 49584,
+      "negative_controls_rejected": "10/10",
+      "problem_id": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "KNOWN_THEOREM_TRUE_SMITH_2025_2026",
+        "oma_reductions": "LINT_VERIFIED_R2_STORAGE_GATED_LIVE_COLLISION"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos340_GreedySidonDiff.md": "1ba033dbac63ff688816f3a9c4391fe703e8883361220bc7036356e7580f3e6a",
+        "Erdos340.erdos_340.variants.sub_hasPosDensity.R1.lean": "5a5b6fbb74774a58f48a3af349076bc0293696a8ddb3cc0a7695ca979728237b",
+        "Erdos340GreedySidonDiffCore.lean": "ee9d93153ef5e22082d2d82592bc9141c937e0167f71b340232e01eff36d5a50",
+        "verify_erdos340_greedy_sidon.py": "7cd35ab3a573aebcffabf002cd83456377c2da888cf8bc722c439453ba9ea1f8"
+      },
+      "claim_id": "CL-OMA-WAVE6B-ERDOS340-GREEDY-SIDON-POS-DENSITY-20261215",
+      "exact_checks": 79715,
+      "negative_controls_rejected": "10/10",
+      "problem_id": "Erdos340.erdos_340.variants.sub_hasPosDensity",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "OPEN_PROBLEM_EQUIVALENT_FAR_PAIR_REDUCTION",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R1_READY"
+      }
+    },
+    {
+      "artifacts": {
+        "CLAIM_RECORD_Erdos282_GreedySquares.md": "1ba9e48cd9dfb5f59fe69e599a79f7a6015b6b33dd0976dce9d678bda12e8d07",
+        "Erdos282.erdos_282.variants.sq.R2.lean": "59b1ec4585d0cc055286385ba6bba48ddfeaf97ef256a7fbbab9dd768a2daded",
+        "Erdos282GreedySquareEgyptianCore.lean": "935e8534aa7a83d4d1582a69987f9320ff8ca4a9b0a19cd90b1bceb9dd29f1ec",
+        "verify_erdos282_greedy_squares.py": "b28925efe07f8eff6d96524c13a611aa9fda74b15944caed339f36eaa45905be"
+      },
+      "claim_id": "CL-OMA-WAVE6C-ERDOS282-GREEDY-SQUARE-EGYPTIAN-20261215",
+      "exact_checks": 29738,
+      "negative_controls_rejected": "9/9",
+      "problem_id": "Erdos282.erdos_282.variants.sq",
+      "verdict": {
+        "exact_verifier": "VERIFIED_EXACT_DUAL_ORACLE",
+        "lean_core": "KERNEL_VERIFIED_INIT_ONLY",
+        "mathematical_claim": "OPEN_PROBLEM_INTERVAL_FOLDED_PURE_RAT_REDUCTION",
+        "oma_reductions": "LINT_VERIFIED_COLLISION_FREE_R2_READY"
+      }
+    },
+    {
+      "artifacts": {
+        "bnb_knapsack_optimizer.py": "2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9",
+        "oma_autonomous_daemon.py": "7861843e3340c8f9363e1caad63451a08827960c9f24fc4a138ae7778206c887"
+      },
+      "claim_id": "CL-OMA-PIPELINE-V221-GIT-TREE-TRUNCATION-GUARD-20261218",
+      "exact_checks": 5,
+      "negative_controls_rejected": "5/5",
+      "problem_id": "oma_autonomous_daemon.v2.2.1",
+      "verdict": {
+        "exact_verifier": "VERIFIED_5_CONTROL_FIXTURES_ZERO_ASSERT_ZERO_FLOAT",
+        "mathematical_claim": "FAIL_CLOSED_GIT_TREE_TRUNCATION_COLLISION_GUARD"
+      }
+    }
+  ],
+  "content": "{\n  \"claims\": [\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_GoldfeldRankTwoLe.md\": \"1d77e3f418e4b6bf45aa32c5e5b8bd9725086b3a71c5b55a90e4fe87d5dbf0d1\",\n        \"EllipticCurveGoldfeldRankCore.lean\": \"8fd9c9e4af48fb97de80c71b7680a7f159fde81dca7288c2eb49b21db8127624\",\n        \"EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le.R2.lean\": \"330f16eb2293226384d5f439330019c02ed9475d81bc45f427663bfe4bee6432\",\n        \"verify_goldfeld_rank_two_le.py\": \"b957b051f69077cfa608284adc5150ac6807723bf913de26f02df8552695db59\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE6A-GOLDFELD-RANK-TWO-LE-20261215\",\n      \"exact_checks\": 49584,\n      \"negative_controls_rejected\": \"10/10\",\n      \"problem_id\": \"EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"KNOWN_THEOREM_TRUE_SMITH_2025_2026\",\n        \"oma_reductions\": \"LINT_VERIFIED_R2_STORAGE_GATED_LIVE_COLLISION\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos340_GreedySidonDiff.md\": \"1ba033dbac63ff688816f3a9c4391fe703e8883361220bc7036356e7580f3e6a\",\n        \"Erdos340.erdos_340.variants.sub_hasPosDensity.R1.lean\": \"5a5b6fbb74774a58f48a3af349076bc0293696a8ddb3cc0a7695ca979728237b\",\n        \"Erdos340GreedySidonDiffCore.lean\": \"ee9d93153ef5e22082d2d82592bc9141c937e0167f71b340232e01eff36d5a50\",\n        \"verify_erdos340_greedy_sidon.py\": \"7cd35ab3a573aebcffabf002cd83456377c2da888cf8bc722c439453ba9ea1f8\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE6B-ERDOS340-GREEDY-SIDON-POS-DENSITY-20261215\",\n      \"exact_checks\": 79715,\n      \"negative_controls_rejected\": \"10/10\",\n      \"problem_id\": \"Erdos340.erdos_340.variants.sub_hasPosDensity\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"OPEN_PROBLEM_EQUIVALENT_FAR_PAIR_REDUCTION\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R1_READY\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"CLAIM_RECORD_Erdos282_GreedySquares.md\": \"1ba9e48cd9dfb5f59fe69e599a79f7a6015b6b33dd0976dce9d678bda12e8d07\",\n        \"Erdos282.erdos_282.variants.sq.R2.lean\": \"59b1ec4585d0cc055286385ba6bba48ddfeaf97ef256a7fbbab9dd768a2daded\",\n        \"Erdos282GreedySquareEgyptianCore.lean\": \"935e8534aa7a83d4d1582a69987f9320ff8ca4a9b0a19cd90b1bceb9dd29f1ec\",\n        \"verify_erdos282_greedy_squares.py\": \"b28925efe07f8eff6d96524c13a611aa9fda74b15944caed339f36eaa45905be\"\n      },\n      \"claim_id\": \"CL-OMA-WAVE6C-ERDOS282-GREEDY-SQUARE-EGYPTIAN-20261215\",\n      \"exact_checks\": 29738,\n      \"negative_controls_rejected\": \"9/9\",\n      \"problem_id\": \"Erdos282.erdos_282.variants.sq\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_EXACT_DUAL_ORACLE\",\n        \"lean_core\": \"KERNEL_VERIFIED_INIT_ONLY\",\n        \"mathematical_claim\": \"OPEN_PROBLEM_INTERVAL_FOLDED_PURE_RAT_REDUCTION\",\n        \"oma_reductions\": \"LINT_VERIFIED_COLLISION_FREE_R2_READY\"\n      }\n    },\n    {\n      \"artifacts\": {\n        \"bnb_knapsack_optimizer.py\": \"2f9c86a099e47a53a3c1564bdadcdf170adab38dd14acfa64f28efabd8e4dfe9\",\n        \"oma_autonomous_daemon.py\": \"7861843e3340c8f9363e1caad63451a08827960c9f24fc4a138ae7778206c887\"\n      },\n      \"claim_id\": \"CL-OMA-PIPELINE-V221-GIT-TREE-TRUNCATION-GUARD-20261218\",\n      \"exact_checks\": 5,\n      \"negative_controls_rejected\": \"5/5\",\n      \"problem_id\": \"oma_autonomous_daemon.v2.2.1\",\n      \"verdict\": {\n        \"exact_verifier\": \"VERIFIED_5_CONTROL_FIXTURES_ZERO_ASSERT_ZERO_FLOAT\",\n        \"mathematical_claim\": \"FAIL_CLOSED_GIT_TREE_TRUNCATION_COLLISION_GUARD\"\n      }\n    }\n  ],\n  \"schema\": \"CLAIM_INTAKE_V1\",\n  \"storage_repo\": \"https://github.com/allaunthefox/LeftToSolve-Storage\",\n  \"timestamp_utc\": \"2026-12-18T16:35:00Z\",\n  \"upstream_formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"wave\": \"WAVE_6\"\n}",
+  "schema": "CLAIM_INTAKE_V1",
+  "source": "gemini",
+  "title": "OMA_OUTSIDE_AUDIT_WAVE_6_AND_TREE_TRUNCATION_GUARD_V221_20261218"
+}

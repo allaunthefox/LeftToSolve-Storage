@@ -1,0 +1,52 @@
+{
+  "oma_repo_dir": "~/workspace/open-math-agents",
+  "audit_output_dir": "~/workspace/oma-outside-audit-out",
+  "adapter_lean_path": "~/workspace/oma-autonomous-audit/adapters/MathDeskAdapters.lean",
+  "solver_cmd": "gemini -p 'Solve the Lean 4 target coming on stdin and output only the valid Lean file.'",
+  "run_setup_on_start": true,
+  "max_attempts_per_problem": 4,
+  "solver_timeout_sec": 600,
+  "check_timeout_sec": 600,
+  "heartbeat_interval_sec": 360,
+  "pause_between_cycles_sec": 20,
+  "idle_pause_sec": 900,
+  "max_idle_streak": 8,
+  "flush_batch_every_n_submits": 5,
+  "always_flush_on_exit": true,
+  "fox_intake_url": "https://fox-research-intake-c3d8erabe0fcgmas.westus2-01.azurewebsites.net/dump",
+  "fox_intake_token_file": "~/.config/fox-research/gemini-intake-token.txt",
+  "tiers": [
+    {
+      "kind": "known",
+      "level": "solid",
+      "field": "Number Theory"
+    },
+    {
+      "kind": "known",
+      "level": "solid",
+      "field": "Combinatorics"
+    },
+    {
+      "kind": "open",
+      "level": "solid",
+      "source": "Erd\u0151s Problems"
+    },
+    {
+      "kind": "open",
+      "level": "solid",
+      "field": "Number Theory"
+    },
+    {
+      "kind": "step",
+      "level": "hard",
+      "field": "Combinatorics"
+    }
+  ],
+  "github_handle": "allaunthefox",
+  "ssh_key_name": "Left-To-Solve-SSH-Key-for-Github",
+  "ssh_key_fingerprint": "SHA256:u3Fb8Vk57fvadq7Cmg11WCM/epkoIP3vIH4w2yAzNJE",
+  "ssh_private_key_path": "",
+  "oma_submit_mode": "site",
+  "storage_repo_ssh": "git@github.com:allaunthefox/LeftToSolve-Storage.git",
+  "storage_repo_dir": "~/workspace/LeftToSolve-Storage"
+}

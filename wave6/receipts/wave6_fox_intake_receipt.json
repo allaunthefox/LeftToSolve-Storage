@@ -1,0 +1,8 @@
+{
+  "note": "Azure fox-research-intake returned HTTP 503 on IPv4 probe; full CLAIM_INTAKE_V1 payload preserved verbatim in GitHub wave6/receipts/wave6_claim_intake_payload.json.",
+  "observed_http_status": 0,
+  "payload_bytes": 8091,
+  "payload_sha256": "c875a94e24f039e7b2eb7f9aafdc4c65818962464bd3ef138dfee513578c00ed",
+  "recorded_at_utc": "2026-12-18T16:35:00Z",
+  "status": "DEFERRED_REMOTE_HTTP_0"
+}

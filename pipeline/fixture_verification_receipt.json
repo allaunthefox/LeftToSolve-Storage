@@ -1,0 +1,31 @@
+{
+  "adapter_lean_kernel_check": {
+    "lean_binary_found": true,
+    "lean_version": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "",
+    "verified": true
+  },
+  "byte_identical_B_and_BO": true,
+  "daemon_self_audit": {
+    "assert_count": 0,
+    "ast_nodes": 5172,
+    "daemon_sha256": "1687213617d3ebab8411cfdb8479cd0e2a56ea9bec784fa88047967e4a0f24d9",
+    "daemon_version": "1.0.0-20261214",
+    "float_literals": 0
+  },
+  "fixture_run_stdout": {
+    "stats": {
+      "accepted_and_submitted": 2,
+      "batches_flushed": 1,
+      "leases_drawn": 4,
+      "preempted_settled_elsewhere": 1,
+      "released_statement_seems_false": 1,
+      "released_unsolved": 0,
+      "static_gate_rejections": 1
+    },
+    "verdict": "ALL_4_SCENARIOS_VERIFIED"
+  },
+  "verified_at_utc": "2026-12-14T21:30:00Z"
+}
