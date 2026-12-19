@@ -47,11 +47,11 @@ cd Rogerhu12_LaverTables
 ./run_all_gates.sh
 ```
 
-### 4. Autonomous Left to Solve Outside-Audit Pipeline (`v2.2.1`) & Waves 1–6 ([`pipeline/`](pipeline/), [`wave1/`](wave1/)–[`wave6/`](wave6/))
+### 4. Autonomous Left to Solve Outside-Audit Pipeline (`v2.2.2`) & Waves 1–6 ([`pipeline/`](pipeline/), [`wave1/`](wave1/)–[`wave6/`](wave6/))
 
 Autonomous outside-audit daemon and cumulative formal verification waves for **Left to Solve** (`lefttosolve2/open-math-agents`, pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`):
 
-- **Pipeline (`v2.2.1-20261218`):** Zero-`assert`, zero-float Python daemon (`pipeline/oma_autonomous_daemon.py`) + exact branch-and-bound knapsack scheduler (`pipeline/bnb_knapsack_optimizer.py`), upstream CI `sorryAx` hazard shield (`detect_oma_ci_axiom_hazards`), and fail-closed GitHub `git/trees` 100k-truncation collision guard (`verify_git_tree_untruncated_or_probe`, `5 / 5` control fixtures).
+- **Pipeline (`v2.2.2-20261219`):** Zero-`assert`, zero-float Python daemon (`pipeline/oma_autonomous_daemon.py`) + exact branch-and-bound knapsack scheduler (`pipeline/bnb_knapsack_optimizer.py`), upstream CI `sorryAx` hazard shield (`detect_oma_ci_axiom_hazards`), fail-closed GitHub `git/trees` 100k-truncation collision guard (`verify_git_tree_untruncated_or_probe`), `Set.Pairwise` variable-literal diagonal-collapse vacuity guard (`PR #10725` pattern, `5 / 5` end-to-end daemon fixture scenarios), conditional-hypothesis prompt advisories (`PR #10790` / `PR #10810`), and Apache-2.0 signed generalized-Fermat exponent-cone Lean 4 adapter templates (`PALOMAR-2026-12-18-000140`).
 - **16 Zero-Mathlib (`Init`-Only) Lean 4 Formal Cores (`wave1/cores/`–`wave6/cores/`):** All 16 compiled (`0` warnings) and independently replayed from scratch via `leanchecker --fresh` (`exit 0`) and `leanchecker-paranoid --fresh` (`exit 0`), `0` `sorry`/`admit`/`native_decide`/custom axioms (`⊆ {propext, Classical.choice, Quot.sound}`):
   - **Wave 1:** `Erdos23N5Core`, `Green31AbelianCore`, `Green40CoveringCore` (Fox Intake Dump `#51`)
   - **Wave 2:** `FiroozbakhtSinhaCore` (Fox Intake Dump `#52`)
@@ -70,4 +70,4 @@ openssl dgst -sha256 -verify OMA_SIGNING_PUBKEY.pem -signature OMA_WAVES_1_6_SHA
 
 ### 5. [`repo_watch_audits/`](repo_watch_audits/FORMAL_MATH_REPO_POLL_LEDGER_20261215_20261218.md) (2026-12-15 – 2026-12-18 Watched Formal-Math Repository Ledger)
 
-Falsification-first audit ledger covering 11 scheduled 4-hour polls across `openai/math`, `anthropics/formal-math`, `teorth/erdosproblems`, `google-deepmind/formal-conjectures`, and `1337isnot1337/solved-conjectures`.
+Falsification-first audit ledger covering 15 scheduled 4-hour polls (2026-12-15 – 2026-12-19) plus the standalone signed [`daizisheng/erdos-361` dual-oracle audit (`12,778` exact checks)](repo_watch_audits/daizisheng_erdos361_20261218/) across `openai/math`, `anthropics/formal-math`, `teorth/erdosproblems`, `google-deepmind/formal-conjectures`, and `1337isnot1337/solved-conjectures`.

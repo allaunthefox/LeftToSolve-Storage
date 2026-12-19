@@ -20,7 +20,7 @@ Edit `~/workspace/oma-autonomous-audit/pipeline_config.json` (`solver_cmd`) to p
 - OpenCode: `opencode run 'Solve the Lean 4 target on stdin and output only the valid Lean file.'`
 - Claude Code: `claude -p 'Solve the Lean 4 target on stdin and output only the valid Lean file.'`
 
-## Replaying the 4-Scenario Adversarial Fixture Verification
+## Replaying the 5-Scenario Adversarial Fixture Verification (`v2.2.2`)
 
 ```bash
 python3 -B verify_autonomous_pipeline_fixtures.py

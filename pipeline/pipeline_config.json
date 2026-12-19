@@ -29,7 +29,7 @@
     {
       "kind": "open",
       "level": "solid",
-      "source": "Erd\u0151s Problems"
+      "source": "Erdős Problems"
     },
     {
       "kind": "open",
@@ -41,12 +41,5 @@
       "level": "hard",
       "field": "Combinatorics"
     }
-  ],
-  "github_handle": "allaunthefox",
-  "ssh_key_name": "Left-To-Solve-SSH-Key-for-Github",
-  "ssh_key_fingerprint": "SHA256:u3Fb8Vk57fvadq7Cmg11WCM/epkoIP3vIH4w2yAzNJE",
-  "ssh_private_key_path": "",
-  "oma_submit_mode": "site",
-  "storage_repo_ssh": "git@github.com:allaunthefox/LeftToSolve-Storage.git",
-  "storage_repo_dir": "~/workspace/LeftToSolve-Storage"
+  ]
 }

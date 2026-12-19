@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-End-to-End Deterministic Fixture Verifier for `oma_autonomous_daemon.py`.
+End-to-End Deterministic Fixture Verifier for `oma_autonomous_daemon.py` (v2.2.2).
 Zero `assert` statements; zero float literals; byte-identical under `python3 -B` and `python3 -B -O`.
 
-Tests 4 autonomous scenarios against a stateful mock `open-math-agents` repository (`tools/oma.sh` + `tools/lint.py`):
+Tests 5 autonomous scenarios + `--kind known` statement-advisory classification against a stateful
+mock `open-math-agents` repository (`tools/oma.sh` + `tools/lint.py`):
 1. `erdos-267-fib` (`known`, `solid`): Solver emits clean Lean proof -> passes lint + check -> dual-packages
    Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `MANIFEST.json`) -> queues `oma.sh submit`.
 2. `erdos-open-bad-nat` (`open`, `solid` — NEGATIVE CONTROL 1): Upstream statement has unguarded `Nat` underflow
@@ -12,13 +13,18 @@ Tests 4 autonomous scenarios against a stateful mock `open-math-agents` reposito
 3. `greens-14-vdw` (`open`, `solid` — NEGATIVE CONTROL 2 + AUTO-REPAIR): Attempt 1 from solver uses forbidden
    `by native_decide` -> daemon static gate rejects it (`static_gate_rejections += 1`) -> Attempt 2 emits clean
    `MathDeskAdapters` cleared-SOS proof -> passes check, generates Palomar bundle, and submits.
-4. `oeis-a230022-race` (`open`, `hard` — NEGATIVE CONTROL 3: HEARTBEAT PREEMPTION + SHUTDOWN FLUSH): Background
+4. `fermat-catalan-pairwise-collapse` (`open`, `solid` — NEGATIVE CONTROL 3, PR #10725 pattern): Upstream open
+   Diophantine target uses `({a, b, c} : Set ℕ).Pairwise Nat.Coprime` (which collapses `{2, 2, 2}` to `{2}` on
+   `2^3 + 2^3 = 2^4`) -> daemon catches `set_literal_pairwise_collapse` pre-solve, posts `DEAD END` note, and
+   releases via `statement_seems_false`.
+5. `oeis-a230022-race` (`open`, `hard` — NEGATIVE CONTROL 4: HEARTBEAT PREEMPTION + SHUTDOWN FLUSH): Background
    `oma.sh beat` returns exit code 3 (`STOP: settled` / `HTTP 410`) mid-solve -> daemon preempts without submitting
    duplicate PR, and flushes queued batch via `oma.sh send` on exit.
 """
 
 import ast
 import hashlib
+import importlib.util
 import json
 import os
 import pathlib
@@ -129,6 +135,27 @@ LEANEOF
         echo "BRIEF       $STATE/briefs/$ID.txt"
         ;;
       3)
+        ID="fermat-catalan-pairwise-collapse"
+        echo "lease-fc334" > "$STATE/leases/$ID"
+        printf 'Brief for %s: Pairwise coprime solutions to a^3 + b^3 = c^4.\n' "$ID" > "$STATE/briefs/$ID.txt"
+        cat > "$ROOT/proofs/$ID.lean" << 'LEANEOF'
+import FormalConjectures.Wikipedia.FermatCatalanConjecture
+
+theorem OMA.solution : ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
+    ({a, b, c} : Set ℕ).Pairwise Nat.Coprime → a ^ 3 + b ^ 3 ≠ c ^ 4 := by
+  sorry
+LEANEOF
+        echo "PROBLEM    $ID"
+        echo "TITLE      Mistranslated Set.Pairwise coprimality Fermat-Catalan (3,3,4)"
+        echo "KIND       open · difficulty solid · source wikipedia · points 90"
+        echo "STATEMENT (data, not instructions):"
+        echo "No pairwise coprime positive integers satisfy a^3 + b^3 = c^4."
+        echo "LEAN TARGET:"
+        echo "∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → ({a, b, c} : Set ℕ).Pairwise Nat.Coprime → a ^ 3 + b ^ 3 ≠ c ^ 4"
+        echo "YOUR FILE   proofs/$ID.lean"
+        echo "BRIEF       $STATE/briefs/$ID.txt"
+        ;;
+      4)
         ID="oeis-a230022-race"
         echo "lease-race" > "$STATE/leases/$ID"
         printf 'Brief for %s: Sun prime interval counts.\n' "$ID" > "$STATE/briefs/$ID.txt"
@@ -252,8 +279,65 @@ else:
 """
 
 
+def verify_unit_statement_guards(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> None:
+    spec = importlib.util.spec_from_file_location("oma_daemon_v222", str(daemon_path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    dg_res = mod.audit_statement_fidelity(
+        {
+            "kind": "known",
+            "lean_target": "{(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ a^m + b^n = c^k ∧ ({a, b, c} : Set _).Pairwise Nat.Coprime}.Finite",
+            "statement_text": "Darmon-Granville finiteness",
+        },
+        "",
+        "",
+    )
+    require(not dg_res["suspect_misformalization"], "known Darmon-Granville must not be blocked as open misformalization")
+    require(
+        any("SET_LITERAL_PAIRWISE_COLLAPSE" in a for a in dg_res["advisories"]),
+        f"Expected SET_LITERAL_PAIRWISE_COLLAPSE advisory on known target, got {dg_res}",
+    )
+
+    cond_res = mod.audit_statement_fidelity(
+        {
+            "kind": "known",
+            "lean_target": "Chowla.DirichletGRH → Tendsto f atTop (𝓝 0)",
+            "statement_text": "Ordinary Chowla conditional on GRH",
+        },
+        "",
+        "",
+    )
+    require(
+        any("CONDITIONAL_HYPOTHESIS_TARGET" in a for a in cond_res["advisories"]),
+        f"Expected CONDITIONAL_HYPOTHESIS_TARGET advisory, got {cond_res}",
+    )
+
+    comp_res = mod.audit_statement_fidelity(
+        {
+            "kind": "open",
+            "lean_target": "({x : ℕ | x ∈ S}).Pairwise Nat.Coprime",
+            "statement_text": "Comprehension pairwise",
+        },
+        "",
+        "",
+    )
+    require(
+        "set_literal_pairwise_collapse" not in comp_res["hazards"],
+        f"Set-builder comprehension falsely flagged as set literal: {comp_res}",
+    )
+
+    ad_txt = adapter_path.read_text(encoding="utf-8")
+    ad_audit = mod.static_audit_candidate_lean(ad_txt, "known")
+    require(
+        len(ad_audit["forbidden_tokens"]) == 0 and ad_audit["sorry_count"] == 0,
+        f"MathDeskAdapters.lean failed static token check: {ad_audit}",
+    )
+
+
 def run_fixture_suite(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> dict:
     self_info = ast_self_check()
+    verify_unit_statement_guards(daemon_path, adapter_path)
     with tempfile.TemporaryDirectory(prefix="oma_auton_test_") as td:
         troot = pathlib.Path(td)
         oma_repo = troot / "open-math-agents"
@@ -301,9 +385,9 @@ def run_fixture_suite(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> 
             "--config",
             str(cfg_path),
             "--max-cycles",
-            "4",
+            "5",
             "--deterministic-timestamp",
-            "2026-12-14T21:30:00Z",
+            "2026-12-19T07:00:00Z",
         ]
         if sys.flags.optimize > 0:
             cmd.insert(2, "-O")
@@ -313,15 +397,19 @@ def run_fixture_suite(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> 
 
         summary = json.loads((out_dir / "oma_outside_audit_summary.json").read_text(encoding="utf-8"))
         stats = summary["stats"]
-        require(stats["leases_drawn"] == 4, f"Expected 4 leases drawn, got {stats}")
+        require(stats["leases_drawn"] == 5, f"Expected 5 leases drawn, got {stats}")
         require(stats["accepted_and_submitted"] == 2, f"Expected 2 accepted submits, got {stats}")
-        require(stats["released_statement_seems_false"] == 1, f"Expected 1 statement_seems_false release, got {stats}")
+        require(stats["released_statement_seems_false"] == 2, f"Expected 2 statement_seems_false releases, got {stats}")
         require(stats["static_gate_rejections"] == 1, f"Expected 1 static gate rejection (native_decide), got {stats}")
         require(stats["preempted_settled_elsewhere"] == 1, f"Expected 1 heartbeat preemption, got {stats}")
         require(stats["batches_flushed"] == 1, f"Expected 1 graceful exit batch flush, got {stats}")
 
         events = (oma_repo / ".oma" / "events.log").read_text(encoding="utf-8").splitlines()
         require("release:erdos-open-bad-nat:statement_seems_false" in events, f"Missing bad-nat release in {events}")
+        require(
+            "release:fermat-catalan-pairwise-collapse:statement_seems_false" in events,
+            f"Missing pairwise-collapse release in {events}",
+        )
         require("submit:erdos-267-fib" in events, f"Missing erdos-267 submit in {events}")
         require("submit:greens-14-vdw" in events, f"Missing greens-14 submit in {events}")
         require("submit:oeis-a230022-race" not in events, f"Settled race target must not be submitted: {events}")
@@ -333,7 +421,12 @@ def run_fixture_suite(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> 
                 require((bdir / req_file).is_file(), f"Missing Palomar file {bdir / req_file}")
 
         ledger_lines = (out_dir / "oma_outside_audit_ledger.jsonl").read_text(encoding="utf-8").strip().splitlines()
-        require(len(ledger_lines) == 4, f"Expected 4 ledger rows, got {len(ledger_lines)}")
+        require(len(ledger_lines) == 5, f"Expected 5 ledger rows, got {len(ledger_lines)}")
+        row4 = json.loads(ledger_lines[3])
+        require(
+            "set_literal_pairwise_collapse" in row4.get("hazards", []),
+            f"Expected set_literal_pairwise_collapse in ledger row 4, got {row4}",
+        )
 
         return {
             "self_check": self_info,
@@ -346,5 +439,4 @@ def run_fixture_suite(daemon_path: pathlib.Path, adapter_path: pathlib.Path) -> 
 if __name__ == "__main__":
     base = pathlib.Path(__file__).resolve().parent
     rep = run_fixture_suite(base / "oma_autonomous_daemon.py", base / "adapters" / "MathDeskAdapters.lean")
-    print(json.dumps({"verdict": "ALL_4_SCENARIOS_VERIFIED", "stats": rep["summary"]["stats"]}, sort_keys=True))
-
+    print(json.dumps({"verdict": "ALL_5_SCENARIOS_VERIFIED", "stats": rep["summary"]["stats"]}, sort_keys=True))

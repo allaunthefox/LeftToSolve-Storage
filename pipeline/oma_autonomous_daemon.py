@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Autonomous Outside-Audit Daemon v2.2.1 for Left to Solve (Dual-Signal Knapsack, Bound-Update Pruning, CI sorryAx Shield & Git-Tree Truncation Collision Guard) (`lefttosolve2/open-math-agents`),
+Autonomous Outside-Audit Daemon v2.2.2 for Left to Solve (Dual-Signal Knapsack, Set.Pairwise Collapse Vacuity Guard, Conditional-Hypothesis Advisory, CI sorryAx Shield & Git-Tree Truncation Collision Guard) (`lefttosolve2/open-math-agents`),
 `allaunthefox/LeftToSolve-Storage`, Palomar Registry, and `fox-research-intake`.
 
 Design & Falsification-First Guarantees (`@math-conjecture-audit`):
@@ -62,6 +62,18 @@ TRIVIAL_OPEN_PROOF_BODY = re.compile(
     r":=\s*by\s+(rfl|trivial|decide|simp|omega|norm_num|aesop)\s*$"
 )
 
+SET_LITERAL_PAIRWISE_HAZARD = re.compile(
+    r"\(?\s*↑?\s*\(?\s*\{([^{}]+)\}\s*(?::\s*(?:Set|Finset)\b[^)]*)?\)?\s*\.(?:Pairwise|pairwise)\b"
+)
+
+UNCONSTRAINED_ANSWER_PLACEHOLDER = re.compile(
+    r"\b[A-Za-z0-9_.]+\.answer\b"
+)
+
+CONDITIONAL_HYPOTHESIS_MARKER = re.compile(
+    r"\b(DirichletGRH|generalized_riemann_hypothesis|RiemannHypothesis|Erdos3\.erdos_3)\b"
+)
+
 ALLOWED_STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
 UA_HEADER = (
@@ -86,7 +98,7 @@ def self_ast_hygiene_check() -> dict:
         if isinstance(node, ast.Constant):
             require(not isinstance(node.value, float), "Forbidden float literal in daemon")
     return {
-        "daemon_version": "2.2.1-20261218",
+        "daemon_version": "2.2.2-20261219",
         "daemon_sha256": hashlib.sha256(raw).hexdigest(),
         "ast_nodes": node_count,
         "assert_count": 0,
@@ -393,14 +405,58 @@ def parse_oma_next_output(stdout_text: str, oma_root: pathlib.Path) -> dict:
     return info
 
 
+def has_variable_set_literal_pairwise(lean_text: str) -> bool:
+    cleaned = strip_lean_comments(lean_text)
+    for m in SET_LITERAL_PAIRWISE_HAZARD.finditer(cleaned):
+        inner = m.group(1)
+        if "|" in inner or "∈" in inner:
+            continue
+        elems = [e.strip() for e in inner.split(",") if e.strip()]
+        if len(elems) >= 2:
+            has_ident = any(not re.fullmatch(r"[0-9]+", e) for e in elems)
+            if has_ident:
+                return True
+    return False
+
+
 def audit_statement_fidelity(problem_meta: dict, skeleton_text: str, brief_text: str) -> dict:
     lean_t = problem_meta.get("lean_target", "") + "\n" + skeleton_text
     stmt_t = problem_meta.get("statement_text", "") + "\n" + brief_text
     kind = problem_meta.get("kind", "")
 
     hazards = []
+    advisories = []
     if re.search(r"\(\s*[A-Za-z0-9_]+\s*:\s*(?:ℕ|Nat)\s*\)[\s\S]{0,120}?\b[A-Za-z0-9_]+\s*<\s*0\b", lean_t):
         hazards.append("vacuous_nat_lt_zero_hypothesis")
+
+    pairwise_collapse = has_variable_set_literal_pairwise(lean_t)
+    if pairwise_collapse:
+        if kind == "open":
+            hazards.append("set_literal_pairwise_collapse")
+        else:
+            advisories.append(
+                "SET_LITERAL_PAIRWISE_COLLAPSE (`PR #10725` pattern): `({a, b, ...} : Set/Finset _).Pairwise R` "
+                "merges equal elements and skips diagonal checks `R a a` (e.g. `(2, 2, 2)` satisfies "
+                "`({a, b, c} : Set ℕ).Pairwise Nat.Coprime` in `2^3 + 2^3 = 2^4`). Handle equal-element "
+                "diagonal cases explicitly!"
+            )
+
+    if UNCONSTRAINED_ANSWER_PLACEHOLDER.search(strip_lean_comments(lean_t)):
+        if kind == "open":
+            hazards.append("unconstrained_answer_placeholder")
+        else:
+            advisories.append(
+                "ANSWER_PLACEHOLDER_TARGET: Target references an upstream `.answer` definition; verify `.answer` "
+                "is concrete (not `:= sorry`) so `#oma_guard` does not inherit `sorryAx`."
+            )
+
+    cond_m = CONDITIONAL_HYPOTHESIS_MARKER.search(strip_lean_comments(lean_t))
+    if cond_m:
+        advisories.append(
+            f"CONDITIONAL_HYPOTHESIS_TARGET (`{cond_m.group(1)}`): Target includes an explicit open-conjecture "
+            "hypothesis (cf. `PR #10790` `DirichletGRH`, `PR #10810` `Erdos3.erdos_3`). Introduce and pass that "
+            "exact hypothesis argument rather than attempting an unconditional proof of it."
+        )
 
     if kind == "open":
         if re.search(r"\b([A-Za-z0-9_]+)\s*-\s*\(\s*\1\s*\+\s*[1-9][0-9]*\s*\)", lean_t):
@@ -414,6 +470,7 @@ def audit_statement_fidelity(problem_meta: dict, skeleton_text: str, brief_text:
     return {
         "suspect_misformalization": len(hazards) > 0,
         "hazards": hazards,
+        "advisories": advisories,
     }
 
 
@@ -435,6 +492,7 @@ def build_solver_prompt(
     adapter_text: str,
     attempt_idx: int,
     prior_error: str,
+    statement_advisories: tuple = (),
 ) -> str:
     parts = [
         "You are an autonomous Lean 4 formal verification engine operating under falsification-first rules.",
@@ -460,8 +518,12 @@ def build_solver_prompt(
         brief_text[:4000],
         "",
         "AVAILABLE VERIFIED ENGINE ADAPTER PATTERNS (INLINE ONLY WHAT YOU NEED):",
-        adapter_text[:3500],
+        adapter_text[:8000],
     ]
+    if statement_advisories:
+        parts.extend(["", "STATEMENT FIDELITY ADVISORIES:"])
+        for adv in statement_advisories:
+            parts.append("- " + adv)
     if prior_error:
         parts.extend([
             "",
@@ -979,7 +1041,7 @@ class AutonomousAuditDaemon:
                 if self.stop_requested or hb.settled_elsewhere.is_set():
                     break
 
-                prompt = build_solver_prompt(meta, skeleton_text, brief_text, adapter_text, attempt_idx, prior_error)
+                prompt = build_solver_prompt(meta, skeleton_text, brief_text, adapter_text, attempt_idx, prior_error, tuple(stmt_audit.get("advisories", ())))
                 sres = self.invoke_solver(prompt, pid, attempt_idx)
 
                 if hb.settled_elsewhere.is_set():
@@ -1183,7 +1245,7 @@ class AutonomousAuditDaemon:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Autonomous outside-audit daemon v2.2.1 for Left to Solve + LeftToSolve-Storage.")
+    parser = argparse.ArgumentParser(description="Autonomous outside-audit daemon v2.2.2 for Left to Solve + LeftToSolve-Storage.")
     parser.add_argument("--config", required=True, help="Path to pipeline_config.json")
     parser.add_argument("--max-cycles", type=int, default=0, help="Stop after N problem leases (0 = run continuously)")
     parser.add_argument("--deterministic-timestamp", default="", help="Fixed UTC ISO-8601 timestamp for fixture replay")
